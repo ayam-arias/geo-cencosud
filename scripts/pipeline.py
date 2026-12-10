@@ -7,6 +7,7 @@ Solo reescribe el archivo si los datos cambiaron (el workflow hace commit si hay
 """
 import json
 import re
+import unicodedata
 import sys
 import time
 from datetime import datetime
@@ -26,14 +27,14 @@ ENDPOINTS = [
 ]
 
 MALLS = (
-    "Costanera Center|Alto Las Condes|Florida Center|Portal La Dehesa|Portal Ñuñoa|"
+    "Cenco |Costanera Center|Alto Las Condes|Florida Center|Portal La Dehesa|Portal Ñuñoa|"
     "Portal La Reina|Portal El Llano|Portal Rancagua|Portal Temuco|Portal Osorno|Portal Belloto"
 )
 QUERY = f"""[out:json][timeout:180];
 area["ISO3166-1"="CL"][admin_level=2]->.a;
 (
-  nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$"](area.a);
-  nwr["shop"~"^(supermarket|department_store|doityourself|hardware|convenience|mall)$"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)"](area.a);
+  nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Par[ií]s|PAR[IÍ]S|Easy|Spid)$"](area.a);
+  nwr["shop"~"^(supermarket|department_store|doityourself|hardware|convenience|mall)$"]["name"~"^(Jumbo|Santa Isabel|Par[ií]s|PAR[IÍ]S|Easy|Spid)"](area.a);
   nwr["shop"="mall"]["operator"~"Cencosud"](area.a);
   nwr["shop"="mall"]["name"~"{MALLS}"](area.a);
 );
@@ -50,7 +51,8 @@ RULES = [
 
 
 def _n(t):
-    return (t.get("brand") or t.get("name") or "").strip().lower()
+    n = (t.get("brand") or t.get("name") or "").strip().lower()
+    return unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode()
 
 
 def clasificar(tags):
