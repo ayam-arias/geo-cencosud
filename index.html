@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoIAN · Cencosud 3D — Red de tiendas en Chile</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 16 2z%22 fill=%22%2322d3ee%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%224%22 fill=%22%23ff8a1f%22/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--bg:#060a13;--panel:#0c1424;--panel-2:#101b30;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--accent-2:#1f5fa8;
+--rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--blanco:#f3f6fb;--geo-cyan:#22d3ee;--ia-naranjo:#ff8a1f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 'Segoe UI',system-ui,sans-serif}
+a{color:var(--accent)}
+header{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#08101e,#0c1424)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em}
+.logo b{color:var(--geo-cyan)}.logo i{font-style:normal;color:var(--ia-naranjo)}
+h1{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.eco{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.eco a,.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);color:var(--text);text-decoration:none;font-size:12px;cursor:pointer}
+.eco a:hover,.btn:hover{border-color:var(--accent)}
+.eco a.hot{border-color:var(--ia-naranjo);color:#ffd2a8}
+main{display:grid;grid-template-columns:360px 1fr;height:calc(100% - 56px - 30px)}
+aside{overflow-y:auto;border-right:1px solid var(--border);background:var(--panel);padding:12px}
+.card{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 4px 18px rgba(74,163,232,.06)}
+.card h2{font-size:11px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpi{background:#0a1220;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.brand{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;cursor:pointer;user-select:none;background:#0a1220}
+.brand .dot{width:12px;height:12px;border-radius:3px}
+.brand .n{margin-left:auto;color:var(--muted);font-size:12px}
+.brand.off{opacity:.35}
+input[type=search],select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#0a1220;color:var(--text)}
+input[type=range]{width:100%}
+#list{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow-y:auto}
+#list li{padding:7px 8px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:8px;align-items:center}
+#list li:hover{background:#0f1a2e}#list small{color:var(--muted);display:block}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.src{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);display:inline-block}
+.src.ok{border-color:#2f8f5b;color:#9ff0c0}.src.live{border-color:var(--accent);color:#bfe0ff}.src.demo{border-color:var(--naranjo);color:#ffd2a8}
+#map{position:relative}
+.maplibregl-popup-content{background:#0c1424;color:var(--text);border:1px solid var(--border);border-radius:10px;font:13px/1.4 'Segoe UI',system-ui,sans-serif}
+.maplibregl-popup-tip{border-top-color:#0c1424!important;border-bottom-color:#0c1424!important}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2}
+.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.tools .btn.on{border-color:var(--ia-naranjo);color:#ffd2a8}
+#cov{position:absolute;right:12px;top:12px;width:300px;background:rgba(12,20,36,.95);border:1px solid var(--border);border-radius:12px;padding:12px;z-index:2;display:none;max-height:70%;overflow:auto}
+#cov h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
+footer{height:30px;display:flex;align-items:center;gap:12px;padding:0 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);background:#08101e;overflow:hidden;white-space:nowrap}
+footer a{color:var(--muted)}
+#menu{display:none}
+@media(max-width:820px){main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:56px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <button class="btn" id="menu">☰</button>
+ <div class="logo"><svg width="26" height="30" viewBox="0 0 32 36"><path d="M16 1a12 12 0 0 0-12 12c0 9 12 21 12 21s12-12 12-21A12 12 0 0 0 16 1z" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M8 12c3-3 13-3 16 0M7 16c4-3 14-3 18 0M10 8c2-2 10-2 12 0" fill="none" stroke="#22d3ee" stroke-width="1.2"/><circle cx="16" cy="13" r="2.4" fill="#ff8a1f"/></svg><span><b>GEO</b><i>IA</i><b>N</b></span></div>
+ <h1>Cencosud 3D · Red de tiendas en Chile</h1>
+ <nav class="eco">
+  <a class="hot" href="juego.html">🛒 <span>Juego Canasta Saludable</span></a>
+  <a href="https://ayam-arias.github.io/chile-3d/" target="_blank" rel="noopener">🏔 <span>Chile 3D</span></a>
+  <a href="https://ayam-arias.github.io" target="_blank" rel="noopener">🗂 <span>Portafolio</span></a>
+  <a href="https://github.com/ayam-arias" target="_blank" rel="noopener">⌥ <span>GitHub</span></a>
+ </nav>
+</header>
+<main>
+<aside id="side">
+ <div class="card">
+  <h2>Resumen de la red</h2>
+  <div class="kpis"><div class="kpi"><b id="kTot">–</b><span>Tiendas</span></div><div class="kpi"><b id="kReg">–</b><span>Regiones</span></div><div class="kpi"><b id="kCom">–</b><span>Comunas</span></div></div>
+  <div style="margin-top:8px" class="row"><span class="src" id="src">Cargando…</span><span class="src" id="upd"></span></div>
+ </div>
+ <div class="card"><h2>Marcas (clic para filtrar)</h2><div class="brands" id="brands"></div></div>
+ <div class="card"><h2>Tiendas por región (norte → sur)</h2><canvas id="chReg" height="260"></canvas></div>
+ <div class="card"><h2>Distribución por marca</h2><canvas id="chBrand" height="170"></canvas></div>
+ <div class="card">
+  <h2>Buscar tienda</h2>
+  <input type="search" id="q" placeholder="Nombre, comuna o región…">
+  <select id="fReg" style="margin-top:6px"><option value="">Todas las regiones</option></select>
+  <ul id="list"></ul>
+  <div class="row" style="margin-top:8px"><button class="btn" id="csv">⬇ CSV</button><button class="btn" id="gj">⬇ GeoJSON</button></div>
+ </div>
+ <div class="card" style="font-size:12px;color:var(--muted)">
+  <h2>Metodología</h2>
+  Ubicaciones desde OpenStreetMap (etiquetas <code>brand</code>, <code>name</code> y <code>operator</code>), actualizadas cada semana por GitHub Actions. Región asignada por punto en polígono. Los volúmenes 3D son maquetas esquemáticas a escala por formato de tienda, no huellas reales. La cobertura usa distancia geodésica (haversine).
+ </div>
+</aside>
+<div id="map">
+ <div class="tools">
+  <button class="btn" id="bSat">🛰 Satélite</button>
+  <button class="btn" id="bHeat">🔥 Densidad</button>
+  <button class="btn" id="bReg">🗺 Coroplético</button>
+  <button class="btn" id="bCov">◎ Cobertura</button>
+  <button class="btn" id="bTour">▶ Recorrido malls</button>
+  <button class="btn" id="bHome">⌂ Chile</button>
+ </div>
+ <div id="cov">
+  <h3>Análisis de cobertura</h3>
+  <div style="font-size:12px;color:var(--muted)">Haz clic en el mapa. Radio: <b id="rv">5</b> km</div>
+  <input type="range" id="rad" min="1" max="30" value="5">
+  <div id="covOut" style="font-size:12px;margin-top:6px">Esperando un punto…</div>
+ </div>
+ <div class="legend" id="legend"></div>
+</div>
+</main>
+<footer>
+ <span>Ian Arias · Análisis Geoespacial</span>
+ <a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a>
+ <a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a>
+ <a href="https://ayam-arias.github.io" target="_blank" rel="noopener">Portafolio</a>
+ <span>Datos © OpenStreetMap (ODbL) · Prototipo independiente; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud.</span>
+ <span>Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</span>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const REG_INLINE=/*REGIONES*/null, DEMO_INLINE=/*DEMO*/null;
+const $=id=>document.getElementById(id);
+const BR={
+ jumbo:{n:"Jumbo",c:"#3fbf5f",s:75,h:14,f:"Hipermercado"},
+ santaisabel:{n:"Santa Isabel",c:"#ff4d5e",s:32,h:8,f:"Supermercado"},
+ paris:{n:"Paris",c:"#b98cff",s:48,h:20,f:"Tienda por departamento"},
+ easy:{n:"Easy",c:"#ff9f43",s:70,h:12,f:"Mejoramiento del hogar"},
+ mall:{n:"Cenco Malls",c:"#ffd54a",s:140,h:42,f:"Centro comercial"},
+ spid:{n:"Spid",c:"#ff6ad5",s:14,h:6,f:"Tienda rápida"}};
+const ORDER=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
+const fmt=new Intl.NumberFormat("es-CL");
+const on=Object.fromEntries(Object.keys(BR).map(k=>[k,true]));
+let ALL=[],REG=null,mode="";
+
+/* ---------- Datos: JSON del repo → Overpass en vivo → demo ---------- */
+const MALLS="Costanera Center|Alto Las Condes|Florida Center|Portal La Dehesa|Portal Ñuñoa|Portal La Reina|Portal El Llano|Portal Rancagua|Portal Temuco|Portal Osorno|Portal Belloto";
+const QUERY=`[out:json][timeout:90];area["ISO3166-1"="CL"][admin_level=2]->.a;(nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$",i](area.a);nwr["shop"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)( |$)",i](area.a);nwr["shop"="mall"]["operator"~"Cencosud",i](area.a);nwr["shop"="mall"]["name"~"${MALLS}",i](area.a););out center tags;`;
+function clasificar(t){const n=(t.brand||t.name||"").trim().toLowerCase(),s=t.shop;
+ if(s==="mall")return"mall";if(/^jumbo/.test(n))return"jumbo";if(/^santa isabel/.test(n))return"santaisabel";
+ if(/^paris/.test(n)&&["department_store","clothes","mall","yes",undefined].includes(s))return"paris";
+ if(/^easy/.test(n)&&["doityourself","hardware","yes","garden_centre",undefined].includes(s))return"easy";
+ if(/^spid/.test(n))return"spid";return null}
+function pip(pt,ring){let x=pt[0],y=pt[1],ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function regionDe(lon,lat){if(!REG)return"Sin región";for(const f of REG.features){const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;for(const p of polys)if(pip([lon,lat],p[0])&&!p.slice(1).some(h=>pip([lon,lat],h)))return f.properties.region}return"Sin región"}
+async function getJSON(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
+async function cargar(){
+ try{REG=REG_INLINE||await getJSON("data/regiones.geojson")}catch(e){REG=null}
+ try{const d=await getJSON("data/tiendas.json");if(d.tiendas?.length){setSrc("ok","OSM · JSON del repositorio",d.generado);return d.tiendas}}catch(e){}
+ try{setSrc("live","Consultando OpenStreetMap en vivo…");
+  const d=await getJSON("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(QUERY)});
+  const seen=new Set(),out=[];
+  for(const el of d.elements){const t=el.tags||{},m=clasificar(t),lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!m||lat==null)continue;
+   const k=m+lat.toFixed(4)+lon.toFixed(4);if(seen.has(k))continue;seen.add(k);
+   out.push({id:el.type[0]+el.id,marca:m,nombre:t.name||t.brand||BR[m].n,lat,lon,comuna:t["addr:city"]||"",direccion:[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" "),horario:t.opening_hours||""})}
+  if(out.length){setSrc("live","OSM · Overpass en vivo",new Date().toISOString());return out}}catch(e){}
+ const d=DEMO_INLINE||await getJSON("data/demo.json").catch(()=>({tiendas:[]}));
+ setSrc("demo","DEMO · ubicaciones aproximadas");return d.tiendas.map((t,i)=>({id:"demo"+i,...t}));
+}
+function setSrc(c,t,f){const s=$("src");s.className="src "+c;s.textContent=t;$("upd").style.display=f?"":"none";$("upd").textContent=f?"Actualizado: "+new Date(f).toLocaleString("es-CL",{timeZone:"America/Santiago",dateStyle:"medium",timeStyle:"short"}):""}
+
+/* ---------- Mapa ---------- */
+const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",TERR="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
+const HOME={center:[-71.2,-36.8],zoom:3.7,pitch:30,bearing:-8};
+const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,attributionControl:{compact:true},
+ style:{version:8,sources:{
+  dark:{type:"raster",tiles:[ESRI+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:16,attribution:"Base © Esri"},
+  sat:{type:"raster",tiles:[ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagen © Esri, Maxar"},
+  lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
+  dem:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"DEM: AWS Terrain Tiles"}},
+  layers:[{id:"dark",type:"raster",source:"dark"},{id:"sat",type:"raster",source:"sat",layout:{visibility:"none"}},{id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.75}}],
+  terrain:{source:"dem",exaggeration:1.2},
+  sky:{"sky-color":"#0b1730","horizon-color":"#1c2b48","fog-color":"#060a13","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2}}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
+map.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
+
+function cuadro(lon,lat,m){const k=m/111320,kx=k/Math.cos(lat*Math.PI/180);return[[[lon-kx,lat-k],[lon+kx,lat-k],[lon+kx,lat+k],[lon-kx,lat+k],[lon-kx,lat-k]]]}
+function circulo(lon,lat,km){const c=[],n=72;for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,dy=km/111.32*Math.sin(a),dx=km/(111.32*Math.cos(lat*Math.PI/180))*Math.cos(a);c.push([lon+dx,lat+dy])}return{type:"Feature",geometry:{type:"Polygon",coordinates:[c]}}}
+function hav(a,b){const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,h=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const vis=()=>ALL.filter(t=>on[t.marca]);
+function fcPts(a){return{type:"FeatureCollection",features:a.map(t=>({type:"Feature",properties:{id:t.id,marca:t.marca,nombre:t.nombre,color:BR[t.marca].c},geometry:{type:"Point",coordinates:[t.lon,t.lat]}}))}}
+function fcBld(a){return{type:"FeatureCollection",features:a.map(t=>({type:"Feature",properties:{id:t.id,marca:t.marca,nombre:t.nombre,color:BR[t.marca].c,h:BR[t.marca].h},geometry:{type:"Polygon",coordinates:cuadro(t.lon,t.lat,BR[t.marca].s)}}))}}
+function regCounts(a){const c={};for(const t of a)c[t.region]=(c[t.region]||0)+1;return c}
+
+function refrescar(){
+ const a=vis();
+ map.getSource("pts")?.setData(fcPts(a));map.getSource("bld")?.setData(fcBld(a));
+ if(REG&&map.getSource("reg")){const c=regCounts(a);REG.features.forEach(f=>f.properties.n=c[f.properties.region]||0);map.getSource("reg").setData(REG);
+  const mx=Math.max(1,...Object.values(c));map.setPaintProperty("regFill","fill-color",["interpolate",["linear"],["get","n"],0,"#0c1424",mx*.25,"#ffd54a",mx*.6,"#ff9f43",mx,"#ff4d5e"])}
+ $("kTot").textContent=fmt.format(a.length);
+ $("kReg").textContent=new Set(a.map(t=>t.region).filter(r=>r!=="Sin región")).size;
+ $("kCom").textContent=new Set(a.map(t=>t.comuna).filter(Boolean)).size||"–";
+ lista();graficos(a);
+}
+let chR,chB;
+function graficos(a){
+ const regs=ORDER.filter(r=>a.some(t=>t.region===r)).concat(a.some(t=>t.region==="Sin región")?["Sin región"]:[]);
+ const ds=Object.keys(BR).filter(k=>on[k]).map(k=>({label:BR[k].n,backgroundColor:BR[k].c,data:regs.map(r=>a.filter(t=>t.region===r&&t.marca===k).length)}));
+ const opt={indexAxis:"y",responsive:true,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:"#8ea1c0"},grid:{color:"#1c2b48"}},y:{stacked:true,ticks:{color:"#e9eef7",font:{size:10}},grid:{display:false}}}};
+ if(chR){chR.data.labels=regs;chR.data.datasets=ds;chR.update()}else chR=new Chart($("chReg"),{type:"bar",data:{labels:regs,datasets:ds},options:opt});
+ const ks=Object.keys(BR),bd={labels:ks.map(k=>BR[k].n),datasets:[{data:ks.map(k=>on[k]?ALL.filter(t=>t.marca===k).length:0),backgroundColor:ks.map(k=>BR[k].c),borderColor:"#0c1424"}]};
+ if(chB){chB.data=bd;chB.update()}else chB=new Chart($("chBrand"),{type:"doughnut",data:bd,options:{plugins:{legend:{position:"right",labels:{color:"#e9eef7",boxWidth:10,font:{size:11}}}},cutout:"62%"}});
+}
+function marcas(){
+ const box=$("brands");box.innerHTML="";
+ for(const k in BR){const n=ALL.filter(t=>t.marca===k).length,d=document.createElement("div");d.className="brand"+(on[k]?"":" off");
+  d.innerHTML=`<span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}<span class="n">${n}</span>`;
+  d.onclick=()=>{on[k]=!on[k];marcas();refrescar()};box.appendChild(d)}
+ $("legend").innerHTML="<b style='font-size:11px;letter-spacing:.1em'>FORMATO · ALTURA MAQUETA</b><br>"+Object.keys(BR).map(k=>`<span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${BR[k].c}"></span> ${BR[k].n} · ${BR[k].f}`).join("<br>");
+}
+function filtrados(){const q=$("q").value.trim().toLowerCase(),r=$("fReg").value;return vis().filter(t=>(!r||t.region===r)&&(!q||(t.nombre+" "+t.comuna+" "+t.region).toLowerCase().includes(q)))}
+function lista(){const a=filtrados(),ul=$("list");ul.innerHTML="";
+ a.slice(0,300).forEach(t=>{const li=document.createElement("li");li.innerHTML=`<span class="dot" style="width:10px;height:10px;border-radius:2px;background:${BR[t.marca].c};flex:none"></span><div>${t.nombre}<small>${[t.comuna,t.region].filter(Boolean).join(" · ")}</small></div>`;li.onclick=()=>ir(t);ul.appendChild(li)});
+ if(a.length>300)ul.insertAdjacentHTML("beforeend",`<li><small>… y ${a.length-300} más. Refina la búsqueda.</small></li>`)}
+function popup(t){return`<b style="color:${BR[t.marca].c}">${t.nombre}</b><br><small>${BR[t.marca].f}</small><br>${[t.direccion,t.comuna].filter(Boolean).join(", ")}<br>${t.region}${t.horario?`<br>🕒 ${t.horario}`:""}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}" target="_blank" rel="noopener">Cómo llegar ↗</a>`}
+function ir(t){$("side").classList.remove("open");map.flyTo({center:[t.lon,t.lat],zoom:16.2,pitch:62,bearing:-25,duration:2200});new maplibregl.Popup().setLngLat([t.lon,t.lat]).setHTML(popup(t)).addTo(map)}
+
+function descargar(nom,txt,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nom;a.click()}
+$("csv").onclick=()=>{const a=filtrados(),h="marca;nombre;comuna;region;direccion;lat;lon\n";descargar("tiendas_cencosud.csv","﻿"+h+a.map(t=>[BR[t.marca].n,t.nombre,t.comuna,t.region,t.direccion||"",t.lat,t.lon].map(v=>String(v).replace(/;/g,",")).join(";")).join("\n"),"text/csv")};
+$("gj").onclick=()=>descargar("tiendas_cencosud.geojson",JSON.stringify(fcPts(filtrados())),"application/geo+json");
+$("q").oninput=lista;$("fReg").onchange=lista;$("menu").onclick=()=>$("side").classList.toggle("open");
+
+/* ---------- Herramientas ---------- */
+const tog=(id,f)=>{$(id).onclick=()=>{const b=$(id);b.classList.toggle("on");f(b.classList.contains("on"))}};
+tog("bSat",v=>{map.setLayoutProperty("sat","visibility",v?"visible":"none");map.setLayoutProperty("dark","visibility",v?"none":"visible")});
+tog("bHeat",v=>map.setLayoutProperty("heat","visibility",v?"visible":"none"));
+tog("bReg",v=>map.setLayoutProperty("regFill","visibility",v?"visible":"none"));
+tog("bCov",v=>{mode=v?"cov":"";$("cov").style.display=v?"block":"none";map.getCanvas().style.cursor=v?"crosshair":"";if(!v)map.getSource("circ").setData({type:"FeatureCollection",features:[]})});
+$("bHome").onclick=()=>map.flyTo({...HOME,duration:1800});
+let lastCov=null;$("rad").oninput=e=>{$("rv").textContent=e.target.value;if(lastCov)cobertura(lastCov)};
+function cobertura(ll){lastCov=ll;const km=+$("rad").value,p=[ll.lng,ll.lat];
+ map.getSource("circ").setData(circulo(p[0],p[1],km));
+ const a=vis().map(t=>({t,d:hav(p,[t.lon,t.lat])}));
+ let h=`<table><tr><th>Marca</th><th>En radio</th><th>Más cercana</th></tr>`;
+ for(const k in BR){if(!on[k])continue;const b=a.filter(x=>x.t.marca===k).sort((x,y)=>x.d-y.d);if(!b.length)continue;
+  h+=`<tr><td><span style="color:${BR[k].c}">■</span> ${BR[k].n}</td><td>${b.filter(x=>x.d<=km).length}</td><td>${b[0].t.nombre.slice(0,22)}<br><small>${b[0].d.toFixed(1)} km</small></td></tr>`}
+ const tot=a.filter(x=>x.d<=km).length;
+ $("covOut").innerHTML=`<b>${tot}</b> tiendas a ≤ ${km} km del punto (${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}).`+h+"</table>"}
+let tourOn=false;
+$("bTour").onclick=async()=>{tourOn=!tourOn;$("bTour").classList.toggle("on",tourOn);$("bTour").textContent=tourOn?"■ Detener":"▶ Recorrido malls";
+ const ms=ALL.filter(t=>t.marca==="mall");for(const m of ms){if(!tourOn)break;map.flyTo({center:[m.lon,m.lat],zoom:16,pitch:65,bearing:Math.random()*120-60,duration:4000});
+  const pp=new maplibregl.Popup({closeButton:false}).setLngLat([m.lon,m.lat]).setHTML(popup(m)).addTo(map);await new Promise(r=>setTimeout(r,6500));pp.remove()}
+ tourOn=false;$("bTour").classList.remove("on");$("bTour").textContent="▶ Recorrido malls"};
+
+let iniciado=false;
+async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
+ ALL=await cargar();
+ ALL.forEach(t=>{t.region=t.region&&t.region!=="Sin región"?t.region:regionDe(t.lon,t.lat)});
+ const regs=ORDER.filter(r=>ALL.some(t=>t.region===r));$("fReg").innerHTML+=regs.map(r=>`<option>${r}</option>`).join("");
+ if(REG){map.addSource("reg",{type:"geojson",data:REG});
+  map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.45}});
+  map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.5}})}
+ map.addSource("pts",{type:"geojson",data:fcPts([])});map.addSource("bld",{type:"geojson",data:fcBld([])});
+ map.addSource("circ",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+ map.addLayer({id:"heat",type:"heatmap",source:"pts",maxzoom:13,layout:{visibility:"none"},paint:{"heatmap-radius":["interpolate",["linear"],["zoom"],3,8,12,30],"heatmap-intensity":.9,
+  "heatmap-color":["interpolate",["linear"],["heatmap-density"],0,"rgba(0,0,0,0)",.2,"#1f5fa8",.45,"#4aa3e8",.7,"#ffd54a",1,"#ff4d5e"]}});
+ map.addLayer({id:"circF",type:"fill",source:"circ",paint:{"fill-color":"#ff8a1f","fill-opacity":.08}});
+ map.addLayer({id:"circL",type:"line",source:"circ",paint:{"line-color":"#ff8a1f","line-width":2,"line-dasharray":[2,1]}});
+ map.addLayer({id:"pts",type:"circle",source:"pts",maxzoom:14.5,paint:{"circle-color":["get","color"],"circle-radius":["interpolate",["linear"],["zoom"],3,["match",["get","marca"],"mall",6,"jumbo",5,4],12,9],"circle-stroke-color":"#060a13","circle-stroke-width":1.2,"circle-opacity":["interpolate",["linear"],["zoom"],12,1,14.5,0]}});
+ map.addLayer({id:"bld",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["!=",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-base":0,"fill-extrusion-opacity":.88,"fill-extrusion-vertical-gradient":true}});
+ map.addLayer({id:"bldMall",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["==",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-opacity":.38}});
+ for(const id of["pts","bld","bldMall"]){map.on("click",id,e=>{if(mode)return;const t=ALL.find(x=>x.id===e.features[0].properties.id);if(t)new maplibregl.Popup().setLngLat(e.lngLat).setHTML(popup(t)).addTo(map)});
+  map.on("mouseenter",id,()=>{if(!mode)map.getCanvas().style.cursor="pointer"});map.on("mouseleave",id,()=>{if(!mode)map.getCanvas().style.cursor=""})}
+ map.on("click",e=>{if(mode==="cov")cobertura(e.lngLat)});
+ marcas();refrescar();
+}
+map.on("load",init);map.on("idle",init);const _iv=setInterval(()=>{if(iniciado)clearInterval(_iv);else init()},600);
+</script>
+</body>
+</html>

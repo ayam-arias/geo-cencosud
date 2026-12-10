@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Canasta Saludable 3D · GeoIAN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 16 2z%22 fill=%22%2322d3ee%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%224%22 fill=%22%23ff8a1f%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060a13;--panel:#0c1424;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--geo-cyan:#22d3ee;--ia-naranjo:#ff8a1f;--verde:#3fbf5f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe8f7;font:15px/1.4 'Segoe UI',system-ui,sans-serif;color:#1d2a3a}
+canvas#c{display:block;width:100%;height:100%}
+.hud{position:fixed;pointer-events:none;z-index:3}
+.pill{background:rgba(255,255,255,.92);border-radius:18px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:3px solid #fff}
+#hudL{left:12px;top:12px;max-width:290px}
+#hudL h3{margin:0 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#1f5fa8}
+#mis{list-style:none;margin:0;padding:0;font-size:14px}#mis li{padding:2px 0}#mis li.ok{color:#2a9a49;font-weight:700}
+#alergia{margin-top:6px;font-size:13px;background:#ffe4e6;border-radius:10px;padding:6px 8px;color:#9b1c2c;display:none}
+#hudR{right:12px;top:12px;display:flex;gap:8px;align-items:flex-start}
+.stat{text-align:center;min-width:74px}.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5a6b82}
+#barWrap{left:50%;bottom:22px;transform:translateX(-50%);width:min(520px,80vw)}
+#bar{height:22px;border-radius:12px;background:#1d2a3a;border:3px solid #fff;position:relative;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#barFill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffd54a,#ffb300);transition:width .3s}
+#barSpent{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#4aa3e8,#4aa3e8 6px,#3b8bd0 6px,#3b8bd0 12px);transition:all .3s}
+#barTicks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 2px),rgba(255,255,255,.5) calc(100%/15 - 2px) calc(100%/15))}
+#barLbl{text-align:center;font-size:12px;font-weight:700;color:#1d2a3a;margin-top:4px;text-shadow:0 1px 0 #fff}
+#prompt{left:50%;bottom:78px;transform:translateX(-50%);display:none;font-weight:700;font-size:16px;background:#1f5fa8;color:#fff;border-color:#9fd0ff}
+#toast{left:50%;top:22%;transform:translateX(-50%);font-size:22px;font-weight:800;display:none;text-align:center}
+#palti{left:12px;bottom:12px;display:flex;align-items:flex-end;gap:6px;max-width:360px}
+#palti .say{font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
+.box{background:#fff;border-radius:24px;border:5px solid #e8f3ff;max-width:980px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.box h2{margin:0 0 4px;font-size:24px;color:#1f5fa8}.sub{color:#5a6b82;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.prod{border:3px solid #e3ecf6;border-radius:18px;padding:12px;text-align:center;position:relative;background:linear-gradient(#fff,#f6faff)}
+.prod .em{font-size:52px;line-height:1.1}.prod h4{margin:4px 0;font-size:16px}
+.prod .price{font-size:18px;font-weight:800;color:#b07800}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin:2px;font-weight:700}
+.tag.cl{background:#e6f6ea;color:#1f7a3a}.tag.imp{background:#eef2f7;color:#4b5b70}.tag.al{background:#ffe4e6;color:#9b1c2c}
+.sellos{display:flex;gap:4px;justify-content:center;min-height:46px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.sello{width:44px;height:44px;background:#000;color:#fff;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:6.5px;font-weight:800;line-height:1.05;text-align:center;padding:4px}
+.sello b{font-size:7.5px}
+.libre{font-size:12px;color:#2a9a49;font-weight:700}
+.big{font-size:17px;font-weight:800;border:none;border-radius:14px;padding:10px 18px;cursor:pointer;background:#3fbf5f;color:#fff;box-shadow:0 4px 0 #2a8c45}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 #2a8c45}
+.big.blue{background:#4aa3e8;box-shadow:0 4px 0 #1f5fa8}.big.gray{background:#9aa8b8;box-shadow:0 4px 0 #6d7a89}
+.big:disabled{background:#c8d1db;box-shadow:none;cursor:not-allowed}
+.prod .big{width:100%;margin-top:6px;font-size:15px;padding:8px}
+.warn{position:absolute;top:8px;right:8px;font-size:20px}
+#start .box{max-width:760px;text-align:center}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.opt{border:3px solid #e3ecf6;border-radius:16px;padding:10px 14px;cursor:pointer;background:#fff;font-weight:700;min-width:120px}
+.opt.sel{border-color:#4aa3e8;background:#eaf5ff}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d0dbe8;cursor:pointer;display:inline-block}
+.sw.sel{box-shadow:0 0 0 3px #1f5fa8}
+input#nom{font-size:16px;padding:8px 12px;border-radius:12px;border:3px solid #e3ecf6;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e3ecf6;text-align:left}
+.stars{font-size:46px;letter-spacing:6px}
+#pad{position:fixed;right:14px;bottom:70px;z-index:4;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:6px}
+#pad button{border:none;border-radius:16px;background:rgba(255,255,255,.85);font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+#pad #pAct{background:#3fbf5f;color:#fff;font-size:20px}
+.foot{font-size:11px;color:#6d7a89;margin-top:12px}.foot a{color:#1f5fa8}
+.eco{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.eco a{font-size:12px;padding:5px 10px;border-radius:10px;background:#eaf5ff;color:#1f5fa8;text-decoration:none;font-weight:700}
+@media (pointer:coarse){#pad{display:grid}#barWrap{bottom:14px}#palti{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud pill" id="hudL"><h3 id="lvlName">Misión</h3><ul id="mis"></ul><div id="alergia"></div></div>
+<div class="hud" id="hudR">
+ <div class="pill stat"><b id="sCoins">0</b><span>🪙 Monedas</span></div>
+ <div class="pill stat"><b id="sPts">0</b><span>⭐ Puntos</span></div>
+ <div class="pill stat" id="tBox"><b id="sTime">∞</b><span>⏱ Tiempo</span></div>
+ <div class="pill stat"><b id="sCart">0</b><span>🛒 Carro</span></div>
+</div>
+<div class="hud" id="barWrap"><div id="bar"><div id="barFill"></div><div id="barSpent"></div><div id="barTicks"></div></div><div id="barLbl">Monedas disponibles</div></div>
+<div class="hud pill" id="prompt"></div>
+<div class="hud pill" id="toast"></div>
+<div class="hud" id="palti"><svg width="70" height="84" viewBox="0 0 70 84" aria-label="Palti, la palta guía"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#ff9fb0" opacity=".7"/><circle cx="49" cy="42" r="3" fill="#ff9fb0" opacity=".7"/></svg><div class="pill say" id="say">¡Hola! Soy Palti 🥑. Recoge monedas y arma tu canasta saludable.</div></div>
+
+<div id="pad"><span></span><button id="pU">▲</button><span></span><button id="pL">◀</button><button id="pAct">🛒</button><button id="pR">▶</button><span></span><button id="pD">▼</button><span></span></div>
+
+<!-- Inicio -->
+<div class="modal" id="start" style="display:flex"><div class="box">
+ <svg width="90" height="108" viewBox="0 0 70 84"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+ <h2 style="font-size:32px">🛒 Canasta Saludable 3D</h2>
+ <p class="sub">Recorre los pasillos del supermercado, junta monedas y elige alimentos sin sellos, nacionales y seguros para tu alergia.</p>
+ <div><b>¿Quién juega?</b></div>
+ <div class="opts" id="who"><div class="opt sel" data-v="nina">👧 Niña</div><div class="opt" data-v="nino">👦 Niño</div></div>
+ <div class="opts" id="shirt"></div>
+ <input id="nom" maxlength="14" placeholder="Tu nombre" value="">
+ <div style="margin-top:12px"><b>Elige tu nivel</b></div>
+ <div class="opts" id="lvls"></div>
+ <button class="big" id="go" style="margin-top:8px;font-size:20px">¡A comprar! ▶</button>
+ <p class="foot">Controles: ⬆⬇ o W/S avanzar · ⬅➡ o A/D girar · E o Espacio mirar estante / pagar · en celular usa los botones.<br>
+ Contenido educativo vinculado a la Ley 20.606 de etiquetado de alimentos y al Sistema Elige Vivir Sano. Precios y sellos son ilustrativos.</p>
+ <div class="eco"><a href="index.html">🗺 Mapa Cencosud 3D</a><a href="https://ayam-arias.github.io/chile-3d/" target="_blank" rel="noopener">🏔 Chile 3D</a><a href="https://ayam-arias.github.io" target="_blank" rel="noopener">🗂 Portafolio</a><a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a></div>
+ <p class="foot">GeoIAN · Ian Arias · Análisis Geoespacial. Prototipo independiente; sin vínculo oficial con Cencosud ni con el Ministerio de Desarrollo Social. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</p>
+</div></div>
+
+<!-- Estante -->
+<div class="modal" id="shelf"><div class="box"><h2 id="shT">Estante</h2><p class="sub" id="shS"></p><div class="grid" id="shG"></div><div style="text-align:right;margin-top:12px"><button class="big gray" id="shX">Seguir paseando ✕</button></div></div></div>
+<!-- Resultados -->
+<div class="modal" id="res"><div class="box" style="max-width:760px"><div style="text-align:center"><h2 id="rT">¡Compra terminada!</h2><div class="stars" id="rS"></div><p class="sub" id="rM"></p></div><div id="rB"></div><div id="rTips" style="margin-top:12px"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="big blue" id="rAgain">↻ Repetir</button><button class="big" id="rNext">Siguiente nivel ▶</button><button class="big gray" id="rMenu">Menú</button></div><div id="rRank" style="margin-top:12px"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+/* ======================= DATOS ======================= */
+const S={A:"AZÚCARES",G:"GRASAS SATURADAS",N:"SODIO",C:"CALORÍAS"};
+const CAT=[
+ {id:"frutas",n:"Frutas",e:"🍎",col:0xff6b5b,shape:"sph",items:[
+  {n:"Manzana",e:"🍎",p:1,o:"CL",g:"fruta"},{n:"Frutillas",e:"🍓",p:2,o:"CL",g:"fruta"},{n:"Plátano",e:"🍌",p:1,o:"IMP",g:"fruta"},{n:"Fruta en almíbar",e:"🥫",p:2,o:"IMP",g:"fruta",s:["A"]}]},
+ {id:"verduras",n:"Verduras",e:"🥬",col:0x5cc45c,shape:"sph",items:[
+  {n:"Lechuga",e:"🥬",p:1,o:"CL",g:"verdura"},{n:"Zanahoria",e:"🥕",p:1,o:"CL",g:"verdura"},{n:"Palta",e:"🥑",p:2,o:"CL",g:"verdura"},{n:"Brócoli",e:"🥦",p:2,o:"IMP",g:"verdura"}]},
+ {id:"lacteos",n:"Lácteos y alternativas",e:"🥛",col:0xf3f6fb,shape:"cyl",items:[
+  {n:"Leche descremada",e:"🥛",p:2,o:"CL",g:"lacteo",a:["leche"]},{n:"Yogur natural",e:"🥣",p:1,o:"CL",g:"lacteo",a:["leche"]},{n:"Yogur con azúcar",e:"🍨",p:1,o:"IMP",g:"lacteo",a:["leche"],s:["A"]},{n:"Bebida de soya",e:"🫘",p:2,o:"IMP",g:"lacteo",a:["soya"]},{n:"Queso fresco",e:"🧀",p:2,o:"CL",g:"lacteo",a:["leche"]}]},
+ {id:"cereales",n:"Panadería y cereales",e:"🍞",col:0xd9a35b,shape:"box",items:[
+  {n:"Pan integral",e:"🍞",p:1,o:"CL",g:"cereal",a:["gluten"]},{n:"Avena en hojuelas",e:"🌾",p:1,o:"CL",g:"cereal",a:["gluten"]},{n:"Arroz integral",e:"🍚",p:1,o:"IMP",g:"cereal"},{n:"Pan sin gluten",e:"🥖",p:2,o:"IMP",g:"cereal"},{n:"Cereal azucarado",e:"🥣",p:2,o:"IMP",g:"cereal",a:["gluten"],s:["A","C"]}]},
+ {id:"proteinas",n:"Proteínas y legumbres",e:"🥚",col:0xe8746b,shape:"box",items:[
+  {n:"Porotos",e:"🫘",p:1,o:"CL",g:"proteina"},{n:"Huevos",e:"🥚",p:2,o:"CL",g:"proteina",a:["huevo"]},{n:"Lentejas",e:"🟤",p:1,o:"IMP",g:"proteina"},{n:"Jurel natural",e:"🐟",p:2,o:"CL",g:"proteina",a:["pescado"]},{n:"Salchichas",e:"🌭",p:2,o:"IMP",g:"proteina",s:["G","N"]}]},
+ {id:"despensa",n:"Despensa",e:"🫒",col:0x9b7bd6,shape:"box",items:[
+  {n:"Aceite de oliva",e:"🫒",p:3,o:"CL",g:"extra"},{n:"Fideos",e:"🍝",p:1,o:"CL",g:"cereal",a:["gluten"]},{n:"Mantequilla de maní",e:"🥜",p:2,o:"IMP",g:"extra",a:["mani"],s:["C"]},{n:"Mermelada",e:"🍯",p:2,o:"CL",g:"extra",s:["A"]}]},
+ {id:"bebidas",n:"Bebidas y agua",e:"💧",col:0x4aa3e8,shape:"cyl",items:[
+  {n:"Agua mineral",e:"💧",p:1,o:"CL",g:"agua"},{n:"Jugo natural",e:"🧃",p:2,o:"CL",g:"agua"},{n:"Néctar",e:"🧃",p:1,o:"CL",g:"agua",s:["A"]},{n:"Bebida gaseosa",e:"🥤",p:2,o:"IMP",g:"agua",s:["A","C"]}]},
+ {id:"snacks",n:"Snacks y dulces",e:"🍪",col:0xffb340,shape:"box",items:[
+  {n:"Nueces",e:"🌰",p:3,o:"CL",g:"extra",a:["frutos secos"]},{n:"Papas fritas",e:"🍟",p:2,o:"IMP",g:"extra",s:["N","G","C"]},{n:"Chocolate",e:"🍫",p:2,o:"IMP",g:"extra",a:["leche"],s:["A","G","C"]},{n:"Galletas rellenas",e:"🍪",p:1,o:"IMP",g:"extra",a:["gluten"],s:["A","G","C"]}]}];
+const GRUPO={fruta:"🍎 1 fruta",verdura:"🥬 1 verdura",lacteo:"🥛 1 lácteo o alternativa",cereal:"🍞 1 cereal o pan",proteina:"🥚 1 proteína",agua:"💧 1 bebida sin sellos"};
+const ALERG=[{n:"Alergia a la proteína de la leche",a:"leche",t:"Busca bebida de soya en Lácteos."},{n:"Enfermedad celíaca (sin gluten)",a:"gluten",t:"Elige arroz integral o pan sin gluten."},{n:"Alergia al huevo",a:"huevo",t:"Porotos, lentejas o jurel son buenas proteínas."},{n:"Alergia al maní",a:"mani",t:"Ojo con la mantequilla de maní."}];
+const LV=[
+ {n:"Nivel 1 · Explorador",start:5,coins:8,time:0,need:["fruta","verdura","lacteo"],al:false},
+ {n:"Nivel 2 · Chef saludable",start:4,coins:9,time:180,need:["fruta","verdura","lacteo","cereal","proteina"],al:false},
+ {n:"Nivel 3 · Súper experto",start:3,coins:9,time:150,need:["fruta","verdura","lacteo","cereal","proteina","agua"],al:true}];
+const SHIRTS=["#ff8a1f","#4aa3e8","#3fbf5f","#ff4d5e","#b98cff","#ffd54a"];
+const HAIR={nina:0x4a2a17,nino:0x2b1a10};
+
+/* ======================= ESTADO ======================= */
+let cfg={who:"nina",shirt:SHIRTS[0],lvl:0,name:""};
+let st=null,paused=true,audio=null;
+try{const s=JSON.parse(localStorage.getItem("cs3d_cfg")||"null");if(s)Object.assign(cfg,s)}catch(e){}
+
+/* ======================= ESCENA ======================= */
+const R=new THREE.WebGLRenderer({canvas:$("c"),antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xcfe8f7);scene.fog=new THREE.Fog(0xcfe8f7,45,90);
+const cam=new THREE.PerspectiveCamera(55,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb8c8d8,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(12,30,14);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-35,right:35,top:40,bottom:-40,near:1,far:80});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});
+const W=20,ZN=-30,ZS=30;
+// Piso ajedrezado
+function tex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+const floorT=tex(256,256,(g)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?"#f4f1ea":"#e2ddd2";g.fillRect(i*64,j*64,64,64)}});
+floorT.wrapS=floorT.wrapT=THREE.RepeatWrapping;floorT.repeat.set(10,15);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W*2,ZS-ZN),new THREE.MeshLambertMaterial({map:floorT}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// Muros bajos de color
+const wallM=M(0xfff3d6);
+[[0,ZN,W*2,.6],[0,ZS,W*2,.6],[-W,0,.6,ZS-ZN],[W,0,.6,ZS-ZN]].forEach(([x,z,w,d],i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,4,d),i===1?M(0xbfe3c8):wallM);m.position.set(x,2,z);m.receiveShadow=true;scene.add(m)});
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(W*2,.5,.7),M(0x3fbf5f));stripe.position.set(0,3.4,ZN+.05);scene.add(stripe);
+// Obstáculos AABB
+const OB=[];const addOB=(x0,x1,z0,z1)=>OB.push([x0,x1,z0,z1]);
+// Góndolas
+const GX=[-12,-4,4,12],GZ0=-20,GZ1=6;
+const FACES=[];
+function label(text,sub,bg,fg="#fff",w=512,h=160){return tex(w,h,(g)=>{g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(6,6,w-12,h-12,28):g.rect(6,6,w-12,h-12);g.fill();g.lineWidth=8;g.strokeStyle="#fff";g.stroke();g.fillStyle=fg;g.textAlign="center";let fs=58;do{g.font=`bold ${fs}px Segoe UI, sans-serif`;fs-=2}while(g.measureText(text).width>w-50&&fs>20);g.fillText(text,w/2,sub?82:100);if(sub){g.font="bold 34px Segoe UI, sans-serif";g.fillText(sub,w/2,132)}})}
+const geos={sph:new THREE.SphereGeometry(.16,12,10),cyl:new THREE.CylinderGeometry(.13,.13,.42,12),box:new THREE.BoxGeometry(.3,.38,.22)};
+const dummy=new THREE.Object3D();
+GX.forEach((gx,gi)=>{
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.6,GZ1-GZ0),M(0xf7f7f2));body.position.set(gx,1.3,(GZ0+GZ1)/2);body.castShadow=body.receiveShadow=true;scene.add(body);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(1.7,.12,GZ1-GZ0+.1),M(0x1f5fa8));top.position.set(gx,2.66,(GZ0+GZ1)/2);scene.add(top);
+ addOB(gx-.85,gx+.85,GZ0,GZ1);
+ [-1,1].forEach((side,si)=>{
+  const cat=CAT[gi*2+si],fx=gx+side*.8;
+  FACES.push({cat,x:fx,side});
+  for(let lv=0;lv<3;lv++){const sh=new THREE.Mesh(new THREE.BoxGeometry(.5,.05,GZ1-GZ0),M(0xcfd6de));sh.position.set(fx+side*.2,.35+lv*.75,(GZ0+GZ1)/2);scene.add(sh)}
+  const n=Math.floor((GZ1-GZ0)/.55)*3,inst=new THREE.InstancedMesh(geos[cat.shape],M(0xffffff),n);let k=0;const base=new THREE.Color(cat.col);
+  for(let lv=0;lv<3;lv++)for(let z=GZ0+.4;z<GZ1-.3&&k<n;z+=.55){dummy.position.set(fx+side*.2,.35+lv*.75+(cat.shape==="sph"?.17:.22),z);dummy.rotation.y=Math.random()*.6;dummy.updateMatrix();inst.setMatrixAt(k,dummy.matrix);
+   const c=base.clone().offsetHSL((Math.random()-.5)*.12,0,(Math.random()-.5)*.18);inst.setColorAt(k,c);k++}
+  inst.count=k;inst.castShadow=true;scene.add(inst);
+  // cartel de la cara
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1),new THREE.MeshBasicMaterial({map:label(cat.e+" "+cat.n.split(" ")[0],null,"#"+new THREE.Color(cat.col).getHexString(),cat.col===0xf3f6fb?"#1f5fa8":"#fff",512,160),transparent:true}));
+  sg.position.set(fx+side*.02,3.25,(GZ0+GZ1)/2);sg.rotation.y=side*Math.PI/2;scene.add(sg);
+  [GZ0+3,GZ1-3].forEach(z=>{const s2=sg.clone();s2.position.z=z;s2.scale.set(.7,.7,.7);scene.add(s2)});
+ });
+});
+// Carteles de pasillo colgantes
+[-16,-8,0,8,16].forEach((x,i)=>{const t=new THREE.Mesh(new THREE.PlaneGeometry(4,1.25),new THREE.MeshBasicMaterial({map:label("PASILLO "+(i+1),null,"#1f5fa8"),side:THREE.DoubleSide}));t.scale.set(.8,.8,.8);t.position.set(x,6.1,GZ1+1.2);scene.add(t);
+ const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.8),M(0x888888));c.position.set(x,7,GZ1+1.2);scene.add(c)});
+// Feria del fondo (cajones)
+for(let x=-17;x<=17;x+=2.2){const cr=new THREE.Mesh(new THREE.BoxGeometry(1.9,.7,1.4),M(0xb7834a));cr.position.set(x,.5,-26);cr.castShadow=true;scene.add(cr);
+ const fr=new THREE.InstancedMesh(geos.sph,M(0xffffff),12);const fc=new THREE.Color([0xff4d5e,0xffb340,0x7bd84a,0xffd54a,0xff7aa0][Math.abs(Math.round(x))%5]);
+ for(let k=0;k<12;k++){dummy.position.set(x-.7+(k%4)*.46,.98,-26.45+Math.floor(k/4)*.45);dummy.updateMatrix();fr.setMatrixAt(k,dummy.matrix);fr.setColorAt(k,fc.clone().offsetHSL(0,0,(Math.random()-.5)*.15))}scene.add(fr)}
+addOB(-19,19,-27,-25);
+const feria=new THREE.Mesh(new THREE.PlaneGeometry(8,1.6),new THREE.MeshBasicMaterial({map:label("🧺 FERIA DE LA SEMANA","Fruta y verdura de temporada","#3fbf5f","#fff",1024,200)}));feria.position.set(0,3.4,ZN+.4);scene.add(feria);
+// Cajas
+const CX=[-14,-6,2,10];
+CX.forEach(x=>{const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.1,3.2),M(0x4aa3e8));b.position.set(x,.55,16);b.castShadow=true;scene.add(b);
+ const tp=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,3.3),M(0x2b2f3a));tp.position.set(x,1.15,16);scene.add(tp);
+ const l=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2),M(0x888888));l.position.set(x,2.1,14.6);scene.add(l);
+ const s=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.1),M(0x3fbf5f,{emissive:0x1e6b30}));s.position.set(x,3.1,14.6);scene.add(s);addOB(x-.75,x+.75,14.4,17.6)});
+const cajasT=new THREE.Mesh(new THREE.PlaneGeometry(10,1.6),new THREE.MeshBasicMaterial({map:label("💳 CAJAS · PAGA AQUÍ",null,"#ff8a1f"),side:THREE.DoubleSide}));cajasT.position.set(-2,5.6,16);scene.add(cajasT);
+// Luces de techo
+for(let x=-16;x<=16;x+=8)for(let z=-22;z<=22;z+=11){const l=new THREE.Mesh(new THREE.BoxGeometry(3,.08,.6),new THREE.MeshBasicMaterial({color:0xfffbe8}));l.position.set(x,6.5,z);scene.add(l)}
+addOB(-21,-19.6,ZN,ZS);addOB(19.6,21,ZN,ZS);addOB(-21,21,ZN-1,ZN+.4);addOB(-21,21,ZS-.4,ZS+1);
+
+/* ======================= PERSONAJE CABEZÓN ======================= */
+function makeKid(who,shirt){
+ const g=new THREE.Group(),skin=M(0xf2c9a0),sh=M(new THREE.Color(shirt)),pants=M(0x2f3e5c),hairM=M(HAIR[who]),black=M(0x14181f);
+ const legs=[];[-.13,.13].forEach(x=>{const l=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(.09,.08,.5,10),pants);m.position.y=-.25;l.add(m);const s=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),black);s.scale.set(1,.6,1.4);s.position.set(0,-.52,-.04);l.add(s);l.position.set(x,.58,0);g.add(l);legs.push(l)});
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.6,14),sh);body.position.y=.88;g.add(body);
+ const bTop=new THREE.Mesh(new THREE.SphereGeometry(.24,14,10),sh);bTop.position.y=1.17;bTop.scale.y=.5;g.add(bTop);
+ if(who==="nina"){const sk=new THREE.Mesh(new THREE.CylinderGeometry(.3,.42,.28,16),sh);sk.position.y=.6;g.add(sk)}
+ const arms=[];[-.3,.3].forEach(x=>{const a=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,8),sh);m.rotation.x=Math.PI/2;m.position.z=-.25;a.add(m);const h=new THREE.Mesh(new THREE.SphereGeometry(.085,8,8),skin);h.position.z=-.52;a.add(h);a.position.set(x,1.08,0);a.rotation.x=.35;g.add(a);arms.push(a)});
+ const head=new THREE.Group();head.position.y=1.72;g.add(head);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(.5,24,20),skin);hd.scale.set(1,.98,.95);hd.castShadow=true;head.add(hd);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.53,24,16,0,Math.PI*2,0,Math.PI*.55),hairM);hair.rotation.x=.25;hair.position.z=.04;head.add(hair);
+ const back=new THREE.Mesh(new THREE.SphereGeometry(.52,20,16,0,Math.PI*2,Math.PI*.35,Math.PI*.4),hairM);back.position.z=.06;back.rotation.x=-.5;head.add(back);
+ if(who==="nina"){[-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),hairM);p.position.set(s*.52,.05,.15);head.add(p);const b=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),M(0xff4d8a));b.position.set(s*.45,.2,.12);head.add(b)})}
+ [-.17,.17].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.075,10,10),black);e.scale.set(.8,1.15,.5);e.position.set(x,.02,-.46);head.add(e);
+  const w=new THREE.Mesh(new THREE.SphereGeometry(.022,6,6),M(0xffffff));w.position.set(x+.02,.06,-.5);head.add(w);
+  const ck=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),M(0xff9fb0));ck.scale.set(1,.6,.3);ck.position.set(x*1.55,-.13,-.4);head.add(ck)});
+ const sm=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,6,14,Math.PI),black);sm.position.set(0,-.17,-.47);sm.rotation.z=Math.PI;head.add(sm);
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),M(0xe9b78c));nose.position.set(0,-.06,-.49);head.add(nose);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});
+ g.userData={legs,arms,head};return g;
+}
+function makeCart(){
+ const g=new THREE.Group(),wire=new THREE.LineBasicMaterial({color:0x8a97a8}),grid=new THREE.Group();
+ const bk=new THREE.BoxGeometry(1,.6,1.3);const e=new THREE.LineSegments(new THREE.EdgesGeometry(bk),wire);e.position.y=.95;g.add(e);
+ const glass=new THREE.Mesh(bk,new THREE.MeshLambertMaterial({color:0xbcd3ea,transparent:true,opacity:.28}));glass.position.y=.95;g.add(glass);
+ for(let i=-.4;i<=.41;i+=.2){const l=new THREE.Mesh(new THREE.BoxGeometry(.015,.6,1.3),M(0x9aa8b8));l.position.set(i,.95,0);grid.add(l)}g.add(grid);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(.9,.04,1.2),M(0x9aa8b8));base.position.y=.3;g.add(base);
+ const red=new THREE.Mesh(new THREE.BoxGeometry(1.04,.12,1.34),M(0xff4d5e));red.position.y=1.26;g.add(red);
+ const handle=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.1,8),M(0xff4d5e));handle.rotation.z=Math.PI/2;handle.position.set(0,1.2,.72);g.add(handle);
+ [[-.4,-.55],[.4,-.55],[-.4,.55],[.4,.55]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,12),M(0x222831));w.rotation.z=Math.PI/2;w.position.set(x,.1,z);g.add(w);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.25),M(0x9aa8b8));p.position.set(x,.2,z);g.add(p)});
+ const load=new THREE.Group();load.position.y=.72;g.add(load);g.userData.load=load;
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g;
+}
+const player=new THREE.Group();scene.add(player);let kid=null;const cart=makeCart();cart.position.set(0,0,-1.05);player.add(cart);
+function buildKid(){if(kid)player.remove(kid);kid=makeKid(cfg.who,cfg.shirt);player.add(kid)}
+
+/* ======================= MONEDAS ======================= */
+const coinGeo=new THREE.CylinderGeometry(.35,.35,.08,24),coinM=new THREE.MeshPhongMaterial({color:0xffc928,emissive:0x6b4a00,shininess:90});
+const coinSpots=[[-16,-14],[-16,2],[-8,-17],[-8,-3],[-8,9],[0,-12],[0,4],[8,-18],[8,-6],[8,10],[16,-10],[16,4],[-12,-23],[12,-23],[0,-23],[-16,11],[16,11]];
+let coins=[];
+function placeCoins(n){coins.forEach(c=>scene.remove(c));coins=[];const sp=[...coinSpots].sort(()=>Math.random()-.5).slice(0,n);
+ sp.forEach(([x,z])=>{const c=new THREE.Mesh(coinGeo,coinM);c.rotation.x=Math.PI/2;c.position.set(x,.9,z);c.castShadow=true;scene.add(c);coins.push(c)})}
+
+/* ======================= AUDIO ======================= */
+function beep(f=660,d=.12,type="triangle",v=.12){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={coin:()=>{beep(880,.08);setTimeout(()=>beep(1320,.12),70)},buy:()=>{beep(523,.1);setTimeout(()=>beep(784,.15),90)},bad:()=>beep(160,.3,"sawtooth",.08),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*130))};
+
+/* ======================= CONTROLES ======================= */
+const keys={};
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(["e"," ","enter"].includes(e.key.toLowerCase())&&!paused){e.preventDefault();accion()}if(e.key==="Escape")cerrarEstante()});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+[["pU","arrowup"],["pD","arrowdown"],["pL","arrowleft"],["pR","arrowright"]].forEach(([id,k])=>{const b=$(id);
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+$("pAct").addEventListener("pointerdown",e=>{e.preventDefault();if(!paused)accion()});
+
+/* ======================= JUEGO ======================= */
+function toast(t,c="#1f5fa8"){const el=$("toast");el.innerHTML=t;el.style.color=c;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",1500)}
+function decir(t){$("say").innerHTML=t}
+function nuevo(lvl){
+ cfg.lvl=lvl;const L=LV[lvl];buildKid();
+ st={L,wallet:L.start,spent:0,pts:0,cart:[],t:L.time,done:new Set(),al:L.al?ALERG[Math.floor(Math.random()*ALERG.length)]:null,heading:0,v:0,start:performance.now()};
+ player.position.set(-2,0,10);player.rotation.y=0;
+ cart.userData.load.clear();placeCoins(L.coins);
+ $("lvlName").textContent=L.n;$("tBox").style.display=L.time?"":"none";
+ if(st.al){$("alergia").style.display="block";$("alergia").innerHTML=`⚠️ <b>${cfg.name||"Tu personaje"}</b> tiene: ${st.al.n}. Revisa los alérgenos.`}else $("alergia").style.display="none";
+ decir(lvl===0?"¡Recoge las 🪙 del piso y busca los estantes! Acércate y pulsa <b>E</b> o 🛒 para mirar.":lvl===1?"Ahora cuentan los <b>sellos</b> ⬛. Prefiere alimentos sin sellos y de productores nacionales 🇨🇱.":"Nivel experto: cuida la alergia, el tiempo y elige <b>agua</b> para tomar 💧.");
+ hud();paused=false;
+}
+function hud(){
+ $("sCoins").textContent=st.wallet;$("sPts").textContent=st.pts;$("sCart").textContent=st.cart.length;
+ $("mis").innerHTML=st.L.need.map(g=>`<li class="${st.done.has(g)?"ok":""}">${st.done.has(g)?"✅":"⬜"} ${GRUPO[g]}</li>`).join("")+`<li>🏁 Luego paga en <b>Cajas</b></li>`;
+ const max=15,tot=Math.min(max,st.wallet+st.spent);
+ $("barFill").style.width=(st.wallet/max*100)+"%";$("barSpent").style.left=(st.wallet/max*100)+"%";$("barSpent").style.width=(Math.min(st.spent,max-st.wallet)/max*100)+"%";
+ $("barLbl").textContent=`🪙 ${st.wallet} disponibles · ${st.spent} gastadas · quedan ${coins.length} monedas en el piso`;
+}
+function caraCercana(){let best=null,bd=1e9;const p=player.position;
+ for(const f of FACES){if(p.z<GZ0-.5||p.z>GZ1+.5)continue;const dx=(p.x-f.x)*f.side;if(dx<0||dx>3.2)continue;if(dx<bd){bd=dx;best=f}}return best}
+function enCaja(){const p=player.position;return p.z>11.5&&p.z<19&&p.x>-19&&p.x<16}
+function accion(){if($("shelf").style.display==="flex")return;
+ if(enCaja())return pagar();const f=caraCercana();if(f)abrirEstante(f.cat);else toast("Acércate a un estante 🛒")}
+function sellosHTML(s){return(s&&s.length)?s.map(k=>`<div class="sello"><span>ALTO EN</span><b>${S[k]}</b><span style="font-size:5px">Ministerio de Salud</span></div>`).join(""):`<span class="libre">✔ Sin sellos</span>`}
+function abrirEstante(cat){paused=true;$("shT").textContent=cat.e+" "+cat.n;
+ $("shS").innerHTML=`Tienes <b>🪙 ${st.wallet}</b>. Mira el precio, el origen, los sellos${st.al?" y los <b>alérgenos</b>":""}.`;
+ $("shG").innerHTML="";
+ cat.items.forEach(it=>{const d=document.createElement("div");d.className="prod";const al=st.al&&(it.a||[]).includes(st.al.a);
+  d.innerHTML=`${al?'<span class="warn" title="Contiene tu alérgeno">⚠️</span>':""}<div class="em">${it.e}</div><h4>${it.n}</h4><div class="price">🪙 ${it.p}</div>
+   <span class="tag ${it.o==="CL"?"cl":"imp"}">${it.o==="CL"?"🇨🇱 Nacional":"🌎 Importado"}</span>${(it.a||[]).map(a=>`<span class="tag al">Contiene ${a}</span>`).join("")}
+   <div class="sellos">${sellosHTML(it.s)}</div><button class="big">${it.p>st.wallet?"Faltan 🪙":"Al carro 🛒"}</button>`;
+  const b=d.querySelector("button");b.disabled=it.p>st.wallet;b.onclick=()=>{comprar(it,cat);cerrarEstante()};$("shG").appendChild(d)});
+ $("shelf").style.display="flex"}
+function cerrarEstante(){if($("shelf").style.display!=="flex")return;$("shelf").style.display="none";paused=false;last=performance.now()}
+$("shX").onclick=cerrarEstante;
+function comprar(it,cat){
+ st.wallet-=it.p;st.spent+=it.p;let p=0,msg=[];const ns=(it.s||[]).length;
+ if(ns===0){p+=10;msg.push("sin sellos +10")}else{p-=5*ns;msg.push(`${ns} sello${ns>1?"s":""} −${5*ns}`)}
+ if(it.o==="CL"){p+=3;msg.push("nacional +3")}
+ if(st.L.need.includes(it.g)&&!st.done.has(it.g)&&!(it.g==="agua"&&ns)){p+=10;st.done.add(it.g);msg.push("misión +10")}
+ const al=st.al&&(it.a||[]).includes(st.al.a);if(al){p-=25;msg.push("¡alérgeno! −25")}
+ st.pts+=p;st.cart.push({...it,pts:p,al});
+ // objeto 3D en el carro
+ const n=st.cart.length-1,ob=new THREE.Mesh(geos[cat.shape],M(cat.col));ob.scale.setScalar(1.3);ob.position.set(-.3+(n%3)*.3,.12+Math.floor(n/9)*.3,-.4+Math.floor(n/3)%3*.4);cart.userData.load.add(ob);
+ al?sfx.bad():sfx.buy();toast(`${it.e} ${p>=0?"+":""}${p} pts<br><span style="font-size:14px">${msg.join(" · ")}</span>`,al||p<0?"#c0263a":"#2a9a49");
+ if(al)decir(`¡Uy! ${it.n} contiene <b>${st.al.a}</b>. ${st.al.t}`);
+ else if(ns)decir(`${it.n} tiene ${ns} sello(s) "ALTO EN". Los sellos avisan exceso de azúcares, grasas saturadas, sodio o calorías.`);
+ else if(it.o==="CL")decir(`¡Bien! ${it.n} es nacional y sin sellos: apoyas a productores de Chile 🇨🇱.`);
+ if(st.L.need.every(g=>st.done.has(g)))decir("🎉 ¡Misión completa! Ve a las <b>Cajas</b> (al frente) para pagar.");
+ hud();
+}
+function pagar(){
+ if(!st.cart.length){toast("Tu carro está vacío 🛒");return}
+ paused=true;const L=st.L,comp=L.need.every(g=>st.done.has(g));
+ let bonus=0,rows=[];
+ if(comp){bonus+=20;rows.push(["Canasta completa","+20"])}
+ if(st.wallet>0){bonus+=st.wallet*2;rows.push([`Monedas ahorradas (${st.wallet})`,"+"+st.wallet*2])}
+ if(L.time&&st.t>0){const tb=Math.round(st.t/10);bonus+=tb;rows.push(["Tiempo sobrante","+"+tb])}
+ const total=st.pts+bonus,maxP=L.need.length*23+20+8,ratio=total/maxP,stars=ratio>.85?3:ratio>.55?2:ratio>.25?1:0;
+ sfx.win();
+ $("rT").textContent=comp?"¡Canasta saludable lista! 🎉":"Compra terminada";
+ $("rS").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+ $("rM").innerHTML=`${cfg.name||"Jugador"} · ${L.n} · <b>${total} puntos</b>`;
+ const sin=st.cart.filter(i=>!(i.s||[]).length).length,nac=st.cart.filter(i=>i.o==="CL").length;
+ $("rB").innerHTML=`<table><tr><th>Producto</th><th>Origen</th><th>Sellos</th><th>Pts</th></tr>${st.cart.map(i=>`<tr><td>${i.e} ${i.n}${i.al?" ⚠️":""}</td><td>${i.o==="CL"?"🇨🇱":"🌎"}</td><td>${(i.s||[]).length||"—"}</td><td>${i.pts}</td></tr>`).join("")}
+  ${rows.map(r=>`<tr><td colspan="3"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table>
+  <p style="text-align:center;font-size:14px">🟢 ${sin} de ${st.cart.length} sin sellos · 🇨🇱 ${nac} nacionales${st.al?` · alergia: ${st.al.n}`:""}</p>`;
+ const tips=[];if(!comp)tips.push("Te faltó completar la misión: "+L.need.filter(g=>!st.done.has(g)).map(g=>GRUPO[g]).join(", ")+".");
+ if(st.cart.some(i=>(i.s||[]).length))tips.push("Prefiere alimentos <b>sin sellos</b>: los sellos negros advierten exceso de azúcares, grasas saturadas, sodio o calorías.");
+ tips.push("Comer frutas y verduras de distintos colores todos los días es un hábito clave de una vida sana.");
+ tips.push("Para tomar, el <b>agua</b> es la mejor opción. ¡Y suma juego y actividad física!");
+ $("rTips").innerHTML=`<div style="background:#eaf9ee;border-radius:16px;padding:10px 14px"><b>🥑 Consejos de Palti · Elige vivir sano</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+ let rank=[];try{rank=JSON.parse(localStorage.getItem("cs3d_rank")||"[]")}catch(e){}
+ rank.push({n:cfg.name||"Jugador",l:L.n.split(" · ")[0],p:total,s:stars});rank.sort((a,b)=>b.p-a.p);rank=rank.slice(0,8);
+ try{localStorage.setItem("cs3d_rank",JSON.stringify(rank))}catch(e){}
+ $("rRank").innerHTML=`<b>🏆 Mejores puntajes</b><table>${rank.map((r,i)=>`<tr><td>${i+1}. ${r.n}</td><td>${r.l}</td><td>${"★".repeat(r.s)}</td><td>${r.p}</td></tr>`).join("")}</table>`;
+ $("rNext").style.display=cfg.lvl<2?"":"none";$("res").style.display="flex";
+}
+$("rAgain").onclick=()=>{$("res").style.display="none";nuevo(cfg.lvl)};
+$("rNext").onclick=()=>{$("res").style.display="none";nuevo(cfg.lvl+1)};
+$("rMenu").onclick=()=>{$("res").style.display="none";$("start").style.display="flex";paused=true};
+function finTiempo(){toast("⏱ ¡Se acabó el tiempo!","#c0263a");if(st.cart.length)pagar();else{paused=true;setTimeout(()=>{$("start").style.display="flex"},1500)}}
+
+/* ======================= MENÚ ======================= */
+function sel(box,v){[...$(box).children].forEach(c=>c.classList.toggle("sel",c.dataset.v===String(v)))}
+$("shirt").innerHTML=SHIRTS.map(c=>`<span class="sw" data-v="${c}" style="background:${c}"></span>`).join("");
+$("lvls").innerHTML=LV.map((l,i)=>`<div class="opt" data-v="${i}">${["🌱","🍳","🏅"][i]} ${l.n.split(" · ")[1]}<br><small style="font-weight:400">${l.need.length} grupos${l.time?" · "+l.time+" s":""}${l.al?" · alergia":""}</small></div>`).join("");
+$("who").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.who=v;sel("who",v);buildKid()}};
+$("shirt").onclick=e=>{const v=e.target.dataset.v;if(v){cfg.shirt=v;sel("shirt",v);buildKid()}};
+$("lvls").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v!=null){cfg.lvl=+v;sel("lvls",v)}};
+$("nom").value=cfg.name;sel("who",cfg.who);sel("shirt",cfg.shirt);sel("lvls",cfg.lvl);
+$("go").onclick=()=>{cfg.name=$("nom").value.trim();try{localStorage.setItem("cs3d_cfg",JSON.stringify(cfg))}catch(e){}$("start").style.display="none";beep(700,.05);nuevo(cfg.lvl)};
+buildKid();player.position.set(-2,0,10);
+
+/* ======================= BUCLE ======================= */
+function choca(x,z){const r=.75;for(const[a,b,c,d]of OB)if(x>a-r&&x<b+r&&z>c-r&&z<d+r)return true;return false}
+const camPos=new THREE.Vector3(-2,5,17),look=new THREE.Vector3();let last=performance.now(),tAcc=0;
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener("resize",resize);resize();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ const t=now/1000;coins.forEach((c,i)=>{c.rotation.z=t*3+i;c.position.y=.9+Math.sin(t*3+i)*.12});
+ if(st&&!paused){
+  const fw=(keys.arrowup||keys.w)?1:(keys.arrowdown||keys.s)?-1:0,tr=(keys.arrowleft||keys.a)?1:(keys.arrowright||keys.d)?-1:0;
+  player.rotation.y+=tr*2.4*dt;st.v+=((fw*6.5)-st.v)*Math.min(1,dt*6);
+  const h=player.rotation.y,dx=-Math.sin(h)*st.v*dt,dz=-Math.cos(h)*st.v*dt,p=player.position;
+  const fx=-Math.sin(h)*.5,fz=-Math.cos(h)*.5;
+  if(!choca(p.x+dx+fx,p.z+fz))p.x+=dx;if(!choca(p.x+fx,p.z+dz+fz))p.z+=dz;
+  const u=kid.userData,sw=Math.sin(t*10)*Math.min(1,Math.abs(st.v)/3);u.legs[0].rotation.x=sw*.6;u.legs[1].rotation.x=-sw*.6;kid.position.y=Math.abs(sw)*.05;u.head.rotation.z=sw*.05;
+  for(let i=coins.length-1;i>=0;i--){const c=coins[i];if(Math.hypot(c.position.x-p.x,c.position.z-p.z)<1.3){scene.remove(c);coins.splice(i,1);st.wallet++;sfx.coin();toast("🪙 +1","#b07800");hud()}}
+  const f=caraCercana(),pr=$("prompt");
+  if(enCaja()){pr.style.display="block";pr.innerHTML=st.cart.length?"💳 Pulsa <b>E</b> / 🛒 para pagar":"Primero llena tu carro 🛒"}
+  else if(f){pr.style.display="block";pr.innerHTML=`${f.cat.e} ${f.cat.n} · pulsa <b>E</b> / 🛒 para mirar`}else pr.style.display="none";
+  if(st.L.time){tAcc+=dt;if(tAcc>=1){tAcc=0;st.t--;$("sTime").textContent=st.t;$("sTime").style.color=st.t<=20?"#c0263a":"";if(st.t<=0)finTiempo()}}
+ }else if(!st){player.rotation.y=Math.sin(t*.5)*.6+Math.PI;}
+ const h=player.rotation.y,p=player.position;
+ const target=st?new THREE.Vector3(p.x+Math.sin(h)*5.6,4.6,p.z+Math.cos(h)*5.6):new THREE.Vector3(p.x+Math.sin(t*.2)*4,2.6,p.z-5);
+ camPos.lerp(target,st?.12:.05);cam.position.copy(camPos);
+ look.set(p.x-Math.sin(h)*2.2,1.3,p.z-Math.cos(h)*2.2);if(!st)look.set(p.x,1.4,p.z);cam.lookAt(look);
+ R.render(scene,cam);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
