@@ -133,7 +133,7 @@ let ALL=[],REG=null,mode="";
 
 /* ---------- Datos: JSON del repo → Overpass en vivo → demo ---------- */
 const MALLS="Costanera Center|Alto Las Condes|Florida Center|Portal La Dehesa|Portal Ñuñoa|Portal La Reina|Portal El Llano|Portal Rancagua|Portal Temuco|Portal Osorno|Portal Belloto";
-const QUERY=`[out:json][timeout:90];area["ISO3166-1"="CL"][admin_level=2]->.a;(nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$",i](area.a);nwr["shop"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)( |$)",i](area.a);nwr["shop"="mall"]["operator"~"Cencosud",i](area.a);nwr["shop"="mall"]["name"~"${MALLS}",i](area.a););out center tags;`;
+const QUERY=`[out:json][timeout:60];area["ISO3166-1"="CL"][admin_level=2]->.a;(nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$"](area.a);nwr["shop"~"^(supermarket|department_store|doityourself|hardware|convenience|mall)$"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)"](area.a);nwr["shop"="mall"]["name"~"${MALLS}"](area.a););out center tags;`;
 function clasificar(t){const n=(t.brand||t.name||"").trim().toLowerCase(),s=t.shop;
  if(s==="mall")return"mall";if(/^jumbo/.test(n))return"jumbo";if(/^santa isabel/.test(n))return"santaisabel";
  if(/^paris/.test(n)&&["department_store","clothes","mall","yes",undefined].includes(s))return"paris";
@@ -146,7 +146,8 @@ async function cargar(){
  try{REG=REG_INLINE||await getJSON("data/regiones.geojson")}catch(e){REG=null}
  try{const d=await getJSON("data/tiendas.json");if(d.tiendas?.length){setSrc("ok","OSM · JSON del repositorio",d.generado);return d.tiendas}}catch(e){}
  try{setSrc("live","Consultando OpenStreetMap en vivo…");
-  const d=await getJSON("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(QUERY)});
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  const d=await getJSON("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(QUERY),signal:ac.signal});clearTimeout(to);
   const seen=new Set(),out=[];
   for(const el of d.elements){const t=el.tags||{},m=clasificar(t),lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!m||lat==null)continue;
    const k=m+lat.toFixed(4)+lon.toFixed(4);if(seen.has(k))continue;seen.add(k);

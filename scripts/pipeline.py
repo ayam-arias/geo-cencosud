@@ -32,10 +32,10 @@ MALLS = (
 QUERY = f"""[out:json][timeout:180];
 area["ISO3166-1"="CL"][admin_level=2]->.a;
 (
-  nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$",i](area.a);
-  nwr["shop"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)( |$)",i](area.a);
-  nwr["shop"="mall"]["operator"~"Cencosud",i](area.a);
-  nwr["shop"="mall"]["name"~"{MALLS}",i](area.a);
+  nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)$"](area.a);
+  nwr["shop"~"^(supermarket|department_store|doityourself|hardware|convenience|mall)$"]["name"~"^(Jumbo|Santa Isabel|Paris|Easy|Spid)"](area.a);
+  nwr["shop"="mall"]["operator"~"Cencosud"](area.a);
+  nwr["shop"="mall"]["name"~"{MALLS}"](area.a);
 );
 out center tags;"""
 
