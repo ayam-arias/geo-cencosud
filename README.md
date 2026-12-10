@@ -16,7 +16,8 @@ Prototipo (MVP) con dos piezas:
 - **Ficha de tienda:** dirección, horario OSM, tienda más cercana de la misma marca y de otra marca, red Cencosud a ≤ 3 km, maqueta 3D y enlace a OpenStreetMap.
 - **Cuentas en el juego (como Topoblox):** apodo + PIN, partida guardada en la nube (personaje, tienda, niveles, récords, insignias), puntajes y ranking semanal e histórico en Supabase. También se puede jugar como invitado.
 - **Tienda jugable:** Jumbo, Santa Isabel o Spid (Spid siempre con reloj).
-- **Espacios para logos oficiales:** ver `assets/logos/LEEME.md`.
+- **Logos de marca:** simbología del mapa, fichas, leyenda y juego con los logos de Cencosud, Jumbo, Santa Isabel, Spid, Paris, Easy y Puntos Cencosud (`assets/logos/`). Ícono de pestaña con el logo de Cencosud.
+- **Música ambiental en el juego:** lounge de supermercado original generado en el navegador con Web Audio (piano eléctrico, bajo, escobillas y campanita de aviso); se activa o silencia con 🎵 o la tecla M.
 
 ## Mapa 3D · funciones
 - Mapa oscuro o satelital con relieve (DEM), maquetas 3D esquemáticas por formato (hipermercado, supermercado, tienda por departamento, mejoramiento del hogar, centro comercial, tienda rápida).
@@ -56,7 +57,7 @@ MapLibre GL JS 5 (proyección globo) · Chart.js 4 · Three.js r128 · Supabase 
 - Cortés, F. (s. f.). *Chile-GeoJSON* [Repositorio]. GitHub. https://github.com/fcortes/Chile-GeoJSON
 
 ## Créditos y descargos
-Prototipo independiente con fines demostrativos; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud. El personaje guía "Palti" y los personajes del juego son diseños originales. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.
+Prototipo independiente con fines demostrativos; las marcas y logos pertenecen a sus titulares y se usan solo para presentar el prototipo a Cencosud. El personaje guía "Palti" y los personajes del juego son diseños originales. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.
 
 ## Autor
 **Ian Arias · Análisis Geoespacial (GeoIAN)** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias-carrasco/) · [Portafolio](https://ayam-arias.github.io)

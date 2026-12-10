@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoIAN · Cencosud 3D — Red de tiendas en Chile</title>
 <meta name="description" content="Atlas 3D de la red de tiendas Cencosud en Chile por región: Jumbo, Santa Isabel, Spid, Paris, Easy y centros comerciales, sobre relieve 3D.">
-<link rel="icon" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-cencosud.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{--bg:#060a13;--panel:#0c1424;--panel-2:#101b30;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--accent-2:#1f5fa8;
@@ -366,6 +368,18 @@ $("bTour").onclick=async()=>{tourOn=!tourOn;$("bTour").classList.toggle("on",tou
   fichaTienda(m);await new Promise(r=>setTimeout(r,6500))}
  tourOn=false;$("bTour").classList.remove("on");$("bTour").textContent="▶ Recorrido malls"};
 
+/* Simbología: logo de cada marca como ícono del mapa (Cenco Malls: ícono genérico propio) */
+async function iconosMarca(){
+ await GeoMarcas.cargarLogos();
+ const S=96,cargar=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+ for(const k of Object.keys(BR)){
+  const c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),img=GeoMarcas.LOGO[k]?await cargar(GeoMarcas.LOGO[k]):null;
+  g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=6;g.shadowOffsetY=2;
+  if(img){const r=Math.min((S-10)/img.width,(S-10)/img.height);g.drawImage(img,(S-img.width*r)/2,(S-img.height*r)/2,img.width*r,img.height*r)}
+  else{g.fillStyle=BR[k].c;g.beginPath();g.arc(S/2,S/2,S/2-6,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#1d2a3a";
+   g.fillRect(S*.3,S*.36,S*.4,S*.3);g.fillStyle=BR[k].c;for(let i=0;i<3;i++)g.fillRect(S*(.35+i*.11),S*.42,S*.06,S*.07);g.fillStyle="#1d2a3a";g.font=`900 ${S*.15}px Segoe UI,sans-serif`;g.textAlign="center";g.fillText("MALL",S/2,S*.82)}
+  if(map.hasImage("m_"+k))map.removeImage("m_"+k);map.addImage("m_"+k,g.getImageData(0,0,S,S),{pixelRatio:2})}
+}
 let iniciado=false;
 async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  ALL=await cargar();
@@ -381,9 +395,14 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
   "heatmap-color":["interpolate",["linear"],["heatmap-density"],0,"rgba(0,0,0,0)",.2,"#1f5fa8",.45,"#4aa3e8",.7,"#ffd54a",1,"#ff4d5e"]}});
  map.addLayer({id:"circF",type:"fill",source:"circ",paint:{"fill-color":"#ff8a1f","fill-opacity":.08}});
  map.addLayer({id:"circL",type:"line",source:"circ",paint:{"line-color":"#ff8a1f","line-width":2,"line-dasharray":[2,1]}});
- map.addLayer({id:"pts",type:"circle",source:"pts",maxzoom:14.5,paint:{"circle-color":["get","color"],"circle-radius":["interpolate",["linear"],["zoom"],3,["match",["get","marca"],"mall",6,"jumbo",5,4],12,9],"circle-stroke-color":"#060a13","circle-stroke-width":1.2,"circle-opacity":["interpolate",["linear"],["zoom"],12,1,14.5,0]}});
+ await iconosMarca();
+ map.addLayer({id:"pts",type:"symbol",source:"pts",layout:{"icon-image":["concat","m_",["get","marca"]],"icon-allow-overlap":true,"icon-ignore-placement":true,
+  "symbol-sort-key":["match",["get","marca"],"mall",6,"jumbo",5,"paris",4,"easy",3,"santaisabel",2,1],
+  "icon-size":["interpolate",["linear"],["zoom"],2,["match",["get","marca"],"mall",.34,"jumbo",.3,.24],8,["match",["get","marca"],"mall",.6,.5],15,["match",["get","marca"],"mall",1,.85]],
+  "icon-anchor":["step",["zoom"],"center",13,"bottom"]}});
  map.addLayer({id:"bld",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["!=",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-base":0,"fill-extrusion-opacity":.9,"fill-extrusion-vertical-gradient":true}});
  map.addLayer({id:"bldMall",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["==",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-opacity":.38}});
+ map.moveLayer("pts");
  const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
  for(const id of["pts","bld","bldMall"]){
   map.on("click",id,e=>{if(mode)return;const t=ALL.find(x=>x.id===e.features[0].properties.id);if(t)fichaTienda(t)});
@@ -392,7 +411,7 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  if(REG)map.on("dblclick","regFill",e=>{e.preventDefault();irRegion(e.features[0].properties.region)});
  map.on("click",e=>{if(mode==="cov")cobertura(e.lngLat)});
  marcas();refrescar();
- GeoMarcas.cargarLogos().then(()=>{marcas();regiones()});
+ marcas();regiones();
  const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);else setTimeout(()=>map.fitBounds(CHILE,{padding:HOME_PAD(),pitch:0,bearing:0,duration:3500}),1200);vistaBtn();
 }
 map.on("load",init);map.on("idle",init);const _iv=setInterval(()=>{if(iniciado)clearInterval(_iv);else init()},600);

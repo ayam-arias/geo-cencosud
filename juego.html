@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Canasta Saludable 3D · GeoIAN</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 16 2z%22 fill=%22%2322d3ee%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%224%22 fill=%22%23ff8a1f%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-cencosud.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 :root{--bg:#060a13;--panel:#0c1424;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--geo-cyan:#22d3ee;--ia-naranjo:#ff8a1f;--verde:#3fbf5f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <div class="hud pill" id="hudL"><h3 id="lvlName">Misión</h3><ul id="mis"></ul><div id="alergia"></div></div>
 <div class="hud" id="hudR">
  <div class="pill stat"><b id="sCoins">0</b><span>🪙 Monedas</span></div>
- <div class="pill stat"><b id="sPts">0</b><span>⭐ Puntos</span></div>
+ <div class="pill stat"><b id="sPts">0</b><span><img src="assets/logos/puntos.png" alt="" style="height:16px;vertical-align:-4px" onerror="this.remove()"> Puntos</span></div>
  <div class="pill stat" id="tBox"><b id="sTime">∞</b><span>⏱ Tiempo</span></div>
  <div class="pill stat"><b id="sCart">0</b><span>🛒 Carro</span></div>
 </div>
@@ -91,6 +93,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <div class="hud pill" id="prompt"></div>
 <div class="hud pill" id="toast"></div>
 <div class="hud pill" id="hudAcct"></div>
+<button id="bMus" title="Música ambiental (M)" style="position:fixed;left:12px;top:50%;z-index:4;border:3px solid #fff;border-radius:50%;width:46px;height:46px;font-size:20px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer">🎵</button>
 <div class="hud" id="palti"><svg width="70" height="84" viewBox="0 0 70 84" aria-label="Palti, la palta guía"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#ff9fb0" opacity=".7"/><circle cx="49" cy="42" r="3" fill="#ff9fb0" opacity=".7"/></svg><div class="pill say" id="say">¡Hola! Soy Palti 🥑. Recoge monedas y arma tu canasta saludable.</div></div>
 
 <div id="pad"><span></span><button id="pU">▲</button><span></span><button id="pL">◀</button><button id="pAct">🛒</button><button id="pR">▶</button><span></span><button id="pD">▼</button><span></span></div>
@@ -98,6 +101,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <!-- Inicio -->
 <div class="modal" id="start" style="display:flex"><div class="box">
  <svg width="90" height="108" viewBox="0 0 70 84"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+ <div><img src="assets/logos/cencosud-completo.png" alt="Cencosud" style="height:54px;width:auto" onerror="this.remove()"></div>
  <h2 style="font-size:32px">🛒 Canasta Saludable 3D</h2>
  <div class="acct" id="acct"></div>
  <p class="sub">Recorre los pasillos del supermercado, junta monedas y elige alimentos sin sellos, nacionales y seguros para tu alergia.</p>
@@ -111,7 +115,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
  <div class="opts" id="lvls"></div>
  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="big" id="go" style="font-size:20px">¡A comprar! ▶</button><button class="big blue" id="bRank" style="font-size:18px">🏆 Ranking</button></div>
  <div class="brandstrip" id="marcas"></div>
- <p class="foot">Controles: ⬆⬇ o W/S avanzar · ⬅➡ o A/D girar · E o Espacio mirar estante / pagar · en celular usa los botones.<br>
+ <div style="margin-top:6px;font-size:14px"><label style="cursor:pointer"><input type="checkbox" id="chkMus" checked> 🎵 Música ambiental del supermercado</label></div>
+ <p class="foot">Controles: ⬆⬇ o W/S avanzar · ⬅➡ o A/D girar · E o Espacio mirar estante / pagar · M música · en celular usa los botones.<br>
  Contenido educativo vinculado a la Ley 20.606 de etiquetado de alimentos y al Sistema Elige Vivir Sano. Precios y sellos son ilustrativos.</p>
  <div class="eco"><a href="index.html">🗺 Mapa Cencosud 3D</a><a href="https://ayam-arias.github.io/chile-3d/" target="_blank" rel="noopener">🏔 Chile 3D</a><a href="https://ayam-arias.github.io" target="_blank" rel="noopener">🗂 Portafolio</a><a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a></div>
  <p class="foot">GeoIAN · Ian Arias · Análisis Geoespacial. Prototipo independiente; sin vínculo oficial con Cencosud ni con el Ministerio de Desarrollo Social. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</p>
@@ -358,9 +363,50 @@ function placeCoins(n){coins.forEach(c=>scene.remove(c));coins=[];const sp=[...c
 function beep(f=660,d=.12,type="triangle",v=.12){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
 const sfx={coin:()=>{beep(880,.08);setTimeout(()=>beep(1320,.12),70)},buy:()=>{beep(523,.1);setTimeout(()=>beep(784,.15),90)},bad:()=>beep(160,.3,"sawtooth",.08),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*130))};
 
+/* ======================= MÚSICA AMBIENTAL (original, generada en el navegador) =======================
+   Lounge suave de supermercado: piano eléctrico, bajo, escobillas y una campanita de aviso
+   cada cierto tiempo. Progresión y melodía propias (no reproduce canciones existentes). */
+const MUS=(()=>{
+ let ctx=null,master=null,on=false,timer=null,nextT=0,paso=0,compas=0,ultAviso=0;
+ const BPM=88,SPB=60/BPM/2; // corcheas
+ const nota=m=>440*Math.pow(2,(m-69)/12);
+ // Progresión en Fa mayor: Fmaj7 · Dm9 · Gm7 · C9 · Am7 · Dm7 · Gm7 · C7sus
+ const ACORDES=[[53,57,60,64],[50,53,57,60,64],[55,58,62,65],[48,52,55,58,62],[57,60,64,67],[50,53,57,60],[55,58,62,65],[48,53,55,58]];
+ const BAJO=[41,38,43,36,45,38,43,36];
+ const ESCALA=[65,67,69,72,74,77,79,81]; // pentatónica de Fa
+ function voz(f,t,d,tipo,vol,trem){const o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(vol*.35,t+d*.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  if(trem){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=5;lg.gain.value=vol*.25;l.connect(lg);lg.connect(g.gain);l.start(t);l.stop(t+d)}
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+ function escobilla(t,v){const n=ctx.createBufferSource(),b=ctx.createBuffer(1,ctx.sampleRate*.08,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  n.buffer=b;const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=6000;const g=ctx.createGain();g.gain.value=v;n.connect(f);f.connect(g);g.connect(master);n.start(t)}
+ function aviso(t){[[76,0],[72,.45]].forEach(([m,dt])=>{voz(nota(m),t+dt,1.6,"sine",.16,false);voz(nota(m+12),t+dt,1.2,"sine",.05,false)})}
+ function programar(){
+  while(nextT<ctx.currentTime+.25){
+   const a=ACORDES[compas%8],t=nextT;
+   if(paso===0){a.forEach(m=>{voz(nota(m),t,SPB*7.5,"triangle",.035,true);voz(nota(m+12),t,SPB*4,"sine",.012,false)})}
+   if(paso===4&&Math.random()<.6)a.slice(1).forEach(m=>voz(nota(m),t,SPB*3,"triangle",.025,true));
+   if(paso===0||paso===5)voz(nota(BAJO[compas%8]),t,SPB*(paso?2.5:4),"sine",.16,false);
+   if(paso===3)voz(nota(BAJO[compas%8]+7),t,SPB*1.5,"sine",.1,false);
+   escobilla(t,paso%2?.018:.03);
+   if(compas%8>=2&&[0,3,5].includes(paso)&&Math.random()<.45){const m=ESCALA[Math.floor(Math.random()*ESCALA.length)];voz(nota(m),t,SPB*(1.5+Math.random()*2),"sine",.05,true)}
+   nextT+=SPB;paso=(paso+1)%8;if(paso===0){compas++;if(ctx.currentTime-ultAviso>75&&compas%8===0&&Math.random()<.5){aviso(nextT);ultAviso=ctx.currentTime}}
+  }
+ }
+ return{
+  get on(){return on},
+  iniciar(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();
+   if(on)return;master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);master.gain.linearRampToValueAtTime(.55,ctx.currentTime+2);
+   on=true;nextT=ctx.currentTime+.1;paso=0;ultAviso=ctx.currentTime;timer=setInterval(programar,60);$("bMus").textContent="🎵";$("bMus").style.opacity=1}catch(e){}},
+  detener(){if(!on)return;on=false;clearInterval(timer);const m=master;m.gain.linearRampToValueAtTime(0,ctx.currentTime+.6);setTimeout(()=>m.disconnect(),800);$("bMus").textContent="🔇";$("bMus").style.opacity=.7},
+  alternar(){this.on?this.detener():this.iniciar();cfg.music=this.on;$("chkMus").checked=this.on;guardarLocal()}
+ }})();
+$("bMus").onclick=()=>MUS.alternar();
+$("chkMus").onchange=e=>{cfg.music=e.target.checked;e.target.checked?MUS.iniciar():MUS.detener();guardarLocal()};
+
 /* ======================= CONTROLES ======================= */
 const keys={};
-addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))return;keys[e.key.toLowerCase()]=true;if(["e"," ","enter"].includes(e.key.toLowerCase())&&!paused){e.preventDefault();accion()}if(e.key==="Escape")cerrarEstante()});
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))return;if(e.key.toLowerCase()==="m"&&!e.repeat)MUS.alternar();keys[e.key.toLowerCase()]=true;if(["e"," ","enter"].includes(e.key.toLowerCase())&&!paused){e.preventDefault();accion()}if(e.key==="Escape")cerrarEstante()});
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 [["pU","arrowup"],["pD","arrowdown"],["pL","arrowleft"],["pR","arrowright"]].forEach(([id,k])=>{const b=$(id);
  b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
@@ -471,7 +517,7 @@ function sel(box,v){[...$(box).children].forEach(c=>c.classList.toggle("sel",c.d
 $("shirt").innerHTML=SHIRTS.map(c=>`<span class="sw" data-v="${c}" style="background:${c}"></span>`).join("");
 function pintarNiveles(){$("lvls").innerHTML=LV.map((l,i)=>{const n=prog.niveles[i+1]||{},lk=!desbloqueado(i);return `<div class="opt${lk?" lock":""}" data-v="${i}">${lk?"🔒":["🌱","🍳","🏅"][i]} ${l.n.split(" · ")[1]}<br><small style="font-weight:400">${l.need.length} grupos${l.time?" · "+l.time+" s":""}${l.al?" · alergia":""}</small>${n.best!=null?`<br><small>${"★".repeat(n.stars||0)}${"☆".repeat(3-(n.stars||0))} · récord ${n.best}</small>`:""}</div>`}).join("");if(!desbloqueado(cfg.lvl))cfg.lvl=0;sel("lvls",cfg.lvl)}
 $("tiendas").innerHTML=Object.keys(TIENDAS).map(k=>`<div class="opt tienda" data-v="${k}"><span data-marca="${k}" data-alto="30"></span><small>${TIENDAS[k].d}</small></div>`).join("");
-$("marcas").innerHTML=`<small style="color:#6d7a89">Marcas del ecosistema:</small>`+["cencosud","jumbo","santaisabel","spid","paris","easy","mall"].map(k=>`<span data-marca="${k}" data-alto="22"></span>`).join("");
+$("marcas").innerHTML=`<small style="color:#6d7a89">Marcas del ecosistema:</small>`+["cencosud","jumbo","santaisabel","spid","paris","easy","puntos"].map(k=>`<span data-marca="${k}" data-alto="22"></span>`).join("");
 document.querySelectorAll("[data-marca]").forEach(GeoMarcas.pintar);
 GeoMarcas.cargarLogos().then(()=>aplicarTienda());
 $("tiendas").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.tienda=v;sel("tiendas",v);aplicarTienda();guardarNube()}};
@@ -481,8 +527,8 @@ $("tIn").onclick=()=>abrirAuth("in");$("tUp").onclick=()=>abrirAuth("up");$("aX"
 $("who").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.who=v;sel("who",v);buildKid();guardarNube()}};
 $("shirt").onclick=e=>{const v=e.target.dataset.v;if(v){cfg.shirt=v;sel("shirt",v);buildKid();guardarNube()}};
 $("lvls").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v!=null){if(!desbloqueado(+v)){toast("🔒 Consigue al menos ★ en el nivel anterior","#c0263a");return}cfg.lvl=+v;sel("lvls",v)}};
-$("nom").value=cfg.name;
-$("go").onclick=()=>{if(!ses)cfg.name=$("nom").value.trim();guardarNube();$("start").style.display="none";beep(700,.05);nuevo(cfg.lvl)};
+$("nom").value=cfg.name;$("chkMus").checked=cfg.music!==false;$("bMus").textContent=cfg.music===false?"🔇":"🎵";
+$("go").onclick=()=>{if(!ses)cfg.name=$("nom").value.trim();if(cfg.music!==false&&$("chkMus").checked)MUS.iniciar();guardarNube();$("start").style.display="none";beep(700,.05);nuevo(cfg.lvl)};
 pintarCuenta();player.position.set(-2,0,10);
 // Si hay sesión guardada, trae la partida más reciente desde la nube.
 if(ses)rpc("cs_cargar_partida",{p_token:ses.token}).then(r=>{if(r&&r.estado&&Object.keys(r.estado).length)aplicarEstado(r.estado);ses.grupo=r.grupo;pintarCuenta()}).catch(()=>{});
