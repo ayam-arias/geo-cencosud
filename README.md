@@ -11,6 +11,7 @@ Prototipo (MVP) con dos piezas:
 
 ## Novedades v2
 - **Atlas por región:** 16 regiones de norte a sur con ficha regional (tiendas por marca, superficie, densidad por 10 mil km², distancia típica a la tienda más cercana y comunas principales), resaltado y oscurecimiento del resto del país.
+- **Globo terráqueo:** abre con el planeta en imagen satelital y se acerca a Chile en vista cenital; se gira arrastrando, con zoom libre, y se puede cambiar a mapa plano.
 - **Relieve como Chile 3D:** mapa base oscuro, satelital, relieve sombreado o topográfico; sombreado del DEM; exageración vertical ajustable de 0 a 4×; giro automático, vista en planta y captura PNG.
 - **Ficha de tienda:** dirección, horario OSM, tienda más cercana de la misma marca y de otra marca, red Cencosud a ≤ 3 km, maqueta 3D y enlace a OpenStreetMap.
 - **Cuentas en el juego (como Topoblox):** apodo + PIN, partida guardada en la nube (personaje, tienda, niveles, récords, insignias), puntajes y ranking semanal e histórico en Supabase. También se puede jugar como invitado.
@@ -45,7 +46,7 @@ Pipeline `scripts/pipeline.py` → consulta Overpass API (OpenStreetMap) → cla
 Cascada de datos en el navegador: `data/tiendas.json` → Overpass en vivo → demo etiquetada (`data/demo.json`, ubicaciones aproximadas).
 
 ## Stack
-MapLibre GL JS 4.7 · Chart.js 4 · Three.js r128 · Supabase (PostgreSQL + RPC) · Python (requests, shapely) · GitHub Actions · GitHub Pages.
+MapLibre GL JS 5 (proyección globo) · Chart.js 4 · Three.js r128 · Supabase (PostgreSQL + RPC) · Python (requests, shapely) · GitHub Actions · GitHub Pages.
 
 ## Fuentes y referencias
 - Biblioteca del Congreso Nacional de Chile. (2012). *Ley 20.606 sobre composición nutricional de los alimentos y su publicidad*. https://www.bcn.cl/leychile/navegar?idNorma=1041570

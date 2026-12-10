@@ -6,7 +6,7 @@
 <title>GeoIAN · Cencosud 3D — Red de tiendas en Chile</title>
 <meta name="description" content="Atlas 3D de la red de tiendas Cencosud en Chile por región: Jumbo, Santa Isabel, Spid, Paris, Easy y centros comerciales, sobre relieve 3D.">
 <link rel="icon" href="assets/favicon.svg">
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{--bg:#060a13;--panel:#0c1424;--panel-2:#101b30;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--accent-2:#1f5fa8;
 --rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--blanco:#f3f6fb;--geo-cyan:#22d3ee;--ia-naranjo:#ff8a1f}
@@ -109,11 +109,11 @@ footer a{color:var(--muted)}
 <div id="map">
  <div class="tools">
   <div class="grp"><label>Mapa base</label>
-   <select id="base"><option value="dark">Oscuro</option><option value="sat">Satélite</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select></div>
+   <select id="base"><option value="sat" selected>Satélite</option><option value="dark">Oscuro</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select></div>
   <div class="grp"><label>Rotación · <b id="rotv">0°</b></label>
    <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn" id="rotL" style="width:auto" title="Girar 15° a la izquierda">↺</button><input type="range" id="rot" min="-180" max="180" step="1" value="0"><button class="btn" id="rotR" style="width:auto" title="Girar 15° a la derecha">↻</button></div>
    <button class="btn" id="rotN" style="margin-top:4px">⬆ Norte arriba</button>
-   <div style="font-size:10px;color:var(--muted);margin-top:4px">Con la mano: clic derecho y arrastrar (o Ctrl + arrastrar); en pantalla táctil, girar con dos dedos.</div></div>
+   <div style="font-size:10px;color:var(--muted);margin-top:4px">Arrastra para girar el globo y usa la rueda para acercar o alejar. Para rotar la vista: clic derecho y arrastrar (o Ctrl + arrastrar); en pantalla táctil, dos dedos.</div></div>
   <div class="grp"><label>Exageración del relieve · <b id="exv">1,5</b>×</label><input type="range" id="ex" min="0" max="4" step=".1" value="1.5"></div>
   <div class="grp" style="display:flex;flex-direction:column;gap:5px">
    <button class="btn on" id="bHs">⛰ Sombreado</button>
@@ -123,7 +123,9 @@ footer a{color:var(--muted)}
    <button class="btn" id="bRegTour">▶ Recorrer regiones</button>
    <div class="row" id="rtCtl" style="display:none;gap:4px"><button class="btn" id="rtPrev" style="width:auto">◀</button><button class="btn" id="rtPause" style="width:auto">⏸</button><button class="btn" id="rtNext" style="width:auto">▶</button></div>
    <button class="btn" id="bTour">▶ Recorrido malls</button>
+   <button class="btn on" id="bGlobo">🌎 Globo terráqueo</button>
    <button class="btn" id="bPlanta">⬔ Vista 3D</button>
+   <button class="btn" id="bMundo">🌐 Ver el planeta</button>
    <button class="btn" id="bCap">📷 Captura</button>
    <button class="btn" id="bHome">⌂ Todo Chile</button>
   </div>
@@ -146,7 +148,7 @@ footer a{color:var(--muted)}
  <span>Datos © OpenStreetMap (ODbL) · DEM AWS Terrain Tiles · Prototipo independiente; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud.</span>
  <span>Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</span>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="assets/marcas.js"></script>
 <script>
@@ -203,19 +205,20 @@ function setSrc(c,t,f){const s=$("src");s.className="src "+c;s.textContent=t;$("
 const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",TERR="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
 const CHILE=[[-76.2,-56.2],[-66.2,-17.3]];
 const HOME_PAD=()=>({top:30,bottom:30,left:innerWidth>900?200:20,right:innerWidth>900?40:20});
-const HOME={center:[-71.2,-37],zoom:3.6,pitch:0,bearing:0};
+const HOME={center:[-71,-33],zoom:1.9,pitch:0,bearing:0};
 const BASES={dark:"Canvas/World_Dark_Gray_Base",sat:"World_Imagery",relief:"World_Shaded_Relief",topo:"World_Topo_Map"};
-const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,bounds:CHILE,fitBoundsOptions:{padding:30},maxBounds:[[-100,-62],[-40,-10]],dragRotate:true,touchZoomRotate:true,touchPitch:true,attributionControl:{compact:true},canvasContextAttributes:{preserveDrawingBuffer:true},preserveDrawingBuffer:true,
+const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,renderWorldCopies:false,dragRotate:true,touchZoomRotate:true,touchPitch:true,attributionControl:{compact:true},canvasContextAttributes:{preserveDrawingBuffer:true},preserveDrawingBuffer:true,
  style:{version:8,sources:{
   ...Object.fromEntries(Object.entries(BASES).map(([k,v])=>[k,{type:"raster",tiles:[ESRI+v+"/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:k==="dark"||k==="relief"?13:19,attribution:"Base © Esri"}])),
   lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
   dem:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"DEM: AWS Terrain Tiles"},
   demh:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14}},
-  layers:[...Object.keys(BASES).map(k=>({id:"b_"+k,type:"raster",source:k,layout:{visibility:k==="dark"?"visible":"none"}})),
+  layers:[...Object.keys(BASES).map(k=>({id:"b_"+k,type:"raster",source:k,layout:{visibility:k==="sat"?"visible":"none"}})),
    {id:"hs",type:"hillshade",source:"demh",paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#02050c","hillshade-highlight-color":"#9fc4ff","hillshade-accent-color":"#0c1424"}},
    {id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.75}}],
+  projection:{type:"globe"},
   terrain:{source:"dem",exaggeration:1.5},
-  sky:{"sky-color":"#0b1730","horizon-color":"#1c2b48","fog-color":"#060a13","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2}}});
+  sky:{"sky-color":"#0b1730","horizon-color":"#1c2b48","fog-color":"#060a13","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,6,.4,9,0]}}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
 map.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
 
@@ -330,6 +333,8 @@ tog("bCov",v=>{mode=v?"cov":"";$("cov").style.display=v?"block":"none";map.getCa
 $("bHome").onclick=verChile;
 function vistaBtn(){$("bPlanta").textContent=map.getPitch()>5?"⬒ Vista cenital":"⬔ Vista 3D"}
 $("bPlanta").onclick=()=>{const p=map.getPitch()>5;map.easeTo({pitch:p?0:60,duration:1000})};
+$("bGlobo").onclick=()=>{const g=!$("bGlobo").classList.contains("on");$("bGlobo").classList.toggle("on",g);$("bGlobo").textContent=g?"🌎 Globo terráqueo":"🗺 Mapa plano";map.setProjection({type:g?"globe":"mercator"})};
+$("bMundo").onclick=()=>{if(rt.on)rtStop();map.flyTo({...HOME,duration:2200})};
 map.on("pitchend",vistaBtn);
 /* Rotación manual: arrastre, dos dedos, botones o deslizador. Nunca gira sola. */
 const syncRot=()=>{const b=Math.round(((map.getBearing()+540)%360)-180);$("rot").value=b;$("rotv").textContent=b+"°"};
@@ -369,7 +374,7 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
   map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.5}});
   const holes=[];REG.features.forEach(f=>polysDe(f.geometry).forEach(p=>holes.push(p[0])));
   map.addSource("fuera",{type:"geojson",data:{type:"Feature",geometry:{type:"Polygon",coordinates:[[[-179,-89],[179,-89],[179,89],[-179,89],[-179,-89]],...holes]}}});
-  map.addLayer({id:"fuera",type:"fill",source:"fuera",paint:{"fill-color":"#060a13","fill-opacity":.62}});
+  map.addLayer({id:"fuera",type:"fill",source:"fuera",paint:{"fill-color":"#060a13","fill-opacity":["interpolate",["linear"],["zoom"],2,0,3.5,.25,6,.5]}});
   map.addLayer({id:"regDim",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#060a13","fill-opacity":.55}});
   map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.55}});
   map.addLayer({id:"regSel",type:"line",source:"reg",filter:["==",["get","region"],""],paint:{"line-color":"#ff8a1f","line-width":3}})}
@@ -391,7 +396,7 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  map.on("click",e=>{if(mode==="cov")cobertura(e.lngLat)});
  marcas();refrescar();
  GeoMarcas.cargarLogos().then(()=>{marcas();regiones()});
- const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);else map.fitBounds(CHILE,{padding:HOME_PAD(),pitch:0,bearing:0,duration:0});vistaBtn();
+ const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);else setTimeout(()=>map.fitBounds(CHILE,{padding:HOME_PAD(),pitch:0,bearing:0,duration:3500}),1200);vistaBtn();
 }
 map.on("load",init);map.on("idle",init);const _iv=setInterval(()=>{if(iniciado)clearInterval(_iv);else init()},600);
 </script>
