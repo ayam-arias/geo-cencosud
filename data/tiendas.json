@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-10T05:56:55-03:00",
+ "generado": "2026-12-10T06:00:14-03:00",
  "fuente": "© OpenStreetMap contributors (ODbL) vía Overpass API",
- "total": 326,
+ "total": 376,
  "tiendas": [
   {
    "id": "n1707865628",
@@ -1093,6 +1093,17 @@
    "region": "Ñuble"
   },
   {
+   "id": "w415670608",
+   "marca": "mall",
+   "nombre": "Cenco Talcahuano",
+   "lat": -36.713085,
+   "lon": -73.114682,
+   "comuna": "Talcahuano",
+   "direccion": "Avenida Colón",
+   "horario": "",
+   "region": "Biobío"
+  },
+  {
    "id": "w912456959",
    "marca": "mall",
    "nombre": "Portal Temuco",
@@ -1126,6 +1137,17 @@
    "region": "Metropolitana"
   },
   {
+   "id": "n1764801838",
+   "marca": "mall",
+   "nombre": "Cenco Costanera",
+   "lat": -33.417692,
+   "lon": -70.605404,
+   "comuna": "Providencia",
+   "direccion": "Avenida Andrés Bello 2461",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
    "id": "w159707319",
    "marca": "mall",
    "nombre": "Cenco Costanera",
@@ -1134,6 +1156,28 @@
    "comuna": "Santiago",
    "direccion": "Avenida Andrés Bello 2425",
    "horario": "Mo-Su 09:00-21:00",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "w241795055",
+   "marca": "mall",
+   "nombre": "Cenco El Llano",
+   "lat": -33.48588,
+   "lon": -70.651448,
+   "comuna": "San Miguel",
+   "direccion": "Llano Subercaseaux 3519",
+   "horario": "Mo-Sa 08:30-20:00; Su 09:00-20:00",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "w36920839",
+   "marca": "mall",
+   "nombre": "Cenco Florida",
+   "lat": -33.510401,
+   "lon": -70.607045,
+   "comuna": "La Florida",
+   "direccion": "Avenida Vicuña Mackenna Oriente 6100",
+   "horario": "",
    "region": "Metropolitana"
   },
   {
@@ -1170,6 +1214,17 @@
    "region": "O'Higgins"
   },
   {
+   "id": "r8550401",
+   "marca": "mall",
+   "nombre": "Cenco Belloto",
+   "lat": -33.045578,
+   "lon": -71.421605,
+   "comuna": "Quilpué",
+   "direccion": "Avenida Ramón Freire 2414",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
    "id": "w132922719",
    "marca": "mall",
    "nombre": "Portal Quillota",
@@ -1181,6 +1236,39 @@
    "region": "Valparaíso"
   },
   {
+   "id": "n1102304505",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -23.645592,
+   "lon": -70.403483,
+   "comuna": "",
+   "direccion": "Balmaceda 2355",
+   "horario": "PH,Mo-Su 10:00-20:00",
+   "region": "Antofagasta"
+  },
+  {
+   "id": "w354351573",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -18.480047,
+   "lon": -70.316739,
+   "comuna": "Arica",
+   "direccion": "",
+   "horario": "",
+   "region": "Arica y Parinacota"
+  },
+  {
+   "id": "n3162020928",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -27.381992,
+   "lon": -70.317321,
+   "comuna": "Copiapó",
+   "direccion": "",
+   "horario": "",
+   "region": "Atacama"
+  },
+  {
    "id": "n4223386192",
    "marca": "paris",
    "nombre": "Paris",
@@ -1190,6 +1278,468 @@
    "direccion": "Manuel Montt",
    "horario": "",
    "region": "Biobío"
+  },
+  {
+   "id": "n1257043065",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -36.790712,
+   "lon": -73.066519,
+   "comuna": "Talcahuano",
+   "direccion": "Avenida Jorge Alessandri 3177",
+   "horario": "10:00-20:00",
+   "region": "Biobío"
+  },
+  {
+   "id": "n1276535957",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -36.825195,
+   "lon": -73.047627,
+   "comuna": "Concepción",
+   "direccion": "Castellón 539",
+   "horario": "Mo-Su 09:30-19:30; PH 11:00-18:30",
+   "region": "Biobío"
+  },
+  {
+   "id": "n3601562671",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -37.468192,
+   "lon": -72.353358,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Biobío"
+  },
+  {
+   "id": "n11414575530",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -36.713299,
+   "lon": -73.114797,
+   "comuna": "Talcahuano",
+   "direccion": "Avenida Colón",
+   "horario": "",
+   "region": "Biobío"
+  },
+  {
+   "id": "n3199246014",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -30.601972,
+   "lon": -71.198441,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Coquimbo"
+  },
+  {
+   "id": "n5178479770",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -29.957976,
+   "lon": -71.337992,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Coquimbo"
+  },
+  {
+   "id": "n5713608654",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -29.911708,
+   "lon": -71.257909,
+   "comuna": "La Serena",
+   "direccion": "Alberto Solari Magnasco 140",
+   "horario": "",
+   "region": "Coquimbo"
+  },
+  {
+   "id": "n1267876597",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -38.73265,
+   "lon": -72.610161,
+   "comuna": "Temuco",
+   "direccion": "Avenida Alemania 671",
+   "horario": "",
+   "region": "La Araucanía"
+  },
+  {
+   "id": "w317442704",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -38.73799,
+   "lon": -72.591009,
+   "comuna": "Temuco",
+   "direccion": "Arturo Prat 444",
+   "horario": "",
+   "region": "La Araucanía"
+  },
+  {
+   "id": "n1584594331",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -40.574331,
+   "lon": -73.130927,
+   "comuna": "Osorno",
+   "direccion": "Plaza Yungay 609",
+   "horario": "",
+   "region": "Los Lagos"
+  },
+  {
+   "id": "w463298687",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -39.814,
+   "lon": -73.244286,
+   "comuna": "Valdivia",
+   "direccion": "Caupolicán",
+   "horario": "",
+   "region": "Los Ríos"
+  },
+  {
+   "id": "n2090466960",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -34.99214,
+   "lon": -71.244855,
+   "comuna": "",
+   "direccion": "Avenida Bernardo O'Higgins 201",
+   "horario": "",
+   "region": "Maule"
+  },
+  {
+   "id": "n13565820424",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -35.431695,
+   "lon": -71.630463,
+   "comuna": "",
+   "direccion": "Avenida Circunvalación 30 Oriente 1055",
+   "horario": "Mo-Th 10:00-20:00; Fr-Sa 10:00-20:30; Su 11:00-20:00; PH unknown",
+   "region": "Maule"
+  },
+  {
+   "id": "n312090148",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.600141,
+   "lon": -70.57484,
+   "comuna": "Puente Alto",
+   "direccion": "Avenida Concha y Toro 1149",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n445000548",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.422482,
+   "lon": -70.608854,
+   "comuna": "Providencia",
+   "direccion": "Avenida Nueva Providencia",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n452594552",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.403232,
+   "lon": -70.57898,
+   "comuna": "Las Condes",
+   "direccion": "Avenida Presidente Kennedy 5413",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n496687920",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.510672,
+   "lon": -70.607576,
+   "comuna": "La Florida",
+   "direccion": "Avenida Vicuña Mackenna Oriente 6100",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n583469163",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.389446,
+   "lon": -70.545601,
+   "comuna": "",
+   "direccion": "Avenida Presidente Kennedy 9001",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1019375983",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.516741,
+   "lon": -70.598752,
+   "comuna": "La Florida",
+   "direccion": "Avenida Vicuña Mackenna Oriente 7110",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1103223578",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.35763,
+   "lon": -70.51597,
+   "comuna": "Lo Barnechea",
+   "direccion": "Avenida La Dehesa 1445",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1278625611",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.48283,
+   "lon": -70.749679,
+   "comuna": "Maipú",
+   "direccion": "Avenida Américo Vespucio 399",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1278658920",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.516974,
+   "lon": -70.718545,
+   "comuna": "",
+   "direccion": "Avenida Américo Vespucio 1501",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1278732937",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.364834,
+   "lon": -70.679754,
+   "comuna": "Huechuraba",
+   "direccion": "Avenida Américo Vespucio 1737",
+   "horario": "Mo-Su 10:00-20:00",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n1779926213",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.418688,
+   "lon": -70.605966,
+   "comuna": "Providencia",
+   "direccion": "Avenida Andrés Bello 2461",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n4425652413",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.453586,
+   "lon": -70.68019,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n4446897575",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.465235,
+   "lon": -70.597799,
+   "comuna": "Ñuñoa",
+   "direccion": "Avenida José Pedro Alessandri 1166",
+   "horario": "Mo-Sa 08:30-20:00; Su 10:00-20:00",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n4501557207",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.48826,
+   "lon": -70.576954,
+   "comuna": "Peñalolén",
+   "direccion": "Avenida Américo Vespucio 3300",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n9026439103",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.36809,
+   "lon": -70.730097,
+   "comuna": "",
+   "direccion": "Avenida Bernardo O'Higgins 581",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n9188092271",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.424626,
+   "lon": -70.65328,
+   "comuna": "Independencia",
+   "direccion": "Avenida Independencia 565",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n10863935689",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.485534,
+   "lon": -70.651226,
+   "comuna": "",
+   "direccion": "Llano Subercaseaux 3519",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n13535120704",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.684392,
+   "lon": -71.2133,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "w445978862",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.595674,
+   "lon": -70.707543,
+   "comuna": "San Bernardo",
+   "direccion": "Avenida San José",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "w447603461",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.440657,
+   "lon": -70.651806,
+   "comuna": "Santiago",
+   "direccion": "Bandera 201",
+   "horario": "",
+   "region": "Metropolitana"
+  },
+  {
+   "id": "n5457772245",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -34.185722,
+   "lon": -70.724859,
+   "comuna": "Rancagua",
+   "direccion": "Carretera Presidente Eduardo Frei Montalva 750",
+   "horario": "Jan-Dec: Mo-Su 10:00-20:00; Jan-Dec: PH off",
+   "region": "O'Higgins"
+  },
+  {
+   "id": "n1612522529",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -20.214067,
+   "lon": -70.150464,
+   "comuna": "Iquique",
+   "direccion": "",
+   "horario": "",
+   "region": "Tarapacá"
+  },
+  {
+   "id": "n368177594",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.008546,
+   "lon": -71.548117,
+   "comuna": "Viña del Mar",
+   "direccion": "Avenida Libertad 1348",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n1108020734",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.582399,
+   "lon": -71.613211,
+   "comuna": "San Antonio",
+   "direccion": "",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n2391008222",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -32.751038,
+   "lon": -70.724342,
+   "comuna": "",
+   "direccion": "",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n2470672976",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.045132,
+   "lon": -71.42146,
+   "comuna": "Quilpué",
+   "direccion": "Avenida Ramón Freire 2414",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n3393355036",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -33.043644,
+   "lon": -71.604821,
+   "comuna": "Valparaíso",
+   "direccion": "Avenida Argentina 51",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n13076078802",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -32.878457,
+   "lon": -71.247168,
+   "comuna": "",
+   "direccion": "Chacabuco 330",
+   "horario": "",
+   "region": "Valparaíso"
+  },
+  {
+   "id": "n618272512",
+   "marca": "paris",
+   "nombre": "París",
+   "lat": -36.60985,
+   "lon": -72.100732,
+   "comuna": "",
+   "direccion": "El Roble Mall Plaza Arauco",
+   "horario": "",
+   "region": "Ñuble"
   },
   {
    "id": "n2071471782",
