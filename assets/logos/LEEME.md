@@ -1,6 +1,6 @@
 # Logos de marcas
 
-Los logos de Cencosud, Jumbo, Santa Isabel, Spid, Paris, Easy y Cenco Malls son marcas registradas de sus titulares. Los archivos actuales (`cencosud.png`, `cencosud-completo.png`, `paris.png`, `jumbo.png`, `easy.png`, `santaisabel.png`, `puntos.png`, `spid.png`) fueron entregados por el autor para la presentación del prototipo a Cencosud; su uso público requiere la autorización de Cencosud.
+Los logos de Cencosud, Jumbo, Santa Isabel, Spid, Paris, Easy y Cenco Malls son marcas registradas de sus titulares. Los archivos actuales (`cencosud.png`, `cencosud-completo.png`, `paris.png`, `jumbo.png`, `easy.png`, `santaisabel.png`, `puntos.png`, `spid.png`, `mall.png` — Cenco Malls, logo vigente) fueron entregados por el autor para la presentación del prototipo a Cencosud; su uso público requiere la autorización de Cencosud.
 
 Cuando Cencosud entregue los archivos oficiales con autorización de uso, cópielos aquí con estos nombres exactos (en formato .svg, .png o .webp):
 

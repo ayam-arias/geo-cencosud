@@ -375,7 +375,10 @@ async function iconosMarca(){
  for(const k of Object.keys(BR)){
   const c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),img=GeoMarcas.LOGO[k]?await cargar(GeoMarcas.LOGO[k]):null;
   g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=6;g.shadowOffsetY=2;
-  if(img){const r=Math.min((S-10)/img.width,(S-10)/img.height);g.drawImage(img,(S-img.width*r)/2,(S-img.height*r)/2,img.width*r,img.height*r)}
+  if(img&&img.width>img.height*1.3){ // logo horizontal (Cenco Malls): placa circular blanca
+   g.fillStyle="#fff";g.beginPath();g.arc(S/2,S/2,S/2-5,0,7);g.fill();g.shadowBlur=0;g.lineWidth=3;g.strokeStyle=BR[k].c;g.stroke();
+   const r=(S*.7)/img.width;g.drawImage(img,(S-img.width*r)/2,(S-img.height*r)/2,img.width*r,img.height*r)}
+  else if(img){const r=Math.min((S-10)/img.width,(S-10)/img.height);g.drawImage(img,(S-img.width*r)/2,(S-img.height*r)/2,img.width*r,img.height*r)}
   else{g.fillStyle=BR[k].c;g.beginPath();g.arc(S/2,S/2,S/2-6,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#1d2a3a";
    g.fillRect(S*.3,S*.36,S*.4,S*.3);g.fillStyle=BR[k].c;for(let i=0;i<3;i++)g.fillRect(S*(.35+i*.11),S*.42,S*.06,S*.07);g.fillStyle="#1d2a3a";g.font=`900 ${S*.15}px Segoe UI,sans-serif`;g.textAlign="center";g.fillText("MALL",S/2,S*.82)}
   if(map.hasImage("m_"+k))map.removeImage("m_"+k);map.addImage("m_"+k,g.getImageData(0,0,S,S),{pixelRatio:2})}

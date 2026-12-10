@@ -13,7 +13,7 @@
     spid:        { n: 'Spid',         c: '#ff6ad5', t: '#ffffff', f: 'Compra rápida' },
     paris:       { n: 'Paris',        c: '#b98cff', t: '#ffffff', f: 'Tienda por departamento' },
     easy:        { n: 'Easy',         c: '#ff9f43', t: '#1d2a3a', f: 'Mejoramiento del hogar' },
-    mall:        { n: 'Cenco Malls',  c: '#ffd54a', t: '#1d2a3a', f: 'Centro comercial' },
+    mall:        { n: 'Cenco Malls',  c: '#12b3ef', t: '#ffffff', f: 'Centro comercial' },
     puntos:      { n: 'Puntos Cencosud', c: '#b57fff', t: '#ffffff', f: 'Programa de fidelización' }
   };
   const BASE = (document.currentScript && document.currentScript.src.replace(/marcas\.js.*$/, '')) || 'assets/';
@@ -36,7 +36,7 @@
   /* HTML de un distintivo de marca: logo si existe, o nombre con su color. */
   function chip(id, alto) {
     const m = MARCAS[id] || { n: id, c: '#4aa3e8', t: '#fff' }, h = alto || 22;
-    if (LOGO[id]) return id === 'cencosud'
+    if (LOGO[id]) return (id === 'cencosud' || id === 'mall')
       ? `<img class="mk-logo" src="${LOGO[id]}" alt="${esc(m.n)}" title="${esc(m.n)}" style="height:${h}px;width:auto;vertical-align:middle;background:#fff;border-radius:${Math.round(h / 3)}px;padding:${Math.round(h * .18)}px ${Math.round(h * .35)}px">`
       : `<img class="mk-logo" src="${LOGO[id]}" alt="${esc(m.n)}" title="${esc(m.n)}" style="height:${Math.round(h * 1.5)}px;width:auto;vertical-align:middle">`;
     return `<span class="mk-txt" style="display:inline-block;background:${m.c};color:${m.t};font-weight:800;font-size:${Math.round(h * .55)}px;line-height:${h}px;padding:0 ${Math.round(h * .4)}px;border-radius:${Math.round(h / 3)}px;letter-spacing:.02em;white-space:nowrap;vertical-align:middle">${esc(m.n)}</span>`;
