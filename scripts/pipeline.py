@@ -77,8 +77,9 @@ def overpass():
 
 
 def main():
-    regiones = [(f["properties"]["region"], prep(shape(f["geometry"])))
-                for f in json.loads(REG.read_text(encoding="utf-8"))["features"]]
+    geoms = [(f["properties"]["region"], shape(f["geometry"]))
+             for f in json.loads(REG.read_text(encoding="utf-8"))["features"]]
+    regiones = [(n, prep(g)) for n, g in geoms]
     tiendas, vistos = [], set()
     for el in overpass():
         t = el.get("tags", {})
@@ -92,7 +93,10 @@ def main():
             continue
         vistos.add(clave)
         p = Point(lon, lat)
-        region = next((n for n, g in regiones if g.contains(p)), "Sin región")
+        region = next((n for n, g in regiones if g.contains(p)), None)
+        if region is None:  # punto costero fuera del contorno simplificado: región más cercana (≤ ~25 km)
+            n, g = min(geoms, key=lambda x: x[1].distance(p))
+            region = n if g.distance(p) < 0.25 else "Sin región"
         tiendas.append({
             "id": f"{el['type'][0]}{el['id']}",
             "marca": marca,

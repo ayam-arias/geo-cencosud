@@ -9,6 +9,14 @@ Prototipo (MVP) con dos piezas:
 
 **Demo:** https://ayam-arias.github.io/geo-cencosud/ · **Juego:** https://ayam-arias.github.io/geo-cencosud/juego.html
 
+## Novedades v2
+- **Atlas por región:** 16 regiones de norte a sur con ficha regional (tiendas por marca, superficie, densidad por 10 mil km², distancia típica a la tienda más cercana y comunas principales), resaltado y oscurecimiento del resto del país.
+- **Relieve como Chile 3D:** mapa base oscuro, satelital, relieve sombreado o topográfico; sombreado del DEM; exageración vertical ajustable de 0 a 4×; giro automático, vista en planta y captura PNG.
+- **Ficha de tienda:** dirección, horario OSM, tienda más cercana de la misma marca y de otra marca, red Cencosud a ≤ 3 km, maqueta 3D y enlace a OpenStreetMap.
+- **Cuentas en el juego (como Topoblox):** apodo + PIN, partida guardada en la nube (personaje, tienda, niveles, récords, insignias), puntajes y ranking semanal e histórico en Supabase. También se puede jugar como invitado.
+- **Tienda jugable:** Jumbo, Santa Isabel o Spid (Spid siempre con reloj).
+- **Espacios para logos oficiales:** ver `assets/logos/LEEME.md`.
+
 ## Mapa 3D · funciones
 - Mapa oscuro o satelital con relieve (DEM), maquetas 3D esquemáticas por formato (hipermercado, supermercado, tienda por departamento, mejoramiento del hogar, centro comercial, tienda rápida).
 - Filtro por marca, buscador por nombre, comuna o región, y lista con vuelo 3D a cada tienda.
@@ -28,13 +36,16 @@ Puntaje: sin sellos +10; cada sello "ALTO EN" −5; producto nacional +3; grupo 
 
 Los precios y sellos del juego son **ilustrativos** y no representan productos reales.
 
+## Base de datos del juego (Supabase)
+Tablas `cs_jugadores`, `cs_sesiones`, `cs_partidas` y `cs_puntajes` con RLS activo y sin acceso directo: el navegador solo llama funciones RPC (`cs_registrar`, `cs_ingresar`, `cs_salir`, `cs_cargar_partida`, `cs_guardar_partida`, `cs_registrar_puntaje`, `cs_ranking`). El PIN se guarda con hash bcrypt (pgcrypto), hay bloqueo de 10 minutos tras 5 intentos fallidos, sesiones de 60 días, puntaje limitado a 0–1000 y un mínimo de 20 s entre registros. La clave publicable del frontend no da acceso a las tablas.
+
 ## Datos y actualización
 Pipeline `scripts/pipeline.py` → consulta Overpass API (OpenStreetMap) → clasifica por marca → asigna región por punto en polígono (`data/regiones.geojson`) → escribe `data/tiendas.json`. GitHub Actions (`.github/workflows/update.yml`) lo ejecuta cada lunes y con `workflow_dispatch`, y solo hace commit si hay cambios.
 
 Cascada de datos en el navegador: `data/tiendas.json` → Overpass en vivo → demo etiquetada (`data/demo.json`, ubicaciones aproximadas).
 
 ## Stack
-MapLibre GL JS 4.7 · Chart.js 4 · Three.js r128 · Python (requests, shapely) · GitHub Actions · GitHub Pages.
+MapLibre GL JS 4.7 · Chart.js 4 · Three.js r128 · Supabase (PostgreSQL + RPC) · Python (requests, shapely) · GitHub Actions · GitHub Pages.
 
 ## Fuentes y referencias
 - Biblioteca del Congreso Nacional de Chile. (2012). *Ley 20.606 sobre composición nutricional de los alimentos y su publicidad*. https://www.bcn.cl/leychile/navegar?idNorma=1041570

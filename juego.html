@@ -60,6 +60,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 #pad button{border:none;border-radius:16px;background:rgba(255,255,255,.85);font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
 #pad #pAct{background:#3fbf5f;color:#fff;font-size:20px}
 .foot{font-size:11px;color:#6d7a89;margin-top:12px}.foot a{color:#1f5fa8}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eaf5ff;border-radius:14px;padding:8px 12px;margin:-4px 0 10px;font-size:14px;flex-wrap:wrap}
+.acct b{color:#1f5fa8}.lnk{border:none;background:#1f5fa8;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.lnk.alt{background:#fff;color:#1f5fa8;border:2px solid #1f5fa8}
+.tienda{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:150px}
+.tienda small{font-weight:400;color:#5a6b82}
+.opt.lock{opacity:.45;cursor:not-allowed}
+.brandstrip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px;align-items:center}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;border:3px solid #e3ecf6;background:#fff;border-radius:12px;padding:8px;font-weight:800;cursor:pointer}
+.tabs button.on{border-color:#4aa3e8;background:#eaf5ff;color:#1f5fa8}
+.fld{display:block;width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:3px solid #e3ecf6;margin:6px 0}
+.err{color:#c0263a;font-weight:700;min-height:20px;font-size:14px}
+.ok{color:#2a9a49;font-weight:700}
+#hudAcct{left:50%;top:12px;transform:translateX(-50%);font-size:13px;display:none;align-items:center;gap:6px}
 .eco{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.eco a{font-size:12px;padding:5px 10px;border-radius:10px;background:#eaf5ff;color:#1f5fa8;text-decoration:none;font-weight:700}
 @media (pointer:coarse){#pad{display:grid}#barWrap{bottom:14px}#palti{display:none}}
 </style>
@@ -77,6 +90,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <div class="hud" id="barWrap"><div id="bar"><div id="barFill"></div><div id="barSpent"></div><div id="barTicks"></div></div><div id="barLbl">Monedas disponibles</div></div>
 <div class="hud pill" id="prompt"></div>
 <div class="hud pill" id="toast"></div>
+<div class="hud pill" id="hudAcct"></div>
 <div class="hud" id="palti"><svg width="70" height="84" viewBox="0 0 70 84" aria-label="Palti, la palta guía"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="42" r="3" fill="#ff9fb0" opacity=".7"/><circle cx="49" cy="42" r="3" fill="#ff9fb0" opacity=".7"/></svg><div class="pill say" id="say">¡Hola! Soy Palti 🥑. Recoge monedas y arma tu canasta saludable.</div></div>
 
 <div id="pad"><span></span><button id="pU">▲</button><span></span><button id="pL">◀</button><button id="pAct">🛒</button><button id="pR">▶</button><span></span><button id="pD">▼</button><span></span></div>
@@ -85,26 +99,49 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <div class="modal" id="start" style="display:flex"><div class="box">
  <svg width="90" height="108" viewBox="0 0 70 84"><ellipse cx="35" cy="46" rx="30" ry="36" fill="#3d7d2c"/><ellipse cx="35" cy="48" rx="24" ry="30" fill="#c8e68a"/><circle cx="35" cy="58" r="13" fill="#8a5a2b"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="44" cy="34" r="5" fill="#fff"/><circle cx="27" cy="35" r="2.6" fill="#1d2a3a"/><circle cx="45" cy="35" r="2.6" fill="#1d2a3a"/><path d="M29 43q6 5 12 0" stroke="#1d2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
  <h2 style="font-size:32px">🛒 Canasta Saludable 3D</h2>
+ <div class="acct" id="acct"></div>
  <p class="sub">Recorre los pasillos del supermercado, junta monedas y elige alimentos sin sellos, nacionales y seguros para tu alergia.</p>
  <div><b>¿Quién juega?</b></div>
  <div class="opts" id="who"><div class="opt sel" data-v="nina">👧 Niña</div><div class="opt" data-v="nino">👦 Niño</div></div>
  <div class="opts" id="shirt"></div>
  <input id="nom" maxlength="14" placeholder="Tu nombre" value="">
- <div style="margin-top:12px"><b>Elige tu nivel</b></div>
+ <div style="margin-top:12px"><b>Elige tu tienda</b></div>
+ <div class="opts" id="tiendas"></div>
+ <div style="margin-top:6px"><b>Elige tu nivel</b></div>
  <div class="opts" id="lvls"></div>
- <button class="big" id="go" style="margin-top:8px;font-size:20px">¡A comprar! ▶</button>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button class="big" id="go" style="font-size:20px">¡A comprar! ▶</button><button class="big blue" id="bRank" style="font-size:18px">🏆 Ranking</button></div>
+ <div class="brandstrip" id="marcas"></div>
  <p class="foot">Controles: ⬆⬇ o W/S avanzar · ⬅➡ o A/D girar · E o Espacio mirar estante / pagar · en celular usa los botones.<br>
  Contenido educativo vinculado a la Ley 20.606 de etiquetado de alimentos y al Sistema Elige Vivir Sano. Precios y sellos son ilustrativos.</p>
  <div class="eco"><a href="index.html">🗺 Mapa Cencosud 3D</a><a href="https://ayam-arias.github.io/chile-3d/" target="_blank" rel="noopener">🏔 Chile 3D</a><a href="https://ayam-arias.github.io" target="_blank" rel="noopener">🗂 Portafolio</a><a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a></div>
  <p class="foot">GeoIAN · Ian Arias · Análisis Geoespacial. Prototipo independiente; sin vínculo oficial con Cencosud ni con el Ministerio de Desarrollo Social. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</p>
 </div></div>
 
+<!-- Cuenta -->
+<div class="modal" id="auth"><div class="box" style="max-width:420px">
+ <h2>👤 Tu cuenta</h2><p class="sub">Con una cuenta se guardan tus puntos, tus niveles y tu personaje en cualquier computador.</p>
+ <div class="tabs"><button id="tIn" class="on">Ingresar</button><button id="tUp">Crear cuenta</button></div>
+ <input class="fld" id="aApodo" maxlength="20" placeholder="Apodo (3 a 20 caracteres)" autocomplete="username">
+ <input class="fld" id="aPin" maxlength="6" inputmode="numeric" type="password" placeholder="PIN (4 a 6 números)" autocomplete="current-password">
+ <input class="fld" id="aGrupo" maxlength="30" placeholder="Curso o colegio (opcional)" style="display:none">
+ <div class="err" id="aErr"></div>
+ <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="big gray" id="aX">Cancelar</button><button class="big" id="aGo">Ingresar ▶</button></div>
+ <p class="foot">No uses tu nombre completo ni datos personales como apodo. Guarda tu PIN: no se puede recuperar.</p>
+</div></div>
+<!-- Ranking -->
+<div class="modal" id="rk"><div class="box" style="max-width:620px">
+ <h2>🏆 Ranking Canasta Saludable</h2>
+ <div class="tabs"><button id="rkS" class="on">Esta semana</button><button id="rkH">Histórico</button></div>
+ <div id="rkT">Cargando…</div>
+ <div style="text-align:right;margin-top:12px"><button class="big gray" id="rkX">Cerrar ✕</button></div>
+</div></div>
 <!-- Estante -->
 <div class="modal" id="shelf"><div class="box"><h2 id="shT">Estante</h2><p class="sub" id="shS"></p><div class="grid" id="shG"></div><div style="text-align:right;margin-top:12px"><button class="big gray" id="shX">Seguir paseando ✕</button></div></div></div>
 <!-- Resultados -->
 <div class="modal" id="res"><div class="box" style="max-width:760px"><div style="text-align:center"><h2 id="rT">¡Compra terminada!</h2><div class="stars" id="rS"></div><p class="sub" id="rM"></p></div><div id="rB"></div><div id="rTips" style="margin-top:12px"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="big blue" id="rAgain">↻ Repetir</button><button class="big" id="rNext">Siguiente nivel ▶</button><button class="big gray" id="rMenu">Menú</button></div><div id="rRank" style="margin-top:12px"></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="assets/marcas.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -133,13 +170,68 @@ const LV=[
  {n:"Nivel 1 · Explorador",start:5,coins:8,time:0,need:["fruta","verdura","lacteo"],al:false},
  {n:"Nivel 2 · Chef saludable",start:4,coins:9,time:180,need:["fruta","verdura","lacteo","cereal","proteina"],al:false},
  {n:"Nivel 3 · Súper experto",start:3,coins:9,time:150,need:["fruta","verdura","lacteo","cereal","proteina","agua"],al:true}];
+/* Tiendas jugables (supermercados Cencosud). Spid: compra rápida con tiempo en todos los niveles. */
+const TIENDAS={jumbo:{c:0x3fbf5f,hex:"#3fbf5f",d:"Hipermercado · pasillos amplios",tMult:1},
+ santaisabel:{c:0xff4d5e,hex:"#ff4d5e",d:"Supermercado de barrio",tMult:1},
+ spid:{c:0xff6ad5,hex:"#ff6ad5",d:"Compra rápida · siempre con reloj",tMult:.75,tMin:120}};
 const SHIRTS=["#ff8a1f","#4aa3e8","#3fbf5f","#ff4d5e","#b98cff","#ffd54a"];
 const HAIR={nina:0x4a2a17,nino:0x2b1a10};
 
 /* ======================= ESTADO ======================= */
-let cfg={who:"nina",shirt:SHIRTS[0],lvl:0,name:""};
+let cfg={who:"nina",shirt:SHIRTS[0],lvl:0,name:"",tienda:"jumbo"};
+/* Progreso: se guarda en Supabase si hay cuenta, o en este navegador si es invitado. */
+let prog={niveles:{},partidas:0,monedas:0,insignias:[]};
 let st=null,paused=true,audio=null;
 try{const s=JSON.parse(localStorage.getItem("cs3d_cfg")||"null");if(s)Object.assign(cfg,s)}catch(e){}
+
+/* ======================= CUENTAS (Supabase) ======================= */
+const SB="https://ailalgbdhenbyfppxzmu.supabase.co",SBK="sb_publishable_Cna0F19c_RiGF19V9LA_sg_yBQTWzEj";
+let ses=null; // {token, apodo, grupo}
+try{ses=JSON.parse(localStorage.getItem("cs3d_ses")||"null")}catch(e){}
+async function rpc(fn,args){
+ const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const m=(j&&(j.message||j.error))||("Error "+r.status);if(/Sesión expirada/.test(m))cerrarSesion(true);throw new Error(m)}
+ return j}
+function guardarLocal(){try{localStorage.setItem("cs3d_cfg",JSON.stringify(cfg));localStorage.setItem("cs3d_prog",JSON.stringify(prog));ses?localStorage.setItem("cs3d_ses",JSON.stringify(ses)):localStorage.removeItem("cs3d_ses")}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem("cs3d_prog")||"null");if(p&&!ses)Object.assign(prog,p)}catch(e){}
+function estadoNube(){return{cfg:{who:cfg.who,shirt:cfg.shirt,tienda:cfg.tienda,lvl:cfg.lvl},prog}}
+function aplicarEstado(e){if(!e)return;if(e.cfg)Object.assign(cfg,e.cfg);if(e.prog)prog=Object.assign({niveles:{},partidas:0,monedas:0,insignias:[]},e.prog);if(ses)cfg.name=ses.apodo}
+let _gt=null;function guardarNube(){guardarLocal();if(!ses)return;clearTimeout(_gt);_gt=setTimeout(()=>rpc("cs_guardar_partida",{p_token:ses.token,p_estado:estadoNube()}).catch(e=>console.warn(e.message)),400)}
+function cerrarSesion(exp){if(ses)rpc("cs_salir",{p_token:ses.token}).catch(()=>{});ses=null;prog={niveles:{},partidas:0,monedas:0,insignias:[]};cfg.name="";guardarLocal();pintarCuenta();if(exp)toast("Tu sesión expiró. Vuelve a ingresar.","#c0263a")}
+function desbloqueado(i){return !ses||i===0||((prog.niveles[i]||{}).best!=null)||((prog.niveles[i-1]||{}).stars||0)>=1}
+function pintarCuenta(){
+ const a=$("acct"),tot=Object.values(prog.niveles).reduce((s,n)=>s+(n.best||0),0),est=Object.values(prog.niveles).reduce((s,n)=>s+(n.stars||0),0);
+ a.innerHTML=ses?`<span>👤 <b>${esc(ses.apodo)}</b>${ses.grupo?` · ${esc(ses.grupo)}`:""} · ⭐ ${tot} pts · ${"★".repeat(Math.min(est,9))||"sin estrellas aún"} · 💾 guardado en la nube</span><button class="lnk alt" id="bOut">Salir</button>`
+  :`<span>Jugando como <b>invitado</b> (se guarda solo en este equipo)</span><span><button class="lnk" id="bIn">Ingresar</button> <button class="lnk alt" id="bUp">Crear cuenta</button></span>`;
+ if(ses){$("bOut").onclick=()=>cerrarSesion();$("nom").value=ses.apodo;$("nom").disabled=true}else{$("bIn").onclick=()=>abrirAuth("in");$("bUp").onclick=()=>abrirAuth("up");$("nom").disabled=false}
+ $("hudAcct").style.display=ses?"flex":"none";$("hudAcct").innerHTML=ses?`👤 ${esc(ses.apodo)} · 💾 nube`:"";
+ pintarNiveles();sel("who",cfg.who);sel("shirt",cfg.shirt);sel("tiendas",cfg.tienda);buildKid();aplicarTienda();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let modo="in";
+function abrirAuth(m){modo=m;$("tIn").classList.toggle("on",m==="in");$("tUp").classList.toggle("on",m==="up");$("aGrupo").style.display=m==="up"?"block":"none";$("aGo").textContent=m==="up"?"Crear cuenta ▶":"Ingresar ▶";$("aErr").textContent="";$("auth").style.display="flex";setTimeout(()=>$("aApodo").focus(),50)}
+async function enviarAuth(){
+ const ap=$("aApodo").value.trim(),pin=$("aPin").value.trim(),gr=$("aGrupo").value.trim();
+ if(ap.length<3){$("aErr").textContent="El apodo debe tener al menos 3 caracteres.";return}
+ if(!/^[0-9]{4,6}$/.test(pin)){$("aErr").textContent="El PIN debe tener de 4 a 6 números.";return}
+ $("aGo").disabled=true;$("aErr").textContent="Conectando…";
+ try{
+  const prevProg=prog,r=modo==="up"?await rpc("cs_registrar",{p_apodo:ap,p_pin:pin,p_grupo:gr||null}):await rpc("cs_ingresar",{p_apodo:ap,p_pin:pin});
+  ses={token:r.token,apodo:r.apodo,grupo:r.grupo||null};
+  if(modo==="up"){prog=prevProg;cfg.name=r.apodo;guardarNube()}else{aplicarEstado(r.estado&&Object.keys(r.estado).length?r.estado:null);cfg.name=r.apodo}
+  guardarLocal();$("auth").style.display="none";$("aPin").value="";pintarCuenta();sfx.buy();
+  toast(modo==="up"?`¡Bienvenida/o, ${esc(r.apodo)}! Cuenta creada 🎉`:`¡Hola de nuevo, ${esc(r.apodo)}! 👋`,"#2a9a49");
+ }catch(e){$("aErr").textContent=e.message}finally{$("aGo").disabled=false}
+}
+async function verRanking(alc="semana"){
+ $("rk").style.display="flex";$("rkS").classList.toggle("on",alc==="semana");$("rkH").classList.toggle("on",alc==="historico");$("rkT").innerHTML="Cargando…";
+ try{const r=await rpc("cs_ranking",{p_alcance:alc,p_limite:20});
+  $("rkT").innerHTML=r.length?`<table><tr><th>#</th><th>Apodo</th><th>Curso</th><th>⭐</th><th>Puntos</th></tr>${r.map(x=>`<tr${ses&&x.apodo===ses.apodo?' style="background:#eaf9ee;font-weight:700"':""}><td>${x.puesto}</td><td>${esc(x.apodo)}</td><td>${esc(x.grupo||"—")}</td><td>${x.estrellas}</td><td>${x.puntos}</td></tr>`).join("")}</table><p class="foot">Suma del mejor puntaje de cada nivel${alc==="semana"?" en la semana actual (lunes a domingo, hora de Chile)":""}.</p>`
+   :`<p>Aún no hay puntajes ${alc==="semana"?"esta semana":""}. ¡Crea una cuenta y sé la primera persona del ranking!</p>`}
+ catch(e){let loc=[];try{loc=JSON.parse(localStorage.getItem("cs3d_rank")||"[]")}catch(_){}
+  $("rkT").innerHTML=`<p class="err">Sin conexión al ranking en línea (${esc(e.message)}). Puntajes de este equipo:</p><table>${loc.map((r,i)=>`<tr><td>${i+1}. ${esc(r.n)}</td><td>${r.l}</td><td>${"★".repeat(r.s)}</td><td>${r.p}</td></tr>`).join("")}</table>`}
+}
 
 /* ======================= ESCENA ======================= */
 const R=new THREE.WebGLRenderer({canvas:$("c"),antialias:true});
@@ -202,6 +294,17 @@ CX.forEach(x=>{const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.1,3.2),M(0x4aa
  const tp=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,3.3),M(0x2b2f3a));tp.position.set(x,1.15,16);scene.add(tp);
  const l=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2),M(0x888888));l.position.set(x,2.1,14.6);scene.add(l);
  const s=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.1),M(0x3fbf5f,{emissive:0x1e6b30}));s.position.set(x,3.1,14.6);scene.add(s);addOB(x-.75,x+.75,14.4,17.6)});
+let tiendaSign=null;
+function aplicarTienda(){
+ const T=TIENDAS[cfg.tienda]||TIENDAS.jumbo,m=GeoMarcas.MARCAS[cfg.tienda];
+ stripe.material.color.setHex(T.c);document.documentElement.style.setProperty("--tienda",T.hex);
+ if(tiendaSign){scene.remove(tiendaSign);tiendaSign.material.map.dispose()}
+ const url=GeoMarcas.LOGO[cfg.tienda],mk=(img)=>tex(1024,256,(g,w,h)=>{g.fillStyle="#ffffff";g.fillRect(0,0,w,h);g.fillStyle=T.hex;g.fillRect(0,h-26,w,26);
+  if(img){const r=Math.min((w-80)/img.width,(h-70)/img.height);g.drawImage(img,(w-img.width*r)/2,(h-26-img.height*r)/2,img.width*r,img.height*r)}
+  else{g.fillStyle=T.hex;g.textAlign="center";g.font="900 120px Segoe UI, sans-serif";g.fillText(m.n.toUpperCase(),w/2,150)}});
+ const put=t=>{tiendaSign=new THREE.Mesh(new THREE.PlaneGeometry(12,3),new THREE.MeshBasicMaterial({map:t}));tiendaSign.position.set(0,5.4,ZN+.45);scene.add(tiendaSign)};
+ if(url){const im=new Image();im.onload=()=>{if(tiendaSign)scene.remove(tiendaSign);put(mk(im))};im.src=url;put(mk(null))}else put(mk(null));
+}
 const cajasT=new THREE.Mesh(new THREE.PlaneGeometry(10,1.6),new THREE.MeshBasicMaterial({map:label("💳 CAJAS · PAGA AQUÍ",null,"#ff8a1f"),side:THREE.DoubleSide}));cajasT.position.set(-2,5.6,16);scene.add(cajasT);
 // Luces de techo
 for(let x=-16;x<=16;x+=8)for(let z=-22;z<=22;z+=11){const l=new THREE.Mesh(new THREE.BoxGeometry(3,.08,.6),new THREE.MeshBasicMaterial({color:0xfffbe8}));l.position.set(x,6.5,z);scene.add(l)}
@@ -257,7 +360,7 @@ const sfx={coin:()=>{beep(880,.08);setTimeout(()=>beep(1320,.12),70)},buy:()=>{b
 
 /* ======================= CONTROLES ======================= */
 const keys={};
-addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(["e"," ","enter"].includes(e.key.toLowerCase())&&!paused){e.preventDefault();accion()}if(e.key==="Escape")cerrarEstante()});
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))return;keys[e.key.toLowerCase()]=true;if(["e"," ","enter"].includes(e.key.toLowerCase())&&!paused){e.preventDefault();accion()}if(e.key==="Escape")cerrarEstante()});
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 [["pU","arrowup"],["pD","arrowdown"],["pL","arrowleft"],["pR","arrowright"]].forEach(([id,k])=>{const b=$(id);
  b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
@@ -267,7 +370,8 @@ $("pAct").addEventListener("pointerdown",e=>{e.preventDefault();if(!paused)accio
 function toast(t,c="#1f5fa8"){const el=$("toast");el.innerHTML=t;el.style.color=c;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",1500)}
 function decir(t){$("say").innerHTML=t}
 function nuevo(lvl){
- cfg.lvl=lvl;const L=LV[lvl];buildKid();
+ if(!desbloqueado(lvl)){toast("🔒 Gana al menos ★ en el nivel anterior","#c0263a");return}
+ cfg.lvl=lvl;const T=TIENDAS[cfg.tienda]||TIENDAS.jumbo,L0=LV[lvl],L={...L0,time:L0.time?Math.round(L0.time*T.tMult):(T.tMin||0)};buildKid();aplicarTienda();
  st={L,wallet:L.start,spent:0,pts:0,cart:[],t:L.time,done:new Set(),al:L.al?ALERG[Math.floor(Math.random()*ALERG.length)]:null,heading:0,v:0,start:performance.now()};
  player.position.set(-2,0,10);player.rotation.y=0;
  cart.userData.load.clear();placeCoins(L.coins);
@@ -337,27 +441,51 @@ function pagar(){
  tips.push("Comer frutas y verduras de distintos colores todos los días es un hábito clave de una vida sana.");
  tips.push("Para tomar, el <b>agua</b> es la mejor opción. ¡Y suma juego y actividad física!");
  $("rTips").innerHTML=`<div style="background:#eaf9ee;border-radius:16px;padding:10px 14px"><b>🥑 Consejos de Palti · Elige vivir sano</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+ const nv=prog.niveles[cfg.lvl+1]||{},nuevoRecord=total>(nv.best??-1);
+ prog.niveles[cfg.lvl+1]={best:Math.max(total,nv.best??0),stars:Math.max(stars,nv.stars||0),veces:(nv.veces||0)+1};
+ prog.partidas++;prog.monedas+=st.spent;
+ const ins=[];if(comp&&!st.cart.some(i=>(i.s||[]).length)&&!prog.insignias.includes("cero-sellos"))ins.push("cero-sellos");
+ if(st.cart.length&&st.cart.every(i=>i.o==="CL")&&!prog.insignias.includes("100-nacional"))ins.push("100-nacional");
+ if(st.al&&comp&&!st.cart.some(i=>i.al)&&!prog.insignias.includes("alergia-segura"))ins.push("alergia-segura");
+ prog.insignias.push(...ins);guardarNube();
+ const INS={"cero-sellos":"🟢 Canasta sin sellos","100-nacional":"🇨🇱 100% nacional","alergia-segura":"🛡️ Compra segura para tu alergia"};
+ if(ins.length)setTimeout(()=>toast("🏅 Nueva insignia: "+ins.map(i=>INS[i]).join(" · "),"#b07800"),900);
+ $("rM").innerHTML+=nuevoRecord?" · <span class='ok'>¡Nuevo récord!</span>":"";
+ if(ses)rpc("cs_registrar_puntaje",{p_token:ses.token,p_nivel:cfg.lvl+1,p_tienda:cfg.tienda,p_puntos:Math.max(0,Math.min(1000,total)),p_estrellas:stars})
+  .then(r=>{$("rRank").insertAdjacentHTML("afterbegin",`<p class="ok">💾 Puntaje guardado en la nube · tu total esta semana: ${r.total_semana} pts</p>`)})
+  .catch(e=>$("rRank").insertAdjacentHTML("afterbegin",`<p class="err">No se pudo guardar en línea: ${esc(e.message)}</p>`));
+ else $("rRank").insertAdjacentHTML("beforeend","");
  let rank=[];try{rank=JSON.parse(localStorage.getItem("cs3d_rank")||"[]")}catch(e){}
  rank.push({n:cfg.name||"Jugador",l:L.n.split(" · ")[0],p:total,s:stars});rank.sort((a,b)=>b.p-a.p);rank=rank.slice(0,8);
  try{localStorage.setItem("cs3d_rank",JSON.stringify(rank))}catch(e){}
- $("rRank").innerHTML=`<b>🏆 Mejores puntajes</b><table>${rank.map((r,i)=>`<tr><td>${i+1}. ${r.n}</td><td>${r.l}</td><td>${"★".repeat(r.s)}</td><td>${r.p}</td></tr>`).join("")}</table>`;
- $("rNext").style.display=cfg.lvl<2?"":"none";$("res").style.display="flex";
+ $("rRank").innerHTML=(ses?"":`<p style="background:#fff7e0;border-radius:12px;padding:8px 10px">💡 <b>Crea una cuenta</b> para guardar tus puntos en la nube y aparecer en el ranking. <button class="lnk" onclick="document.getElementById('res').style.display='none';abrirAuth('up')">Crear cuenta</button></p>`)+`<b>🏆 Mejores puntajes en este equipo</b><table>${rank.map((r,i)=>`<tr><td>${i+1}. ${esc(r.n)}</td><td>${r.l}</td><td>${"★".repeat(r.s)}</td><td>${r.p}</td></tr>`).join("")}</table><p><button class="lnk" onclick="verRanking('semana')">Ver ranking en línea 🏆</button></p>`;
+ $("rNext").style.display=cfg.lvl<2&&desbloqueado(cfg.lvl+1)?"":"none";$("res").style.display="flex";pintarNiveles();
 }
 $("rAgain").onclick=()=>{$("res").style.display="none";nuevo(cfg.lvl)};
 $("rNext").onclick=()=>{$("res").style.display="none";nuevo(cfg.lvl+1)};
-$("rMenu").onclick=()=>{$("res").style.display="none";$("start").style.display="flex";paused=true};
+$("rMenu").onclick=()=>{$("res").style.display="none";$("start").style.display="flex";paused=true;pintarCuenta()};
 function finTiempo(){toast("⏱ ¡Se acabó el tiempo!","#c0263a");if(st.cart.length)pagar();else{paused=true;setTimeout(()=>{$("start").style.display="flex"},1500)}}
 
 /* ======================= MENÚ ======================= */
 function sel(box,v){[...$(box).children].forEach(c=>c.classList.toggle("sel",c.dataset.v===String(v)))}
 $("shirt").innerHTML=SHIRTS.map(c=>`<span class="sw" data-v="${c}" style="background:${c}"></span>`).join("");
-$("lvls").innerHTML=LV.map((l,i)=>`<div class="opt" data-v="${i}">${["🌱","🍳","🏅"][i]} ${l.n.split(" · ")[1]}<br><small style="font-weight:400">${l.need.length} grupos${l.time?" · "+l.time+" s":""}${l.al?" · alergia":""}</small></div>`).join("");
-$("who").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.who=v;sel("who",v);buildKid()}};
-$("shirt").onclick=e=>{const v=e.target.dataset.v;if(v){cfg.shirt=v;sel("shirt",v);buildKid()}};
-$("lvls").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v!=null){cfg.lvl=+v;sel("lvls",v)}};
-$("nom").value=cfg.name;sel("who",cfg.who);sel("shirt",cfg.shirt);sel("lvls",cfg.lvl);
-$("go").onclick=()=>{cfg.name=$("nom").value.trim();try{localStorage.setItem("cs3d_cfg",JSON.stringify(cfg))}catch(e){}$("start").style.display="none";beep(700,.05);nuevo(cfg.lvl)};
-buildKid();player.position.set(-2,0,10);
+function pintarNiveles(){$("lvls").innerHTML=LV.map((l,i)=>{const n=prog.niveles[i+1]||{},lk=!desbloqueado(i);return `<div class="opt${lk?" lock":""}" data-v="${i}">${lk?"🔒":["🌱","🍳","🏅"][i]} ${l.n.split(" · ")[1]}<br><small style="font-weight:400">${l.need.length} grupos${l.time?" · "+l.time+" s":""}${l.al?" · alergia":""}</small>${n.best!=null?`<br><small>${"★".repeat(n.stars||0)}${"☆".repeat(3-(n.stars||0))} · récord ${n.best}</small>`:""}</div>`}).join("");if(!desbloqueado(cfg.lvl))cfg.lvl=0;sel("lvls",cfg.lvl)}
+$("tiendas").innerHTML=Object.keys(TIENDAS).map(k=>`<div class="opt tienda" data-v="${k}"><span data-marca="${k}" data-alto="30"></span><small>${TIENDAS[k].d}</small></div>`).join("");
+$("marcas").innerHTML=`<small style="color:#6d7a89">Marcas del ecosistema:</small>`+["cencosud","jumbo","santaisabel","spid","paris","easy","mall"].map(k=>`<span data-marca="${k}" data-alto="22"></span>`).join("");
+document.querySelectorAll("[data-marca]").forEach(GeoMarcas.pintar);
+GeoMarcas.cargarLogos().then(()=>aplicarTienda());
+$("tiendas").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.tienda=v;sel("tiendas",v);aplicarTienda();guardarNube()}};
+$("bRank").onclick=()=>verRanking("semana");$("rkS").onclick=()=>verRanking("semana");$("rkH").onclick=()=>verRanking("historico");$("rkX").onclick=()=>$("rk").style.display="none";
+$("tIn").onclick=()=>abrirAuth("in");$("tUp").onclick=()=>abrirAuth("up");$("aX").onclick=()=>$("auth").style.display="none";$("aGo").onclick=enviarAuth;
+["aApodo","aPin","aGrupo"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")enviarAuth();e.stopPropagation()}));
+$("who").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v){cfg.who=v;sel("who",v);buildKid();guardarNube()}};
+$("shirt").onclick=e=>{const v=e.target.dataset.v;if(v){cfg.shirt=v;sel("shirt",v);buildKid();guardarNube()}};
+$("lvls").onclick=e=>{const v=e.target.closest(".opt")?.dataset.v;if(v!=null){if(!desbloqueado(+v)){toast("🔒 Consigue al menos ★ en el nivel anterior","#c0263a");return}cfg.lvl=+v;sel("lvls",v)}};
+$("nom").value=cfg.name;
+$("go").onclick=()=>{if(!ses)cfg.name=$("nom").value.trim();guardarNube();$("start").style.display="none";beep(700,.05);nuevo(cfg.lvl)};
+pintarCuenta();player.position.set(-2,0,10);
+// Si hay sesión guardada, trae la partida más reciente desde la nube.
+if(ses)rpc("cs_cargar_partida",{p_token:ses.token}).then(r=>{if(r&&r.estado&&Object.keys(r.estado).length)aplicarEstado(r.estado);ses.grupo=r.grupo;pintarCuenta()}).catch(()=>{});
 
 /* ======================= BUCLE ======================= */
 function choca(x,z){const r=.75;for(const[a,b,c,d]of OB)if(x>a-r&&x<b+r&&z>c-r&&z<d+r)return true;return false}

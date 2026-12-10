@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoIAN · Cencosud 3D — Red de tiendas en Chile</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 16 2z%22 fill=%22%2322d3ee%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%224%22 fill=%22%23ff8a1f%22/%3E%3C/svg%3E">
+<meta name="description" content="Atlas 3D de la red de tiendas Cencosud en Chile por región: Jumbo, Santa Isabel, Spid, Paris, Easy y centros comerciales, sobre relieve 3D.">
+<link rel="icon" href="assets/favicon.svg">
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{--bg:#060a13;--panel:#0c1424;--panel-2:#101b30;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--accent-2:#1f5fa8;
@@ -14,89 +15,115 @@ a{color:var(--accent)}
 header{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#08101e,#0c1424)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em}
 .logo b{color:var(--geo-cyan)}.logo i{font-style:normal;color:var(--ia-naranjo)}
-h1{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
-.eco{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.eco a,.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);color:var(--text);text-decoration:none;font-size:12px;cursor:pointer}
+h1{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;white-space:nowrap}
+.eco{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap}
+.eco a,.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);color:var(--text);text-decoration:none;font-size:12px;cursor:pointer;white-space:nowrap}
 .eco a:hover,.btn:hover{border-color:var(--accent)}
 .eco a.hot{border-color:var(--ia-naranjo);color:#ffd2a8}
-main{display:grid;grid-template-columns:360px 1fr;height:calc(100% - 56px - 30px)}
+.btn.on{border-color:var(--ia-naranjo);color:#ffd2a8;background:#1a1d2c}
+.strip{height:34px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--border);background:#0a1120;overflow-x:auto;font-size:11px;color:var(--muted)}
+.strip span[data-marca]{cursor:pointer;flex:none}
+main{display:grid;grid-template-columns:370px 1fr;height:calc(100% - 56px - 34px - 30px)}
 aside{overflow-y:auto;border-right:1px solid var(--border);background:var(--panel);padding:12px}
 .card{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 4px 18px rgba(74,163,232,.06)}
-.card h2{font-size:11px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.card h2{font-size:11px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .kpi{background:#0a1220;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
 .kpi b{display:block;font-size:20px}.kpi span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.reg{display:flex;justify-content:space-between;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:#0a1220;cursor:pointer;font-size:12px}
+.reg:hover{border-color:var(--accent)}.reg.on{border-color:var(--ia-naranjo);background:#1a1d2c}
+.reg small{color:var(--muted)}.reg .n{font-weight:700}
+.reg.all{grid-column:1/-1;justify-content:center;font-weight:700}
 .brands{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.brand{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;cursor:pointer;user-select:none;background:#0a1220}
-.brand .dot{width:12px;height:12px;border-radius:3px}
+.brand{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;cursor:pointer;user-select:none;background:#0a1220;min-height:40px}
 .brand .n{margin-left:auto;color:var(--muted);font-size:12px}
-.brand.off{opacity:.35}
+.brand.off{opacity:.35;filter:grayscale(1)}
 input[type=search],select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#0a1220;color:var(--text)}
-input[type=range]{width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
 #list{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow-y:auto}
 #list li{padding:7px 8px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:8px;align-items:center}
 #list li:hover{background:#0f1a2e}#list small{color:var(--muted);display:block}
-.row{display:flex;gap:6px;flex-wrap:wrap}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .src{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);display:inline-block}
 .src.ok{border-color:#2f8f5b;color:#9ff0c0}.src.live{border-color:var(--accent);color:#bfe0ff}.src.demo{border-color:var(--naranjo);color:#ffd2a8}
 #map{position:relative}
 .maplibregl-popup-content{background:#0c1424;color:var(--text);border:1px solid var(--border);border-radius:10px;font:13px/1.4 'Segoe UI',system-ui,sans-serif}
 .maplibregl-popup-tip{border-top-color:#0c1424!important;border-bottom-color:#0c1424!important}
-.legend{position:absolute;left:12px;bottom:12px;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2}
-.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.tools .btn.on{border-color:var(--ia-naranjo);color:#ffd2a8}
-#cov{position:absolute;right:12px;top:12px;width:300px;background:rgba(12,20,36,.95);border:1px solid var(--border);border-radius:12px;padding:12px;z-index:2;display:none;max-height:70%;overflow:auto}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2;max-width:270px}
+.legend .li{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2;width:170px}
+.tools .grp{background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:10px;padding:8px}
+.tools label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tools .btn{width:100%;justify-content:flex-start}
+#ficha{position:absolute;right:12px;top:12px;width:330px;background:rgba(12,20,36,.96);border:1px solid var(--border);border-radius:14px;padding:14px;z-index:3;display:none;max-height:calc(100% - 24px);overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#ficha h3{margin:6px 0 2px;font-size:18px}#ficha .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+#ficha .x{position:absolute;right:10px;top:8px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+#ficha table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}#ficha td,#ficha th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
+#ficha .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#cov{position:absolute;right:12px;bottom:40px;width:300px;background:rgba(12,20,36,.95);border:1px solid var(--border);border-radius:12px;padding:12px;z-index:2;display:none;max-height:55%;overflow:auto}
 #cov h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
+#cov table{width:100%;border-collapse:collapse;font-size:12px}#cov td,#cov th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
 footer{height:30px;display:flex;align-items:center;gap:12px;padding:0 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);background:#08101e;overflow:hidden;white-space:nowrap}
 footer a{color:var(--muted)}
 #menu{display:none}
-@media(max-width:820px){main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:56px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:90px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}.tools{width:auto}.tools .grp:not(:first-child){display:none}#ficha{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
 </style>
 </head>
 <body>
 <header>
  <button class="btn" id="menu">☰</button>
- <div class="logo"><svg width="26" height="30" viewBox="0 0 32 36"><path d="M16 1a12 12 0 0 0-12 12c0 9 12 21 12 21s12-12 12-21A12 12 0 0 0 16 1z" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M8 12c3-3 13-3 16 0M7 16c4-3 14-3 18 0M10 8c2-2 10-2 12 0" fill="none" stroke="#22d3ee" stroke-width="1.2"/><circle cx="16" cy="13" r="2.4" fill="#ff8a1f"/></svg><span><b>GEO</b><i>IA</i><b>N</b></span></div>
- <h1>Cencosud 3D · Red de tiendas en Chile</h1>
+ <div class="logo"><img src="assets/geoian-logo.svg" alt="GeoIAN" height="30"></div>
+ <h1>Cencosud 3D · Atlas de la red de tiendas en Chile</h1>
  <nav class="eco">
   <a class="hot" href="juego.html">🛒 <span>Juego Canasta Saludable</span></a>
   <a href="https://ayam-arias.github.io/chile-3d/" target="_blank" rel="noopener">🏔 <span>Chile 3D</span></a>
+  <a href="https://ayam-arias.github.io/topoblox/" target="_blank" rel="noopener">🧊 <span>Topoblox</span></a>
   <a href="https://ayam-arias.github.io" target="_blank" rel="noopener">🗂 <span>Portafolio</span></a>
   <a href="https://github.com/ayam-arias" target="_blank" rel="noopener">⌥ <span>GitHub</span></a>
  </nav>
 </header>
+<div class="strip" id="strip"><span>MARCAS DE LA RED</span></div>
 <main>
 <aside id="side">
  <div class="card">
-  <h2>Resumen de la red</h2>
-  <div class="kpis"><div class="kpi"><b id="kTot">–</b><span>Tiendas</span></div><div class="kpi"><b id="kReg">–</b><span>Regiones</span></div><div class="kpi"><b id="kCom">–</b><span>Comunas</span></div></div>
-  <div style="margin-top:8px" class="row"><span class="src" id="src">Cargando…</span><span class="src" id="upd"></span></div>
+  <h2><span id="kTit">Todo Chile</span><span class="row"><span class="src" id="src">Cargando…</span></span></h2>
+  <div class="kpis"><div class="kpi"><b id="kTot">–</b><span>Tiendas</span></div><div class="kpi"><b id="kReg">–</b><span id="kRegL">Regiones</span></div><div class="kpi"><b id="kDen">–</b><span>Por 10 mil km²</span></div></div>
+  <div style="margin-top:6px;font-size:11px;color:var(--muted)" id="upd"></div>
  </div>
+ <div class="card"><h2>Regiones (norte → sur) <small id="regHint" style="text-transform:none;letter-spacing:0">clic para recorrer</small></h2><div class="regs" id="regs"></div></div>
  <div class="card"><h2>Marcas (clic para filtrar)</h2><div class="brands" id="brands"></div></div>
- <div class="card"><h2>Tiendas por región (norte → sur)</h2><canvas id="chReg" height="260"></canvas></div>
+ <div class="card"><h2 id="chTit">Tiendas por región</h2><canvas id="chReg" height="270"></canvas></div>
  <div class="card"><h2>Distribución por marca</h2><canvas id="chBrand" height="170"></canvas></div>
  <div class="card">
   <h2>Buscar tienda</h2>
   <input type="search" id="q" placeholder="Nombre, comuna o región…">
-  <select id="fReg" style="margin-top:6px"><option value="">Todas las regiones</option></select>
   <ul id="list"></ul>
   <div class="row" style="margin-top:8px"><button class="btn" id="csv">⬇ CSV</button><button class="btn" id="gj">⬇ GeoJSON</button></div>
  </div>
  <div class="card" style="font-size:12px;color:var(--muted)">
   <h2>Metodología</h2>
-  Ubicaciones desde OpenStreetMap (etiquetas <code>brand</code>, <code>name</code> y <code>operator</code>), actualizadas cada semana por GitHub Actions. Región asignada por punto en polígono. Los volúmenes 3D son maquetas esquemáticas a escala por formato de tienda, no huellas reales. La cobertura usa distancia geodésica (haversine).
+  Ubicaciones desde OpenStreetMap (etiquetas <code>brand</code>, <code>name</code> y <code>operator</code>), actualizadas cada semana por GitHub Actions. Región asignada por punto en polígono. Relieve: modelo digital de elevación AWS Terrain Tiles con exageración vertical ajustable. Los volúmenes 3D son maquetas esquemáticas por formato de tienda, no huellas reales. Distancias geodésicas (haversine); superficie regional calculada sobre los polígonos simplificados.
  </div>
 </aside>
 <div id="map">
  <div class="tools">
-  <button class="btn" id="bSat">🛰 Satélite</button>
-  <button class="btn" id="bHeat">🔥 Densidad</button>
-  <button class="btn" id="bReg">🗺 Coroplético</button>
-  <button class="btn" id="bCov">◎ Cobertura</button>
-  <button class="btn" id="bTour">▶ Recorrido malls</button>
-  <button class="btn" id="bHome">⌂ Chile</button>
+  <div class="grp"><label>Mapa base</label>
+   <select id="base"><option value="dark">Oscuro</option><option value="sat">Satélite</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select></div>
+  <div class="grp"><label>Exageración del relieve · <b id="exv">1,5</b>×</label><input type="range" id="ex" min="0" max="4" step=".1" value="1.5"></div>
+  <div class="grp" style="display:flex;flex-direction:column;gap:5px">
+   <button class="btn on" id="bHs">⛰ Sombreado</button>
+   <button class="btn" id="bHeat">🔥 Densidad</button>
+   <button class="btn" id="bReg">🗺 Coroplético</button>
+   <button class="btn" id="bCov">◎ Cobertura</button>
+   <button class="btn" id="bTour">▶ Recorrido malls</button>
+   <button class="btn" id="bGirar">⟳ Girar</button>
+   <button class="btn" id="bPlanta">⬒ Vista planta</button>
+   <button class="btn" id="bCap">📷 Captura</button>
+   <button class="btn" id="bHome">⌂ Todo Chile</button>
+  </div>
  </div>
+ <div id="ficha"></div>
  <div id="cov">
   <h3>Análisis de cobertura</h3>
   <div style="font-size:12px;color:var(--muted)">Haz clic en el mapa. Radio: <b id="rv">5</b> km</div>
@@ -111,64 +138,76 @@ footer a{color:var(--muted)}
  <a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a>
  <a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a>
  <a href="https://ayam-arias.github.io" target="_blank" rel="noopener">Portafolio</a>
- <span>Datos © OpenStreetMap (ODbL) · Prototipo independiente; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud.</span>
+ <span>Datos © OpenStreetMap (ODbL) · DEM AWS Terrain Tiles · Prototipo independiente; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud.</span>
  <span>Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.</span>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/marcas.js"></script>
 <script>
-const REG_INLINE=/*REGIONES*/null, DEMO_INLINE=/*DEMO*/null;
+"use strict";
 const $=id=>document.getElementById(id);
+const MK=GeoMarcas.MARCAS,chip=(k,h)=>GeoMarcas.chip(k,h);
+/* Maquetas 3D por formato: s = medio lado (m), h = altura (m) */
 const BR={
- jumbo:{n:"Jumbo",c:"#3fbf5f",s:75,h:14,f:"Hipermercado"},
- santaisabel:{n:"Santa Isabel",c:"#ff4d5e",s:32,h:8,f:"Supermercado"},
- paris:{n:"Paris",c:"#b98cff",s:48,h:20,f:"Tienda por departamento"},
- easy:{n:"Easy",c:"#ff9f43",s:70,h:12,f:"Mejoramiento del hogar"},
- mall:{n:"Cenco Malls",c:"#ffd54a",s:140,h:42,f:"Centro comercial"},
- spid:{n:"Spid",c:"#ff6ad5",s:14,h:6,f:"Tienda rápida"}};
+ jumbo:{s:75,h:14},santaisabel:{s:32,h:8},paris:{s:48,h:20},easy:{s:70,h:12},mall:{s:140,h:42},spid:{s:14,h:6}};
+for(const k in BR)Object.assign(BR[k],{n:MK[k].n,c:MK[k].c,f:MK[k].f});
 const ORDER=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
-const fmt=new Intl.NumberFormat("es-CL");
+const CORTO={"Arica y Parinacota":"Arica y Parinacota","La Araucanía":"Araucanía","Metropolitana":"Metropolitana"};
+const fmt=new Intl.NumberFormat("es-CL"),fmt1=new Intl.NumberFormat("es-CL",{maximumFractionDigits:1});
 const on=Object.fromEntries(Object.keys(BR).map(k=>[k,true]));
-let ALL=[],REG=null,mode="";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ALL=[],REG=null,mode="",regSel=null,AREA={},BBOX={};
 
 /* ---------- Datos: JSON del repo → Overpass en vivo → demo ---------- */
 const MALLS="Cenco |Costanera Center|Alto Las Condes|Florida Center|Portal La Dehesa|Portal Ñuñoa|Portal La Reina|Portal El Llano|Portal Rancagua|Portal Temuco|Portal Osorno|Portal Belloto";
 const QUERY=`[out:json][timeout:60];area["ISO3166-1"="CL"][admin_level=2]->.a;(nwr["shop"]["brand"~"^(Jumbo|Santa Isabel|Par[ií]s|PAR[IÍ]S|Easy|Spid)$"](area.a);nwr["shop"~"^(supermarket|department_store|doityourself|hardware|convenience|mall)$"]["name"~"^(Jumbo|Santa Isabel|Par[ií]s|PAR[IÍ]S|Easy|Spid)"](area.a);nwr["shop"="mall"]["name"~"${MALLS}"](area.a););out center tags;`;
-function clasificar(t){const n=(t.brand||t.name||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),s=t.shop;
+function clasificar(t){const n=(t.brand||t.name||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""),s=t.shop;
  if(s==="mall")return"mall";if(/^jumbo/.test(n))return"jumbo";if(/^santa isabel/.test(n))return"santaisabel";
  if(/^paris/.test(n)&&["department_store","clothes","mall","yes",undefined].includes(s))return"paris";
  if(/^easy/.test(n)&&["doityourself","hardware","yes","garden_centre",undefined].includes(s))return"easy";
  if(/^spid/.test(n))return"spid";return null}
 function pip(pt,ring){let x=pt[0],y=pt[1],ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
-function regionDe(lon,lat){if(!REG)return"Sin región";for(const f of REG.features){const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;for(const p of polys)if(pip([lon,lat],p[0])&&!p.slice(1).some(h=>pip([lon,lat],h)))return f.properties.region}return"Sin región"}
+const polysDe=g=>g.type==="Polygon"?[g.coordinates]:g.coordinates;
+function regionDe(lon,lat){if(!REG)return"Sin región";for(const f of REG.features)for(const p of polysDe(f.geometry))if(pip([lon,lat],p[0])&&!p.slice(1).some(h=>pip([lon,lat],h)))return f.properties.region;
+ /* Punto costero fuera del contorno simplificado: región con el vértice más cercano (≤ 25 km) */
+ let best=null,bd=25;for(const f of REG.features)for(const p of polysDe(f.geometry))for(const v of p[0]){const d=hav([lon,lat],v);if(d<bd){bd=d;best=f.properties.region}}
+ return best||"Sin región"}
+/* Superficie (km²) en proyección equivalente local y bbox de cada región */
+function areaRing(r){const R=6371.0088,rad=Math.PI/180;let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]-r[i][0])*rad*(2+Math.sin(r[j][1]*rad)+Math.sin(r[i][1]*rad));return Math.abs(a*R*R/2)}
+function prepRegiones(){for(const f of REG.features){let a=0,b=[180,90,-180,-90];for(const p of polysDe(f.geometry)){a+=areaRing(p[0])-p.slice(1).reduce((s,h)=>s+areaRing(h),0);for(const[x,y]of p[0]){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}}
+ AREA[f.properties.region]=a;BBOX[f.properties.region]=b}}
 async function getJSON(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
 async function cargar(){
- try{REG=REG_INLINE||await getJSON("data/regiones.geojson")}catch(e){REG=null}
- try{const d=await getJSON("data/tiendas.json");if(d.tiendas?.length){setSrc("ok","OSM · JSON del repositorio",d.generado);return d.tiendas}}catch(e){}
- try{setSrc("live","Consultando OpenStreetMap en vivo…");
+ try{REG=await getJSON("data/regiones.geojson");prepRegiones()}catch(e){REG=null}
+ try{const d=await getJSON("data/tiendas.json");if(d.tiendas?.length){setSrc("ok","OSM · repositorio",d.generado);return d.tiendas}}catch(e){}
+ try{setSrc("live","OSM en vivo…");
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
   const d=await getJSON("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(QUERY),signal:ac.signal});clearTimeout(to);
   const seen=new Set(),out=[];
   for(const el of d.elements){const t=el.tags||{},m=clasificar(t),lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!m||lat==null)continue;
    const k=m+lat.toFixed(4)+lon.toFixed(4);if(seen.has(k))continue;seen.add(k);
    out.push({id:el.type[0]+el.id,marca:m,nombre:t.name||t.brand||BR[m].n,lat,lon,comuna:t["addr:city"]||"",direccion:[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" "),horario:t.opening_hours||""})}
-  if(out.length){setSrc("live","OSM · Overpass en vivo",new Date().toISOString());return out}}catch(e){}
- const d=DEMO_INLINE||await getJSON("data/demo.json").catch(()=>({tiendas:[]}));
- setSrc("demo","DEMO · ubicaciones aproximadas");return d.tiendas.map((t,i)=>({id:"demo"+i,...t}));
+  if(out.length){setSrc("live","OSM en vivo",new Date().toISOString());return out}}catch(e){}
+ const d=await getJSON("data/demo.json").catch(()=>({tiendas:[]}));
+ setSrc("demo","DEMO aproximado");return d.tiendas.map((t,i)=>({id:"demo"+i,...t}));
 }
-function setSrc(c,t,f){const s=$("src");s.className="src "+c;s.textContent=t;$("upd").style.display=f?"":"none";$("upd").textContent=f?"Actualizado: "+new Date(f).toLocaleString("es-CL",{timeZone:"America/Santiago",dateStyle:"medium",timeStyle:"short"}):""}
+function setSrc(c,t,f){const s=$("src");s.className="src "+c;s.textContent=t;$("upd").textContent=f?"Datos actualizados: "+new Date(f).toLocaleString("es-CL",{timeZone:"America/Santiago",dateStyle:"medium",timeStyle:"short"}):""}
 
 /* ---------- Mapa ---------- */
 const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",TERR="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
 const HOME={center:[-71.2,-36.8],zoom:3.7,pitch:30,bearing:-8};
-const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,attributionControl:{compact:true},
+const BASES={dark:"Canvas/World_Dark_Gray_Base",sat:"World_Imagery",relief:"World_Shaded_Relief",topo:"World_Topo_Map"};
+const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,attributionControl:{compact:true},canvasContextAttributes:{preserveDrawingBuffer:true},preserveDrawingBuffer:true,
  style:{version:8,sources:{
-  dark:{type:"raster",tiles:[ESRI+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:16,attribution:"Base © Esri"},
-  sat:{type:"raster",tiles:[ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagen © Esri, Maxar"},
+  ...Object.fromEntries(Object.entries(BASES).map(([k,v])=>[k,{type:"raster",tiles:[ESRI+v+"/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:k==="dark"||k==="relief"?13:19,attribution:"Base © Esri"}])),
   lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
-  dem:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"DEM: AWS Terrain Tiles"}},
-  layers:[{id:"dark",type:"raster",source:"dark"},{id:"sat",type:"raster",source:"sat",layout:{visibility:"none"}},{id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.75}}],
-  terrain:{source:"dem",exaggeration:1.2},
+  dem:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"DEM: AWS Terrain Tiles"},
+  demh:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14}},
+  layers:[...Object.keys(BASES).map(k=>({id:"b_"+k,type:"raster",source:k,layout:{visibility:k==="dark"?"visible":"none"}})),
+   {id:"hs",type:"hillshade",source:"demh",paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#02050c","hillshade-highlight-color":"#9fc4ff","hillshade-accent-color":"#0c1424"}},
+   {id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.75}}],
+  terrain:{source:"dem",exaggeration:1.5},
   sky:{"sky-color":"#0b1730","horizon-color":"#1c2b48","fog-color":"#060a13","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2}}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
 map.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
@@ -177,78 +216,138 @@ function cuadro(lon,lat,m){const k=m/111320,kx=k/Math.cos(lat*Math.PI/180);retur
 function circulo(lon,lat,km){const c=[],n=72;for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,dy=km/111.32*Math.sin(a),dx=km/(111.32*Math.cos(lat*Math.PI/180))*Math.cos(a);c.push([lon+dx,lat+dy])}return{type:"Feature",geometry:{type:"Polygon",coordinates:[c]}}}
 function hav(a,b){const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,h=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const vis=()=>ALL.filter(t=>on[t.marca]);
+const enAlcance=()=>vis().filter(t=>!regSel||t.region===regSel);
 function fcPts(a){return{type:"FeatureCollection",features:a.map(t=>({type:"Feature",properties:{id:t.id,marca:t.marca,nombre:t.nombre,color:BR[t.marca].c},geometry:{type:"Point",coordinates:[t.lon,t.lat]}}))}}
 function fcBld(a){return{type:"FeatureCollection",features:a.map(t=>({type:"Feature",properties:{id:t.id,marca:t.marca,nombre:t.nombre,color:BR[t.marca].c,h:BR[t.marca].h},geometry:{type:"Polygon",coordinates:cuadro(t.lon,t.lat,BR[t.marca].s)}}))}}
 function regCounts(a){const c={};for(const t of a)c[t.region]=(c[t.region]||0)+1;return c}
 
 function refrescar(){
- const a=vis();
+ const a=vis(),sc=enAlcance();
  map.getSource("pts")?.setData(fcPts(a));map.getSource("bld")?.setData(fcBld(a));
- if(REG&&map.getSource("reg")){const c=regCounts(a);REG.features.forEach(f=>f.properties.n=c[f.properties.region]||0);map.getSource("reg").setData(REG);
-  const mx=Math.max(1,...Object.values(c));map.setPaintProperty("regFill","fill-color",["interpolate",["linear"],["get","n"],0,"#0c1424",mx*.25,"#ffd54a",mx*.6,"#ff9f43",mx,"#ff4d5e"])}
- $("kTot").textContent=fmt.format(a.length);
- $("kReg").textContent=new Set(a.map(t=>t.region).filter(r=>r!=="Sin región")).size;
- $("kCom").textContent=new Set(a.map(t=>t.comuna).filter(Boolean)).size||"–";
- lista();graficos(a);
+ if(REG&&map.getSource("reg")){const c=regCounts(a);REG.features.forEach(f=>{f.properties.n=c[f.properties.region]||0;f.properties.d=(c[f.properties.region]||0)/(AREA[f.properties.region]||1)*1e4});map.getSource("reg").setData(REG);
+  const mx=Math.max(.01,...REG.features.map(f=>f.properties.d));map.setPaintProperty("regFill","fill-color",["interpolate",["linear"],["get","d"],0,"#0c1424",mx*.15,"#ffd54a",mx*.45,"#ff9f43",mx,"#ff4d5e"])}
+ const area=regSel?AREA[regSel]:Object.values(AREA).reduce((s,x)=>s+x,0);
+ $("kTit").textContent=regSel?"Región "+regSel:"Todo Chile";
+ $("kTot").textContent=fmt.format(sc.length);
+ if(regSel){$("kReg").textContent=new Set(sc.map(t=>t.comuna).filter(Boolean)).size||"–";$("kRegL").textContent="Comunas"}
+ else{$("kReg").textContent=new Set(sc.map(t=>t.region).filter(r=>r!=="Sin región")).size;$("kRegL").textContent="Regiones"}
+ $("kDen").textContent=area?fmt1.format(sc.length/area*1e4):"–";
+ regiones();lista();graficos(sc);
 }
+function regiones(){const c=regCounts(vis()),box=$("regs");
+ box.innerHTML=`<div class="reg all${regSel?"":" on"}" data-r="">🇨🇱 Todo Chile · ${fmt.format(vis().length)}</div>`+ORDER.map((r,i)=>`<div class="reg${regSel===r?" on":""}" data-r="${esc(r)}"><span><small>${["XV","I","II","III","IV","V","RM","VI","VII","XVI","VIII","IX","XIV","X","XI","XII"][i]}</small> ${esc(CORTO[r]||r)}</span><span class="n">${c[r]||0}</span></div>`).join("")}
+$("regs").onclick=e=>{const d=e.target.closest(".reg");if(!d)return;d.dataset.r?irRegion(d.dataset.r):verChile()};
 let chR,chB;
 function graficos(a){
- const regs=ORDER.filter(r=>a.some(t=>t.region===r)).concat(a.some(t=>t.region==="Sin región")?["Sin región"]:[]);
- const ds=Object.keys(BR).filter(k=>on[k]).map(k=>({label:BR[k].n,backgroundColor:BR[k].c,data:regs.map(r=>a.filter(t=>t.region===r&&t.marca===k).length)}));
- const opt={indexAxis:"y",responsive:true,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:"#8ea1c0"},grid:{color:"#1c2b48"}},y:{stacked:true,ticks:{color:"#e9eef7",font:{size:10}},grid:{display:false}}}};
- if(chR){chR.data.labels=regs;chR.data.datasets=ds;chR.update()}else chR=new Chart($("chReg"),{type:"bar",data:{labels:regs,datasets:ds},options:opt});
- const ks=Object.keys(BR),bd={labels:ks.map(k=>BR[k].n),datasets:[{data:ks.map(k=>on[k]?ALL.filter(t=>t.marca===k).length:0),backgroundColor:ks.map(k=>BR[k].c),borderColor:"#0c1424"}]};
+ const ks=Object.keys(BR).filter(k=>on[k]);let labels,ds,tit;
+ if(regSel){const com={};a.forEach(t=>{const c=t.comuna||"(sin comuna en OSM)";com[c]=(com[c]||0)+1});labels=Object.keys(com).sort((x,y)=>com[y]-com[x]).slice(0,12);
+  ds=ks.map(k=>({label:BR[k].n,backgroundColor:BR[k].c,data:labels.map(c=>a.filter(t=>(t.comuna||"(sin comuna en OSM)")===c&&t.marca===k).length)}));tit="Tiendas por comuna · "+regSel}
+ else{labels=ORDER.filter(r=>a.some(t=>t.region===r)).concat(a.some(t=>t.region==="Sin región")?["Sin región"]:[]);
+  ds=ks.map(k=>({label:BR[k].n,backgroundColor:BR[k].c,data:labels.map(r=>a.filter(t=>t.region===r&&t.marca===k).length)}));tit="Tiendas por región (norte → sur)"}
+ $("chTit").textContent=tit;
+ const opt={indexAxis:"y",responsive:true,plugins:{legend:{display:false}},onClick:(e,el)=>{if(!regSel&&el.length)irRegion(labels[el[0].index])},
+  scales:{x:{stacked:true,ticks:{color:"#8ea1c0"},grid:{color:"#1c2b48"}},y:{stacked:true,ticks:{color:"#e9eef7",font:{size:10}},grid:{display:false}}}};
+ if(chR){chR.data.labels=labels;chR.data.datasets=ds;chR.options.onClick=opt.onClick;chR.update()}else chR=new Chart($("chReg"),{type:"bar",data:{labels,datasets:ds},options:opt});
+ const kk=Object.keys(BR),bd={labels:kk.map(k=>BR[k].n),datasets:[{data:kk.map(k=>on[k]?a.filter(t=>t.marca===k).length:0),backgroundColor:kk.map(k=>BR[k].c),borderColor:"#0c1424"}]};
  if(chB){chB.data=bd;chB.update()}else chB=new Chart($("chBrand"),{type:"doughnut",data:bd,options:{plugins:{legend:{position:"right",labels:{color:"#e9eef7",boxWidth:10,font:{size:11}}}},cutout:"62%"}});
 }
 function marcas(){
  const box=$("brands");box.innerHTML="";
  for(const k in BR){const n=ALL.filter(t=>t.marca===k).length,d=document.createElement("div");d.className="brand"+(on[k]?"":" off");
-  d.innerHTML=`<span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}<span class="n">${n}</span>`;
+  d.innerHTML=`${chip(k,22)}<span class="n">${n}</span>`;d.title=BR[k].f;
   d.onclick=()=>{on[k]=!on[k];marcas();refrescar()};box.appendChild(d)}
- $("legend").innerHTML="<b style='font-size:11px;letter-spacing:.1em'>FORMATO · ALTURA MAQUETA</b><br>"+Object.keys(BR).map(k=>`<span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${BR[k].c}"></span> ${BR[k].n} · ${BR[k].f}`).join("<br>");
+ $("strip").innerHTML='<span>MARCAS DE LA RED</span>'+["cencosud",...Object.keys(BR)].map(k=>`<span data-marca="${k}" data-alto="22" title="${esc(MK[k].f)}"></span>`).join("");
+ $("strip").querySelectorAll("[data-marca]").forEach(el=>{GeoMarcas.pintar(el);if(BR[el.dataset.marca])el.onclick=()=>{for(const k in on)on[k]=k===el.dataset.marca;marcas();refrescar()}});
+ $("legend").innerHTML="<b style='font-size:11px;letter-spacing:.1em'>FORMATO · ALTURA DE MAQUETA</b>"+Object.keys(BR).map(k=>`<div class="li">${chip(k,18)}<span>${BR[k].f} · ${BR[k].h} m</span></div>`).join("");
 }
-function filtrados(){const q=$("q").value.trim().toLowerCase(),r=$("fReg").value;return vis().filter(t=>(!r||t.region===r)&&(!q||(t.nombre+" "+t.comuna+" "+t.region).toLowerCase().includes(q)))}
+function filtrados(){const q=$("q").value.trim().toLowerCase();return enAlcance().filter(t=>!q||(t.nombre+" "+t.comuna+" "+t.region).toLowerCase().includes(q))}
 function lista(){const a=filtrados(),ul=$("list");ul.innerHTML="";
- a.slice(0,300).forEach(t=>{const li=document.createElement("li");li.innerHTML=`<span class="dot" style="width:10px;height:10px;border-radius:2px;background:${BR[t.marca].c};flex:none"></span><div>${t.nombre}<small>${[t.comuna,t.region].filter(Boolean).join(" · ")}</small></div>`;li.onclick=()=>ir(t);ul.appendChild(li)});
+ a.slice(0,300).forEach(t=>{const li=document.createElement("li");li.innerHTML=`<span style="width:10px;height:10px;border-radius:2px;background:${BR[t.marca].c};flex:none"></span><div>${esc(t.nombre)}<small>${esc([t.comuna,t.region].filter(Boolean).join(" · "))}</small></div>`;li.onclick=()=>ir(t);ul.appendChild(li)});
  if(a.length>300)ul.insertAdjacentHTML("beforeend",`<li><small>… y ${a.length-300} más. Refina la búsqueda.</small></li>`)}
-function popup(t){return`<b style="color:${BR[t.marca].c}">${t.nombre}</b><br><small>${BR[t.marca].f}</small><br>${[t.direccion,t.comuna].filter(Boolean).join(", ")}<br>${t.region}${t.horario?`<br>🕒 ${t.horario}`:""}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}" target="_blank" rel="noopener">Cómo llegar ↗</a>`}
-function ir(t){$("side").classList.remove("open");map.flyTo({center:[t.lon,t.lat],zoom:16.2,pitch:62,bearing:-25,duration:2200});new maplibregl.Popup().setLngLat([t.lon,t.lat]).setHTML(popup(t)).addTo(map)}
 
-function descargar(nom,txt,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nom;a.click()}
-$("csv").onclick=()=>{const a=filtrados(),h="marca;nombre;comuna;region;direccion;lat;lon\n";descargar("tiendas_cencosud.csv","﻿"+h+a.map(t=>[BR[t.marca].n,t.nombre,t.comuna,t.region,t.direccion||"",t.lat,t.lon].map(v=>String(v).replace(/;/g,",")).join(";")).join("\n"),"text/csv")};
-$("gj").onclick=()=>descargar("tiendas_cencosud.geojson",JSON.stringify(fcPts(filtrados())),"application/geo+json");
-$("q").oninput=lista;$("fReg").onchange=lista;$("menu").onclick=()=>$("side").classList.toggle("open");
+/* ---------- Fichas (tienda y región) ---------- */
+function cerrarFicha(){$("ficha").style.display="none"}
+function fichaTienda(t){
+ const otros=ALL.filter(x=>x.id!==t.id).map(x=>({x,d:hav([t.lon,t.lat],[x.lon,x.lat])})).sort((a,b)=>a.d-b.d);
+ const mismo=otros.find(o=>o.x.marca===t.marca),otro=otros.find(o=>o.x.marca!==t.marca),en3=otros.filter(o=>o.d<=3);
+ $("ficha").innerHTML=`<button class="x" onclick="cerrarFicha()">×</button>${chip(t.marca,26)}<h3>${esc(t.nombre)}</h3><div class="sub">${esc(BR[t.marca].f)} · ${esc([t.comuna,t.region].filter(Boolean).join(", "))}</div>
+ <table>${t.direccion?`<tr><td>Dirección</td><td>${esc(t.direccion)}</td></tr>`:""}${t.horario?`<tr><td>Horario (OSM)</td><td>${esc(t.horario)}</td></tr>`:""}
+ <tr><td>Coordenadas</td><td>${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}</td></tr>
+ ${mismo?`<tr><td>${esc(BR[t.marca].n)} más cercano</td><td>${esc(mismo.x.nombre)}<br><small>${fmt1.format(mismo.d)} km</small></td></tr>`:""}
+ ${otro?`<tr><td>Otra marca más cercana</td><td>${esc(otro.x.nombre)}<br><small>${fmt1.format(otro.d)} km</small></td></tr>`:""}
+ <tr><td>Red Cencosud a ≤ 3 km</td><td>${en3.length} tiendas</td></tr></table>
+ <div class="row"><button class="btn" id="fM">🏬 Maqueta 3D</button><button class="btn" id="fC">◎ Cobertura 3 km</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}" target="_blank" rel="noopener">🧭 Cómo llegar</a></div>
+ ${t.id.startsWith("demo")?"":`<p style="font-size:11px;color:var(--muted)">Fuente: <a href="https://www.openstreetmap.org/${{n:"node",w:"way",r:"relation"}[t.id[0]]}/${t.id.slice(1)}" target="_blank" rel="noopener">OpenStreetMap ${esc(t.id)}</a></p>`}`;
+ $("ficha").style.display="block";
+ $("fM").onclick=()=>{map.flyTo({center:[t.lon,t.lat],zoom:16.6,pitch:68,bearing:map.getBearing()+40,duration:1800});setTimeout(()=>girar(true),1900)};
+ $("fC").onclick=()=>{if(!$("bCov").classList.contains("on"))$("bCov").click();$("rad").value=3;$("rv").textContent=3;cobertura({lng:t.lon,lat:t.lat});map.flyTo({center:[t.lon,t.lat],zoom:12.3,pitch:30,duration:1500})};
+}
+function fichaRegion(r){
+ const a=enAlcance(),area=AREA[r]||0,c={};a.forEach(t=>c[t.marca]=(c[t.marca]||0)+1);
+ const com={};a.forEach(t=>{if(t.comuna)com[t.comuna]=(com[t.comuna]||0)+1});const top=Object.entries(com).sort((x,y)=>y[1]-x[1]).slice(0,5);
+ let nn=[];for(const t of a){let m=1e9;for(const u of a)if(u!==t){const d=hav([t.lon,t.lat],[u.lon,u.lat]);if(d<m)m=d}if(m<1e9)nn.push(m)}
+ nn.sort((x,y)=>x-y);const med=nn.length?nn[Math.floor(nn.length/2)]:null;
+ const rank=ORDER.map(x=>[x,ALL.filter(t=>on[t.marca]&&t.region===x).length]).sort((x,y)=>y[1]-x[1]).findIndex(x=>x[0]===r)+1;
+ $("ficha").innerHTML=`<button class="x" onclick="cerrarFicha()">×</button><div class="sub" style="text-transform:uppercase;letter-spacing:.12em">Ficha regional</div><h3>${esc(r)}</h3>
+ <div class="mini"><div class="kpi"><b>${a.length}</b><span>Tiendas</span></div><div class="kpi"><b>${fmt.format(Math.round(area))}</b><span>km²</span></div><div class="kpi"><b>${rank}°</b><span>de 16</span></div></div>
+ <table><tr><th>Marca</th><th>Tiendas</th><th>%</th></tr>${Object.keys(BR).filter(k=>on[k]&&c[k]).map(k=>`<tr><td>${chip(k,18)}</td><td>${c[k]}</td><td>${fmt1.format(c[k]/a.length*100)}%</td></tr>`).join("")||"<tr><td colspan=3>Sin tiendas con los filtros actuales</td></tr>"}</table>
+ <table><tr><td>Densidad</td><td>${fmt1.format(a.length/(area||1)*1e4)} tiendas por 10 mil km²</td></tr>
+ ${med!=null?`<tr><td>Distancia típica a la tienda Cencosud más cercana</td><td>${fmt1.format(med)} km (mediana)</td></tr>`:""}
+ ${top.length?`<tr><td>Comunas con más tiendas</td><td>${top.map(([k,v])=>`${esc(k)} (${v})`).join(", ")}</td></tr>`:""}</table>
+ <p style="font-size:11px;color:var(--muted)">Superficie aproximada a partir de límites simplificados. Haz clic en una tienda para ver su ficha.</p>`;
+ $("ficha").style.display="block";
+}
+function irRegion(r){regSel=r;$("side").classList.remove("open");
+ if(map.getLayer("regSel")){map.setFilter("regSel",["==",["get","region"],r]);map.setFilter("regDim",["!=",["get","region"],r]);map.setLayoutProperty("regDim","visibility","visible")}
+ const b=BBOX[r];if(b)map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{top:60,bottom:60,left:200,right:360},pitch:50,bearing:-12,duration:2200,maxZoom:10.5});
+ refrescar();fichaRegion(r)}
+function verChile(){regSel=null;if(map.getLayer("regSel")){map.setFilter("regSel",["==",["get","region"],""]);map.setLayoutProperty("regDim","visibility","none")}cerrarFicha();map.flyTo({...HOME,duration:1800});refrescar()}
+function popup(t){return`${chip(t.marca,18)}<br><b>${esc(t.nombre)}</b><br><small>${esc([t.comuna,t.region].filter(Boolean).join(" · "))}</small>`}
+function ir(t){$("side").classList.remove("open");map.flyTo({center:[t.lon,t.lat],zoom:16.2,pitch:62,bearing:-25,duration:2200});fichaTienda(t)}
+
+function descargar(nom,href){const a=document.createElement("a");a.href=href;a.download=nom;a.click()}
+const blob=(txt,tipo)=>URL.createObjectURL(new Blob([txt],{type:tipo}));
+$("csv").onclick=()=>{const a=filtrados(),h="marca;nombre;comuna;region;direccion;lat;lon\n";descargar("tiendas_cencosud.csv",blob("﻿"+h+a.map(t=>[BR[t.marca].n,t.nombre,t.comuna,t.region,t.direccion||"",t.lat,t.lon].map(v=>String(v).replace(/;/g,",")).join(";")).join("\n"),"text/csv"))};
+$("gj").onclick=()=>descargar("tiendas_cencosud.geojson",blob(JSON.stringify(fcPts(filtrados())),"application/geo+json"));
+$("q").oninput=lista;$("menu").onclick=()=>$("side").classList.toggle("open");
 
 /* ---------- Herramientas ---------- */
 const tog=(id,f)=>{$(id).onclick=()=>{const b=$(id);b.classList.toggle("on");f(b.classList.contains("on"))}};
-tog("bSat",v=>{map.setLayoutProperty("sat","visibility",v?"visible":"none");map.setLayoutProperty("dark","visibility",v?"none":"visible")});
+$("base").onchange=e=>{for(const k in BASES)map.setLayoutProperty("b_"+k,"visibility",k===e.target.value?"visible":"none");map.setPaintProperty("lbl","raster-opacity",e.target.value==="topo"?0:.75)};
+$("ex").oninput=e=>{const v=+e.target.value;$("exv").textContent=fmt1.format(v);map.setTerrain(v>0?{source:"dem",exaggeration:v}:null)};
+tog("bHs",v=>map.setLayoutProperty("hs","visibility",v?"visible":"none"));
 tog("bHeat",v=>map.setLayoutProperty("heat","visibility",v?"visible":"none"));
 tog("bReg",v=>map.setLayoutProperty("regFill","visibility",v?"visible":"none"));
 tog("bCov",v=>{mode=v?"cov":"";$("cov").style.display=v?"block":"none";map.getCanvas().style.cursor=v?"crosshair":"";if(!v)map.getSource("circ").setData({type:"FeatureCollection",features:[]})});
-$("bHome").onclick=()=>map.flyTo({...HOME,duration:1800});
+$("bHome").onclick=verChile;
+$("bPlanta").onclick=()=>{const p=map.getPitch()>5;map.easeTo({pitch:p?0:60,bearing:p?0:-20,duration:1000});$("bPlanta").textContent=p?"⬔ Vista 3D":"⬒ Vista planta"};
+let giro=null;function girar(force){if(giro&&!force){cancelAnimationFrame(giro);giro=null;$("bGirar").classList.remove("on");return}
+ if(giro)cancelAnimationFrame(giro);$("bGirar").classList.add("on");const paso=()=>{map.setBearing(map.getBearing()+.12);giro=requestAnimationFrame(paso)};paso()}
+$("bGirar").onclick=()=>girar();map.on("mousedown",()=>{if(giro){cancelAnimationFrame(giro);giro=null;$("bGirar").classList.remove("on")}});
+$("bCap").onclick=()=>{map.once("render",()=>{try{descargar(`cencosud3d_${(regSel||"chile").replace(/\W+/g,"_")}.png`,map.getCanvas().toDataURL("image/png"))}catch(e){alert("No se pudo capturar: "+e.message)}});map.triggerRepaint()};
 let lastCov=null;$("rad").oninput=e=>{$("rv").textContent=e.target.value;if(lastCov)cobertura(lastCov)};
 function cobertura(ll){lastCov=ll;const km=+$("rad").value,p=[ll.lng,ll.lat];
  map.getSource("circ").setData(circulo(p[0],p[1],km));
  const a=vis().map(t=>({t,d:hav(p,[t.lon,t.lat])}));
  let h=`<table><tr><th>Marca</th><th>En radio</th><th>Más cercana</th></tr>`;
  for(const k in BR){if(!on[k])continue;const b=a.filter(x=>x.t.marca===k).sort((x,y)=>x.d-y.d);if(!b.length)continue;
-  h+=`<tr><td><span style="color:${BR[k].c}">■</span> ${BR[k].n}</td><td>${b.filter(x=>x.d<=km).length}</td><td>${b[0].t.nombre.slice(0,22)}<br><small>${b[0].d.toFixed(1)} km</small></td></tr>`}
- const tot=a.filter(x=>x.d<=km).length;
- $("covOut").innerHTML=`<b>${tot}</b> tiendas a ≤ ${km} km del punto (${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}).`+h+"</table>"}
+  h+=`<tr><td>${chip(k,16)}</td><td>${b.filter(x=>x.d<=km).length}</td><td>${esc(b[0].t.nombre.slice(0,22))}<br><small>${fmt1.format(b[0].d)} km</small></td></tr>`}
+ $("covOut").innerHTML=`<b>${a.filter(x=>x.d<=km).length}</b> tiendas a ≤ ${km} km del punto (${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}).`+h+"</table>"}
 let tourOn=false;
 $("bTour").onclick=async()=>{tourOn=!tourOn;$("bTour").classList.toggle("on",tourOn);$("bTour").textContent=tourOn?"■ Detener":"▶ Recorrido malls";
- const ms=ALL.filter(t=>t.marca==="mall");for(const m of ms){if(!tourOn)break;map.flyTo({center:[m.lon,m.lat],zoom:16,pitch:65,bearing:Math.random()*120-60,duration:4000});
-  const pp=new maplibregl.Popup({closeButton:false}).setLngLat([m.lon,m.lat]).setHTML(popup(m)).addTo(map);await new Promise(r=>setTimeout(r,6500));pp.remove()}
+ const ms=ALL.filter(t=>t.marca==="mall"&&(!regSel||t.region===regSel));for(const m of ms){if(!tourOn)break;map.flyTo({center:[m.lon,m.lat],zoom:16,pitch:65,bearing:Math.random()*120-60,duration:4000});
+  fichaTienda(m);await new Promise(r=>setTimeout(r,6500))}
  tourOn=false;$("bTour").classList.remove("on");$("bTour").textContent="▶ Recorrido malls"};
 
 let iniciado=false;
 async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  ALL=await cargar();
  ALL.forEach(t=>{t.region=t.region&&t.region!=="Sin región"?t.region:regionDe(t.lon,t.lat)});
- const regs=ORDER.filter(r=>ALL.some(t=>t.region===r));$("fReg").innerHTML+=regs.map(r=>`<option>${r}</option>`).join("");
  if(REG){map.addSource("reg",{type:"geojson",data:REG});
-  map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.45}});
-  map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.5}})}
+  map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.5}});
+  map.addLayer({id:"regDim",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#060a13","fill-opacity":.55}});
+  map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.55}});
+  map.addLayer({id:"regSel",type:"line",source:"reg",filter:["==",["get","region"],""],paint:{"line-color":"#ff8a1f","line-width":3}})}
  map.addSource("pts",{type:"geojson",data:fcPts([])});map.addSource("bld",{type:"geojson",data:fcBld([])});
  map.addSource("circ",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
  map.addLayer({id:"heat",type:"heatmap",source:"pts",maxzoom:13,layout:{visibility:"none"},paint:{"heatmap-radius":["interpolate",["linear"],["zoom"],3,8,12,30],"heatmap-intensity":.9,
@@ -256,12 +355,18 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  map.addLayer({id:"circF",type:"fill",source:"circ",paint:{"fill-color":"#ff8a1f","fill-opacity":.08}});
  map.addLayer({id:"circL",type:"line",source:"circ",paint:{"line-color":"#ff8a1f","line-width":2,"line-dasharray":[2,1]}});
  map.addLayer({id:"pts",type:"circle",source:"pts",maxzoom:14.5,paint:{"circle-color":["get","color"],"circle-radius":["interpolate",["linear"],["zoom"],3,["match",["get","marca"],"mall",6,"jumbo",5,4],12,9],"circle-stroke-color":"#060a13","circle-stroke-width":1.2,"circle-opacity":["interpolate",["linear"],["zoom"],12,1,14.5,0]}});
- map.addLayer({id:"bld",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["!=",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-base":0,"fill-extrusion-opacity":.88,"fill-extrusion-vertical-gradient":true}});
+ map.addLayer({id:"bld",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["!=",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-base":0,"fill-extrusion-opacity":.9,"fill-extrusion-vertical-gradient":true}});
  map.addLayer({id:"bldMall",type:"fill-extrusion",source:"bld",minzoom:11.5,filter:["==",["get","marca"],"mall"],paint:{"fill-extrusion-color":["get","color"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],11.5,0,13,["get","h"]],"fill-extrusion-opacity":.38}});
- for(const id of["pts","bld","bldMall"]){map.on("click",id,e=>{if(mode)return;const t=ALL.find(x=>x.id===e.features[0].properties.id);if(t)new maplibregl.Popup().setLngLat(e.lngLat).setHTML(popup(t)).addTo(map)});
-  map.on("mouseenter",id,()=>{if(!mode)map.getCanvas().style.cursor="pointer"});map.on("mouseleave",id,()=>{if(!mode)map.getCanvas().style.cursor=""})}
+ const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
+ for(const id of["pts","bld","bldMall"]){
+  map.on("click",id,e=>{if(mode)return;const t=ALL.find(x=>x.id===e.features[0].properties.id);if(t)fichaTienda(t)});
+  map.on("mousemove",id,e=>{if(mode)return;map.getCanvas().style.cursor="pointer";const t=ALL.find(x=>x.id===e.features[0].properties.id);if(t)hover.setLngLat(e.lngLat).setHTML(popup(t)).addTo(map)});
+  map.on("mouseleave",id,()=>{if(!mode)map.getCanvas().style.cursor="";hover.remove()})}
+ if(REG)map.on("dblclick","regFill",e=>{e.preventDefault();irRegion(e.features[0].properties.region)});
  map.on("click",e=>{if(mode==="cov")cobertura(e.lngLat)});
  marcas();refrescar();
+ GeoMarcas.cargarLogos().then(()=>{marcas();regiones()});
+ const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);
 }
 map.on("load",init);map.on("idle",init);const _iv=setInterval(()=>{if(iniciado)clearInterval(_iv);else init()},600);
 </script>
