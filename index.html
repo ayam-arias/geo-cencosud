@@ -50,9 +50,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #map{position:relative}
 .maplibregl-popup-content{background:#0c1424;color:var(--text);border:1px solid var(--border);border-radius:10px;font:13px/1.4 'Segoe UI',system-ui,sans-serif}
 .maplibregl-popup-tip{border-top-color:#0c1424!important;border-bottom-color:#0c1424!important}
-.legend{position:absolute;left:12px;bottom:12px;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2;max-width:270px}
-.legend .li{display:flex;align-items:center;gap:8px;margin:3px 0}
-.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2;width:170px}
+.legend{position:absolute;left:214px;bottom:12px;cursor:pointer;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2;max-width:270px}
+.legend .li{display:flex;align-items:center;gap:8px;margin:3px 0}.legend.min .li{display:none}
+.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2;width:190px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin}
 .tools .grp{background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:10px;padding:8px}
 .tools label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .tools .btn{width:100%;justify-content:flex-start}
@@ -67,7 +67,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 footer{height:30px;display:flex;align-items:center;gap:12px;padding:0 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);background:#08101e;overflow:hidden;white-space:nowrap}
 footer a{color:var(--muted)}
 #menu{display:none}
-@media(max-width:900px){main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:90px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}.tools{width:auto}.tools .grp:not(:first-child){display:none}#ficha{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
+@media(max-width:900px){.legend{left:12px}.legend:not(.open) .li{display:none}main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:90px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}.tools{width:auto}.tools .grp:not(:first-child){display:none}#ficha{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
 </style>
 </head>
 <body>
@@ -110,15 +110,20 @@ footer a{color:var(--muted)}
  <div class="tools">
   <div class="grp"><label>Mapa base</label>
    <select id="base"><option value="dark">Oscuro</option><option value="sat">Satélite</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select></div>
+  <div class="grp"><label>Rotación · <b id="rotv">0°</b></label>
+   <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn" id="rotL" style="width:auto" title="Girar 15° a la izquierda">↺</button><input type="range" id="rot" min="-180" max="180" step="1" value="0"><button class="btn" id="rotR" style="width:auto" title="Girar 15° a la derecha">↻</button></div>
+   <button class="btn" id="rotN" style="margin-top:4px">⬆ Norte arriba</button>
+   <div style="font-size:10px;color:var(--muted);margin-top:4px">Con la mano: clic derecho y arrastrar (o Ctrl + arrastrar); en pantalla táctil, girar con dos dedos.</div></div>
   <div class="grp"><label>Exageración del relieve · <b id="exv">1,5</b>×</label><input type="range" id="ex" min="0" max="4" step=".1" value="1.5"></div>
   <div class="grp" style="display:flex;flex-direction:column;gap:5px">
    <button class="btn on" id="bHs">⛰ Sombreado</button>
    <button class="btn" id="bHeat">🔥 Densidad</button>
    <button class="btn" id="bReg">🗺 Coroplético</button>
    <button class="btn" id="bCov">◎ Cobertura</button>
+   <button class="btn" id="bRegTour">▶ Recorrer regiones</button>
+   <div class="row" id="rtCtl" style="display:none;gap:4px"><button class="btn" id="rtPrev" style="width:auto">◀</button><button class="btn" id="rtPause" style="width:auto">⏸</button><button class="btn" id="rtNext" style="width:auto">▶</button></div>
    <button class="btn" id="bTour">▶ Recorrido malls</button>
-   <button class="btn" id="bGirar">⟳ Girar</button>
-   <button class="btn" id="bPlanta">⬒ Vista planta</button>
+   <button class="btn" id="bPlanta">⬔ Vista 3D</button>
    <button class="btn" id="bCap">📷 Captura</button>
    <button class="btn" id="bHome">⌂ Todo Chile</button>
   </div>
@@ -130,7 +135,7 @@ footer a{color:var(--muted)}
   <input type="range" id="rad" min="1" max="30" value="5">
   <div id="covOut" style="font-size:12px;margin-top:6px">Esperando un punto…</div>
  </div>
- <div class="legend" id="legend"></div>
+ <div class="legend min" id="legend" title="Clic para mostrar u ocultar"></div>
 </div>
 </main>
 <footer>
@@ -196,9 +201,11 @@ function setSrc(c,t,f){const s=$("src");s.className="src "+c;s.textContent=t;$("
 
 /* ---------- Mapa ---------- */
 const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",TERR="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
-const HOME={center:[-71.2,-36.8],zoom:3.7,pitch:30,bearing:-8};
+const CHILE=[[-76.2,-56.2],[-66.2,-17.3]];
+const HOME_PAD=()=>({top:30,bottom:30,left:innerWidth>900?200:20,right:innerWidth>900?40:20});
+const HOME={center:[-71.2,-37],zoom:3.6,pitch:0,bearing:0};
 const BASES={dark:"Canvas/World_Dark_Gray_Base",sat:"World_Imagery",relief:"World_Shaded_Relief",topo:"World_Topo_Map"};
-const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,attributionControl:{compact:true},canvasContextAttributes:{preserveDrawingBuffer:true},preserveDrawingBuffer:true,
+const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,bounds:CHILE,fitBoundsOptions:{padding:30},maxBounds:[[-100,-62],[-40,-10]],dragRotate:true,touchZoomRotate:true,touchPitch:true,attributionControl:{compact:true},canvasContextAttributes:{preserveDrawingBuffer:true},preserveDrawingBuffer:true,
  style:{version:8,sources:{
   ...Object.fromEntries(Object.entries(BASES).map(([k,v])=>[k,{type:"raster",tiles:[ESRI+v+"/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:k==="dark"||k==="relief"?13:19,attribution:"Base © Esri"}])),
   lbl:{type:"raster",tiles:[ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
@@ -258,7 +265,8 @@ function marcas(){
   d.onclick=()=>{on[k]=!on[k];marcas();refrescar()};box.appendChild(d)}
  $("strip").innerHTML='<span>MARCAS DE LA RED</span>'+["cencosud",...Object.keys(BR)].map(k=>`<span data-marca="${k}" data-alto="22" title="${esc(MK[k].f)}"></span>`).join("");
  $("strip").querySelectorAll("[data-marca]").forEach(el=>{GeoMarcas.pintar(el);if(BR[el.dataset.marca])el.onclick=()=>{for(const k in on)on[k]=k===el.dataset.marca;marcas();refrescar()}});
- $("legend").innerHTML="<b style='font-size:11px;letter-spacing:.1em'>FORMATO · ALTURA DE MAQUETA</b>"+Object.keys(BR).map(k=>`<div class="li">${chip(k,18)}<span>${BR[k].f} · ${BR[k].h} m</span></div>`).join("");
+ $("legend").onclick=()=>{$("legend").classList.toggle("min");$("legend").classList.toggle("open")};
+ $("legend").innerHTML="<b style='font-size:11px;letter-spacing:.1em'>FORMATO · ALTURA DE MAQUETA ▾</b>"+Object.keys(BR).map(k=>`<div class="li">${chip(k,18)}<span>${BR[k].f} · ${BR[k].h} m</span></div>`).join("");
 }
 function filtrados(){const q=$("q").value.trim().toLowerCase();return enAlcance().filter(t=>!q||(t.nombre+" "+t.comuna+" "+t.region).toLowerCase().includes(q))}
 function lista(){const a=filtrados(),ul=$("list");ul.innerHTML="";
@@ -279,7 +287,7 @@ function fichaTienda(t){
  <div class="row"><button class="btn" id="fM">🏬 Maqueta 3D</button><button class="btn" id="fC">◎ Cobertura 3 km</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}" target="_blank" rel="noopener">🧭 Cómo llegar</a></div>
  ${t.id.startsWith("demo")?"":`<p style="font-size:11px;color:var(--muted)">Fuente: <a href="https://www.openstreetmap.org/${{n:"node",w:"way",r:"relation"}[t.id[0]]}/${t.id.slice(1)}" target="_blank" rel="noopener">OpenStreetMap ${esc(t.id)}</a></p>`}`;
  $("ficha").style.display="block";
- $("fM").onclick=()=>{map.flyTo({center:[t.lon,t.lat],zoom:16.6,pitch:68,bearing:map.getBearing()+40,duration:1800});setTimeout(()=>girar(true),1900)};
+ $("fM").onclick=()=>map.flyTo({center:[t.lon,t.lat],zoom:16.6,pitch:68,bearing:map.getBearing(),duration:1800});
  $("fC").onclick=()=>{if(!$("bCov").classList.contains("on"))$("bCov").click();$("rad").value=3;$("rv").textContent=3;cobertura({lng:t.lon,lat:t.lat});map.flyTo({center:[t.lon,t.lat],zoom:12.3,pitch:30,duration:1500})};
 }
 function fichaRegion(r){
@@ -297,13 +305,13 @@ function fichaRegion(r){
  <p style="font-size:11px;color:var(--muted)">Superficie aproximada a partir de límites simplificados. Haz clic en una tienda para ver su ficha.</p>`;
  $("ficha").style.display="block";
 }
-function irRegion(r){regSel=r;$("side").classList.remove("open");
+function irRegion(r,o={}){regSel=r;$("side").classList.remove("open");
  if(map.getLayer("regSel")){map.setFilter("regSel",["==",["get","region"],r]);map.setFilter("regDim",["!=",["get","region"],r]);map.setLayoutProperty("regDim","visibility","visible")}
- const b=BBOX[r];if(b)map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{top:60,bottom:60,left:200,right:360},pitch:50,bearing:-12,duration:2200,maxZoom:10.5});
+ const b=BBOX[r];if(b)map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{top:50,bottom:50,left:innerWidth>900?200:20,right:innerWidth>900?360:20},pitch:o.pitch??map.getPitch(),bearing:map.getBearing(),duration:2000,maxZoom:10.5});
  refrescar();fichaRegion(r)}
-function verChile(){regSel=null;if(map.getLayer("regSel")){map.setFilter("regSel",["==",["get","region"],""]);map.setLayoutProperty("regDim","visibility","none")}cerrarFicha();map.flyTo({...HOME,duration:1800});refrescar()}
+function verChile(){regSel=null;if(typeof rt!=="undefined"&&rt.on)rtStop();if(map.getLayer("regSel")){map.setFilter("regSel",["==",["get","region"],""]);map.setLayoutProperty("regDim","visibility","none")}cerrarFicha();map.fitBounds(CHILE,{padding:HOME_PAD(),pitch:0,bearing:0,duration:1800});refrescar()}
 function popup(t){return`${chip(t.marca,18)}<br><b>${esc(t.nombre)}</b><br><small>${esc([t.comuna,t.region].filter(Boolean).join(" · "))}</small>`}
-function ir(t){$("side").classList.remove("open");map.flyTo({center:[t.lon,t.lat],zoom:16.2,pitch:62,bearing:-25,duration:2200});fichaTienda(t)}
+function ir(t){$("side").classList.remove("open");map.flyTo({center:[t.lon,t.lat],zoom:16.2,pitch:Math.max(map.getPitch(),55),bearing:map.getBearing(),duration:2200});fichaTienda(t)}
 
 function descargar(nom,href){const a=document.createElement("a");a.href=href;a.download=nom;a.click()}
 const blob=(txt,tipo)=>URL.createObjectURL(new Blob([txt],{type:tipo}));
@@ -320,10 +328,24 @@ tog("bHeat",v=>map.setLayoutProperty("heat","visibility",v?"visible":"none"));
 tog("bReg",v=>map.setLayoutProperty("regFill","visibility",v?"visible":"none"));
 tog("bCov",v=>{mode=v?"cov":"";$("cov").style.display=v?"block":"none";map.getCanvas().style.cursor=v?"crosshair":"";if(!v)map.getSource("circ").setData({type:"FeatureCollection",features:[]})});
 $("bHome").onclick=verChile;
-$("bPlanta").onclick=()=>{const p=map.getPitch()>5;map.easeTo({pitch:p?0:60,bearing:p?0:-20,duration:1000});$("bPlanta").textContent=p?"⬔ Vista 3D":"⬒ Vista planta"};
-let giro=null;function girar(force){if(giro&&!force){cancelAnimationFrame(giro);giro=null;$("bGirar").classList.remove("on");return}
- if(giro)cancelAnimationFrame(giro);$("bGirar").classList.add("on");const paso=()=>{map.setBearing(map.getBearing()+.12);giro=requestAnimationFrame(paso)};paso()}
-$("bGirar").onclick=()=>girar();map.on("mousedown",()=>{if(giro){cancelAnimationFrame(giro);giro=null;$("bGirar").classList.remove("on")}});
+function vistaBtn(){$("bPlanta").textContent=map.getPitch()>5?"⬒ Vista cenital":"⬔ Vista 3D"}
+$("bPlanta").onclick=()=>{const p=map.getPitch()>5;map.easeTo({pitch:p?0:60,duration:1000})};
+map.on("pitchend",vistaBtn);
+/* Rotación manual: arrastre, dos dedos, botones o deslizador. Nunca gira sola. */
+const syncRot=()=>{const b=Math.round(((map.getBearing()+540)%360)-180);$("rot").value=b;$("rotv").textContent=b+"°"};
+map.on("rotate",syncRot);
+$("rot").oninput=e=>{map.setBearing(+e.target.value);$("rotv").textContent=e.target.value+"°"};
+$("rotL").onclick=()=>map.easeTo({bearing:map.getBearing()-15,duration:300});
+$("rotR").onclick=()=>map.easeTo({bearing:map.getBearing()+15,duration:300});
+$("rotN").onclick=()=>map.easeTo({bearing:0,duration:600});
+/* Recorrido por regiones de norte a sur, con pausa y saltos manuales */
+let rt={on:false,i:0,pausa:false,timer:null};
+function rtIr(i){rt.i=(i+ORDER.length)%ORDER.length;irRegion(ORDER[rt.i],{pitch:map.getPitch()});clearTimeout(rt.timer);if(rt.on&&!rt.pausa)rt.timer=setTimeout(()=>rtIr(rt.i+1),7000)}
+function rtStop(){rt.on=false;clearTimeout(rt.timer);$("bRegTour").classList.remove("on");$("bRegTour").textContent="▶ Recorrer regiones";$("rtCtl").style.display="none"}
+$("bRegTour").onclick=()=>{if(rt.on)return rtStop();rt={on:true,i:regSel?ORDER.indexOf(regSel):0,pausa:false,timer:null};$("bRegTour").classList.add("on");$("bRegTour").textContent="■ Detener recorrido";$("rtCtl").style.display="flex";$("rtPause").textContent="⏸";rtIr(rt.i)};
+$("rtPrev").onclick=()=>rtIr(rt.i-1);$("rtNext").onclick=()=>rtIr(rt.i+1);
+$("rtPause").onclick=()=>{rt.pausa=!rt.pausa;$("rtPause").textContent=rt.pausa?"⏵":"⏸";if(rt.pausa)clearTimeout(rt.timer);else rtIr(rt.i+1)};
+
 $("bCap").onclick=()=>{map.once("render",()=>{try{descargar(`cencosud3d_${(regSel||"chile").replace(/\W+/g,"_")}.png`,map.getCanvas().toDataURL("image/png"))}catch(e){alert("No se pudo capturar: "+e.message)}});map.triggerRepaint()};
 let lastCov=null;$("rad").oninput=e=>{$("rv").textContent=e.target.value;if(lastCov)cobertura(lastCov)};
 function cobertura(ll){lastCov=ll;const km=+$("rad").value,p=[ll.lng,ll.lat];
@@ -335,7 +357,7 @@ function cobertura(ll){lastCov=ll;const km=+$("rad").value,p=[ll.lng,ll.lat];
  $("covOut").innerHTML=`<b>${a.filter(x=>x.d<=km).length}</b> tiendas a ≤ ${km} km del punto (${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}).`+h+"</table>"}
 let tourOn=false;
 $("bTour").onclick=async()=>{tourOn=!tourOn;$("bTour").classList.toggle("on",tourOn);$("bTour").textContent=tourOn?"■ Detener":"▶ Recorrido malls";
- const ms=ALL.filter(t=>t.marca==="mall"&&(!regSel||t.region===regSel));for(const m of ms){if(!tourOn)break;map.flyTo({center:[m.lon,m.lat],zoom:16,pitch:65,bearing:Math.random()*120-60,duration:4000});
+ const ms=ALL.filter(t=>t.marca==="mall"&&(!regSel||t.region===regSel));for(const m of ms){if(!tourOn)break;map.flyTo({center:[m.lon,m.lat],zoom:16,pitch:65,bearing:map.getBearing(),duration:4000});
   fichaTienda(m);await new Promise(r=>setTimeout(r,6500))}
  tourOn=false;$("bTour").classList.remove("on");$("bTour").textContent="▶ Recorrido malls"};
 
@@ -345,6 +367,9 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  ALL.forEach(t=>{t.region=t.region&&t.region!=="Sin región"?t.region:regionDe(t.lon,t.lat)});
  if(REG){map.addSource("reg",{type:"geojson",data:REG});
   map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.5}});
+  const holes=[];REG.features.forEach(f=>polysDe(f.geometry).forEach(p=>holes.push(p[0])));
+  map.addSource("fuera",{type:"geojson",data:{type:"Feature",geometry:{type:"Polygon",coordinates:[[[-179,-89],[179,-89],[179,89],[-179,89],[-179,-89]],...holes]}}});
+  map.addLayer({id:"fuera",type:"fill",source:"fuera",paint:{"fill-color":"#060a13","fill-opacity":.62}});
   map.addLayer({id:"regDim",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#060a13","fill-opacity":.55}});
   map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.55}});
   map.addLayer({id:"regSel",type:"line",source:"reg",filter:["==",["get","region"],""],paint:{"line-color":"#ff8a1f","line-width":3}})}
@@ -366,7 +391,7 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  map.on("click",e=>{if(mode==="cov")cobertura(e.lngLat)});
  marcas();refrescar();
  GeoMarcas.cargarLogos().then(()=>{marcas();regiones()});
- const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);
+ const r=new URLSearchParams(location.search).get("region");if(r&&ORDER.includes(r))irRegion(r);else map.fitBounds(CHILE,{padding:HOME_PAD(),pitch:0,bearing:0,duration:0});vistaBtn();
 }
 map.on("load",init);map.on("idle",init);const _iv=setInterval(()=>{if(iniciado)clearInterval(_iv);else init()},600);
 </script>
