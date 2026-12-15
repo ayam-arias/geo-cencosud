@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T06:00:14-03:00",
+ "generado": "2026-12-15T03:48:33-03:00",
  "fuente": "© OpenStreetMap contributors (ODbL) vía Overpass API",
  "total": 376,
  "tiendas": [
@@ -2358,6 +2358,17 @@
    "region": "Los Lagos"
   },
   {
+   "id": "w273067621",
+   "marca": "santaisabel",
+   "nombre": "Santa Isabel",
+   "lat": -42.47847,
+   "lon": -73.763366,
+   "comuna": "Castro",
+   "direccion": "San Martín 673",
+   "horario": "",
+   "region": "Los Lagos"
+  },
+  {
    "id": "w273538708",
    "marca": "santaisabel",
    "nombre": "Santa Isabel",
@@ -2365,6 +2376,17 @@
    "lon": -73.773247,
    "comuna": "Castro",
    "direccion": "Galvarino Riveros 997",
+   "horario": "",
+   "region": "Los Lagos"
+  },
+  {
+   "id": "w1482318745",
+   "marca": "santaisabel",
+   "nombre": "Santa Isabel",
+   "lat": -41.86824,
+   "lon": -73.818228,
+   "comuna": "",
+   "direccion": "",
    "horario": "",
    "region": "Los Lagos"
   },
@@ -2823,8 +2845,8 @@
    "id": "n13824216294",
    "marca": "santaisabel",
    "nombre": "Santa Isabel",
-   "lat": -33.440703,
-   "lon": -70.651897,
+   "lat": -33.440738,
+   "lon": -70.651657,
    "comuna": "Santiago",
    "direccion": "Bandera 201",
    "horario": "",
@@ -3423,28 +3445,6 @@
    "direccion": "",
    "horario": "",
    "region": "O'Higgins"
-  },
-  {
-   "id": "w273067621",
-   "marca": "santaisabel",
-   "nombre": "Santa Isabel",
-   "lat": -42.47847,
-   "lon": -73.763366,
-   "comuna": "Castro",
-   "direccion": "San Martín 673",
-   "horario": "",
-   "region": "Sin región"
-  },
-  {
-   "id": "w1482318745",
-   "marca": "santaisabel",
-   "nombre": "Santa Isabel",
-   "lat": -41.86824,
-   "lon": -73.818228,
-   "comuna": "",
-   "direccion": "",
-   "horario": "",
-   "region": "Sin región"
   },
   {
    "id": "n1612522531",
