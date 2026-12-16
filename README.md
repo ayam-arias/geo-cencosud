@@ -19,6 +19,14 @@ Prototipo (MVP) con dos piezas:
 - **Logos de marca:** simbología del mapa, fichas, leyenda y juego con los logos de Cencosud, Jumbo, Santa Isabel, Spid, Paris, Easy y Puntos Cencosud (`assets/logos/`). Ícono de pestaña con el logo de Cencosud.
 - **Música ambiental en el juego:** lounge de supermercado original generado en el navegador con Web Audio (piano eléctrico, bajo, escobillas y campanita de aviso); se activa o silencia con 🎵 o la tecla M.
 
+## Novedades v3 · Ecosistema Cencosud en el juego
+- **Marca propia Cencosud:** punta de góndola *Cuisine & Co* (+3 por producto).
+- **Productos nacionales:** +5 por producto chileno y una **Feria de productores nacionales** interactiva (+4 por productor local), con el porcentaje nacional de la canasta en los resultados.
+- **Colaboración simulada con Guallarauco** (marca chilena de jugos y fruta): stand propio con bonificación de +6. Es una simulación de demostración, sin acuerdo con la marca.
+- **Ruta CencoPay:** recorrido guiado por un anillo y una flecha celestes (stand de colaboración → Cuisine & Co → feria → pago con CencoPay). Completarlo da +15 puntos y la insignia "Ruta CencoPay".
+- **Pago y Puntos Cencosud (simulados):** al pagar se elige CencoPay (×2 Puntos Cencosud) u otro medio (×1); cada 10 puntos del juego equivalen a 1 Punto Cencosud.
+- **Canje:** cupones que se aplican en la próxima partida (−1 moneda en frutas y verduras o en Cuisine & Co, +3 monedas) y beneficios simulados del ecosistema (Spid, Paris, Easy, Cenco Malls). Saldo y billetera se guardan en la cuenta.
+
 ## Mapa 3D · funciones
 - Mapa oscuro o satelital con relieve (DEM), maquetas 3D esquemáticas por formato (hipermercado, supermercado, tienda por departamento, mejoramiento del hogar, centro comercial, tienda rápida).
 - Filtro por marca, buscador por nombre, comuna o región, y lista con vuelo 3D a cada tienda.
@@ -50,6 +58,9 @@ Cascada de datos en el navegador: `data/tiendas.json` → Overpass en vivo → d
 MapLibre GL JS 5 (proyección globo) · Chart.js 4 · Three.js r128 · Supabase (PostgreSQL + RPC) · Python (requests, shapely) · GitHub Actions · GitHub Pages.
 
 ## Fuentes y referencias
+- Apple App Store. (s. f.). *CencoPay, tu billetera digital* [Aplicación móvil]. https://apps.apple.com/us/app/-/id6443818348
+- Jumbo. (s. f.). *Guallarauco* [Catálogo en línea]. https://www.jumbo.cl/guallarauco
+- Wikipedia. (s. f.). *Jumbo (hypermarket)*. https://en.wikipedia.org/wiki/Jumbo_Hypermarkets
 - Biblioteca del Congreso Nacional de Chile. (2012). *Ley 20.606 sobre composición nutricional de los alimentos y su publicidad*. https://www.bcn.cl/leychile/navegar?idNorma=1041570
 - Biblioteca del Congreso Nacional de Chile. (2013). *Ley 20.670 que crea el Sistema Elige Vivir Sano*. https://www.bcn.cl/leychile/navegar?idNorma=1051410
 - Ministerio de Salud. (2022). *Guías alimentarias para Chile*. Gobierno de Chile.
