@@ -68,7 +68,7 @@ MapLibre GL JS 5 (proyección globo) · Chart.js 4 · Three.js r128 · Supabase 
 - Cortés, F. (s. f.). *Chile-GeoJSON* [Repositorio]. GitHub. https://github.com/fcortes/Chile-GeoJSON
 
 ## Créditos y descargos
-Prototipo independiente con fines demostrativos; las marcas y logos pertenecen a sus titulares y se usan solo para presentar el prototipo a Cencosud. El personaje guía "Palti" y los personajes del juego son diseños originales. Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.
+Prototipo independiente con fines demostrativos; las marcas y logos pertenecen a sus titulares y se usan solo para presentar el prototipo a Cencosud. El personaje guía "Palti" y los personajes del juego son diseños originales.
 
 ## Autor
 **Ian Arias · Análisis Geoespacial (GeoIAN)** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias-carrasco/) · [Portafolio](https://ayam-arias.github.io)
