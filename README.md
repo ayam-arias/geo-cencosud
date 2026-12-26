@@ -1,6 +1,6 @@
 # Cencosud 3D · Red de tiendas + Juego "Canasta Saludable"
 
-![GeoIAN](https://img.shields.io/badge/GeoIAN-An%C3%A1lisis%20Geoespacial-22d3ee) ![Datos](https://img.shields.io/badge/datos-OpenStreetMap%20(ODbL)-ff8a1f) ![Estado](https://img.shields.io/badge/estado-MVP-4aa3e8)
+![GeoIAN](https://img.shields.io/badge/GeoIAN-An%C3%A1lisis%20Geoespacial-21A9D8) ![Datos](https://img.shields.io/badge/datos-OpenStreetMap%20(ODbL)-E8772A) ![Estado](https://img.shields.io/badge/estado-MVP-1B2A4A)
 
 Prototipo (MVP) con dos piezas:
 
@@ -71,6 +71,16 @@ MapLibre GL JS 5 (proyección globo) · Chart.js 4 · Three.js r128 · Supabase 
 Prototipo independiente con fines demostrativos; las marcas y logos pertenecen a sus titulares y se usan solo para presentar el prototipo a Cencosud. El personaje guía "Palti" y los personajes del juego son diseños originales.
 
 ## Autor
-**Ian Arias · Análisis Geoespacial (GeoIAN)** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias-carrasco/) · [Portafolio](https://ayam-arias.github.io)
+**Ian Arias · Análisis Geoespacial (GeoIAN)** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias/) · [Portafolio](https://ayam-arias.github.io)
 
 Topics sugeridos: `geoian` `geospatial` `chile` `retail` `maplibre` `threejs` `serious-game` `openstreetmap`
+
+## Uso de IA
+
+Parte del código y de los textos se desarrolló con asistencia de Claude (Anthropic). El autor es responsable del contenido.
+
+## Cómo citar
+
+Arias-Carrasco, I. (2026). *Cencosud 3D: red de tiendas y juego Canasta Saludable* [Software]. GitHub. https://github.com/ayam-arias/geo-cencosud
+
+GitHub también entrega la cita en APA y BibTeX con el botón "Cite this repository".

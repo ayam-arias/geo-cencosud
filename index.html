@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{--bg:#060a13;--panel:#0c1424;--panel-2:#101b30;--border:#1c2b48;--text:#e9eef7;--muted:#8ea1c0;--accent:#4aa3e8;--accent-2:#1f5fa8;
---rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--blanco:#f3f6fb;--geo-cyan:#22d3ee;--ia-naranjo:#ff8a1f}
+:root{--bg:#0F1726;--panel:#16213A;--panel-2:#1B2843;--border:#2A3A58;--text:#E6ECF5;--muted:#9AA7BD;--accent:#21A9D8;--accent-2:#2B4A86;
+--rojo:#ff4d5e;--naranjo:#ff9f43;--amarillo:#ffd54a;--blanco:#f3f6fb;--geo-cyan:#21A9D8;--ia-naranjo:#E8772A}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 'Segoe UI',system-ui,sans-serif}
 a{color:var(--accent)}
-header{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#08101e,#0c1424)}
+header{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#121C30,#16213A)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em}
 .logo b{color:var(--geo-cyan)}.logo i{font-style:normal;color:var(--ia-naranjo)}
 h1{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -27,7 +27,7 @@ h1{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:v
 .strip span[data-marca]{cursor:pointer;flex:none}
 main{display:grid;grid-template-columns:370px 1fr;height:calc(100% - 56px - 34px - 30px)}
 aside{overflow-y:auto;border-right:1px solid var(--border);background:var(--panel);padding:12px}
-.card{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 4px 18px rgba(74,163,232,.06)}
+.card{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 4px 18px rgba(33,169,216,.06)}
 .card h2{font-size:11px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .kpi{background:#0a1220;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
@@ -50,26 +50,26 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .src{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);display:inline-block}
 .src.ok{border-color:#2f8f5b;color:#9ff0c0}.src.live{border-color:var(--accent);color:#bfe0ff}.src.demo{border-color:var(--naranjo);color:#ffd2a8}
 #map{position:relative}
-.maplibregl-popup-content{background:#0c1424;color:var(--text);border:1px solid var(--border);border-radius:10px;font:13px/1.4 'Segoe UI',system-ui,sans-serif}
-.maplibregl-popup-tip{border-top-color:#0c1424!important;border-bottom-color:#0c1424!important}
-.legend{position:absolute;left:214px;bottom:12px;cursor:pointer;background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2;max-width:270px}
+.maplibregl-popup-content{background:#16213A;color:var(--text);border:1px solid var(--border);border-radius:10px;font:13px/1.4 'Segoe UI',system-ui,sans-serif}
+.maplibregl-popup-tip{border-top-color:#16213A!important;border-bottom-color:#16213A!important}
+.legend{position:absolute;left:214px;bottom:12px;cursor:pointer;background:rgba(22,33,58,.92);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;z-index:2;max-width:270px}
 .legend .li{display:flex;align-items:center;gap:8px;margin:3px 0}.legend.min .li{display:none}
 .tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2;width:190px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin}
-.tools .grp{background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:10px;padding:8px}
+.tools .grp{background:rgba(22,33,58,.92);border:1px solid var(--border);border-radius:10px;padding:8px}
 .tools label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .tools .btn{width:100%;justify-content:flex-start}
-#ficha{position:absolute;right:12px;top:12px;width:330px;background:rgba(12,20,36,.96);border:1px solid var(--border);border-radius:14px;padding:14px;z-index:3;display:none;max-height:calc(100% - 24px);overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#ficha{position:absolute;right:12px;top:12px;width:330px;background:rgba(22,33,58,.96);border:1px solid var(--border);border-radius:14px;padding:14px;z-index:3;display:none;max-height:calc(100% - 24px);overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #ficha h3{margin:6px 0 2px;font-size:18px}#ficha .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
 #ficha .x{position:absolute;right:10px;top:8px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
 #ficha table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}#ficha td,#ficha th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
 #ficha .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-#cov{position:absolute;right:12px;bottom:40px;width:300px;background:rgba(12,20,36,.95);border:1px solid var(--border);border-radius:12px;padding:12px;z-index:2;display:none;max-height:55%;overflow:auto}
+#cov{position:absolute;right:12px;bottom:40px;width:300px;background:rgba(22,33,58,.95);border:1px solid var(--border);border-radius:12px;padding:12px;z-index:2;display:none;max-height:55%;overflow:auto}
 #cov h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
 #cov table{width:100%;border-collapse:collapse;font-size:12px}#cov td,#cov th{padding:4px;border-bottom:1px solid var(--border);text-align:left}
-footer{height:30px;display:flex;align-items:center;gap:12px;padding:0 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);background:#08101e;overflow:hidden;white-space:nowrap}
+footer{height:30px;display:flex;align-items:center;gap:12px;padding:0 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);background:#121C30;overflow:hidden;white-space:nowrap}
 footer a{color:var(--muted)}
 #menu{display:none}
-@media(max-width:900px){.legend{left:12px}.legend:not(.open) .li{display:none}main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:90px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}.tools{width:auto}.tools .grp:not(:first-child){display:none}#ficha{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
+@media(max-width:900px){.legend{left:12px}.legend:not(.open) .li{display:none}main{grid-template-columns:1fr}aside{position:absolute;z-index:5;top:90px;bottom:30px;width:88%;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#menu{display:inline-flex}.eco a span{display:none}h1{display:none}.tools{width:auto}.tools .grp:not(:first-child){display:none!important}.tools.abierto{max-height:60vh;overflow:auto;width:min(230px,70vw)}.tools.abierto .grp:not(:first-child){display:block!important}#masTools{display:block!important}header{gap:6px;padding-left:8px;padding-right:8px}.eco{gap:4px;margin-left:auto}.eco a{padding:6px 7px}.logo img{height:24px}#ficha{width:calc(100% - 24px);top:auto;bottom:12px;max-height:55%}}
 </style>
 </head>
 <body>
@@ -111,7 +111,8 @@ footer a{color:var(--muted)}
 <div id="map">
  <div class="tools">
   <div class="grp"><label>Mapa base</label>
-   <select id="base"><option value="sat" selected>Satélite</option><option value="dark">Oscuro</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select></div>
+   <select id="base"><option value="sat" selected>Satélite</option><option value="dark">Oscuro</option><option value="relief">Relieve sombreado</option><option value="topo">Topográfico</option></select>
+   <button class="btn" id="masTools" style="display:none;margin-top:5px" aria-expanded="false" onclick="const a=this.closest('.tools').classList.toggle('abierto');this.setAttribute('aria-expanded',a);this.textContent=a?'Menos controles':'Más controles'">Más controles</button></div>
   <div class="grp"><label>Rotación · <b id="rotv">0°</b></label>
    <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn" id="rotL" style="width:auto" title="Girar 15° a la izquierda">↺</button><input type="range" id="rot" min="-180" max="180" step="1" value="0"><button class="btn" id="rotR" style="width:auto" title="Girar 15° a la derecha">↻</button></div>
    <button class="btn" id="rotN" style="margin-top:4px">⬆ Norte arriba</button>
@@ -145,7 +146,7 @@ footer a{color:var(--muted)}
 <footer>
  <span>Ian Arias · Análisis Geoespacial</span>
  <a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a>
- <a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a>
+ <a href="https://www.linkedin.com/in/ian-arias/" target="_blank" rel="noopener">LinkedIn</a>
  <a href="https://ayam-arias.github.io" target="_blank" rel="noopener">Portafolio</a>
  <span>Datos © OpenStreetMap (ODbL) · DEM AWS Terrain Tiles · Prototipo independiente; las marcas pertenecen a sus titulares, sin vínculo oficial con Cencosud.</span>
 </footer>
@@ -215,11 +216,11 @@ const map=new maplibregl.Map({container:"map",maxPitch:80,...HOME,renderWorldCop
   dem:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"DEM: AWS Terrain Tiles"},
   demh:{type:"raster-dem",tiles:[TERR+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14}},
   layers:[...Object.keys(BASES).map(k=>({id:"b_"+k,type:"raster",source:k,layout:{visibility:k==="sat"?"visible":"none"}})),
-   {id:"hs",type:"hillshade",source:"demh",paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#02050c","hillshade-highlight-color":"#9fc4ff","hillshade-accent-color":"#0c1424"}},
+   {id:"hs",type:"hillshade",source:"demh",paint:{"hillshade-exaggeration":.45,"hillshade-shadow-color":"#02050c","hillshade-highlight-color":"#9fc4ff","hillshade-accent-color":"#16213A"}},
    {id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.75}}],
   projection:{type:"globe"},
   terrain:{source:"dem",exaggeration:1.5},
-  sky:{"sky-color":"#0b1730","horizon-color":"#1c2b48","fog-color":"#060a13","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,6,.4,9,0]}}});
+  sky:{"sky-color":"#0b1730","horizon-color":"#2A3A58","fog-color":"#0F1726","sky-horizon-blend":.5,"horizon-fog-blend":.6,"fog-ground-blend":.2,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,6,.4,9,0]}}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
 map.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-right");
 
@@ -236,7 +237,7 @@ function refrescar(){
  const a=vis(),sc=enAlcance();
  map.getSource("pts")?.setData(fcPts(a));map.getSource("bld")?.setData(fcBld(a));
  if(REG&&map.getSource("reg")){const c=regCounts(a);REG.features.forEach(f=>{f.properties.n=c[f.properties.region]||0;f.properties.d=(c[f.properties.region]||0)/(AREA[f.properties.region]||1)*1e4});map.getSource("reg").setData(REG);
-  const mx=Math.max(.01,...REG.features.map(f=>f.properties.d));map.setPaintProperty("regFill","fill-color",["interpolate",["linear"],["get","d"],0,"#0c1424",mx*.15,"#ffd54a",mx*.45,"#ff9f43",mx,"#ff4d5e"])}
+  const mx=Math.max(.01,...REG.features.map(f=>f.properties.d));map.setPaintProperty("regFill","fill-color",["interpolate",["linear"],["get","d"],0,"#16213A",mx*.15,"#ffd54a",mx*.45,"#ff9f43",mx,"#ff4d5e"])}
  const area=regSel?AREA[regSel]:Object.values(AREA).reduce((s,x)=>s+x,0);
  $("kTit").textContent=regSel?"Región "+regSel:"Todo Chile";
  $("kTot").textContent=fmt.format(sc.length);
@@ -257,10 +258,10 @@ function graficos(a){
   ds=ks.map(k=>({label:BR[k].n,backgroundColor:BR[k].c,data:labels.map(r=>a.filter(t=>t.region===r&&t.marca===k).length)}));tit="Tiendas por región (norte → sur)"}
  $("chTit").textContent=tit;
  const opt={indexAxis:"y",responsive:true,plugins:{legend:{display:false}},onClick:(e,el)=>{if(!regSel&&el.length)irRegion(labels[el[0].index])},
-  scales:{x:{stacked:true,ticks:{color:"#8ea1c0"},grid:{color:"#1c2b48"}},y:{stacked:true,ticks:{color:"#e9eef7",font:{size:10}},grid:{display:false}}}};
+  scales:{x:{stacked:true,ticks:{color:"#9AA7BD"},grid:{color:"#2A3A58"}},y:{stacked:true,ticks:{color:"#E6ECF5",font:{size:10}},grid:{display:false}}}};
  if(chR){chR.data.labels=labels;chR.data.datasets=ds;chR.options.onClick=opt.onClick;chR.update()}else chR=new Chart($("chReg"),{type:"bar",data:{labels,datasets:ds},options:opt});
- const kk=Object.keys(BR),bd={labels:kk.map(k=>BR[k].n),datasets:[{data:kk.map(k=>on[k]?a.filter(t=>t.marca===k).length:0),backgroundColor:kk.map(k=>BR[k].c),borderColor:"#0c1424"}]};
- if(chB){chB.data=bd;chB.update()}else chB=new Chart($("chBrand"),{type:"doughnut",data:bd,options:{plugins:{legend:{position:"right",labels:{color:"#e9eef7",boxWidth:10,font:{size:11}}}},cutout:"62%"}});
+ const kk=Object.keys(BR),bd={labels:kk.map(k=>BR[k].n),datasets:[{data:kk.map(k=>on[k]?a.filter(t=>t.marca===k).length:0),backgroundColor:kk.map(k=>BR[k].c),borderColor:"#16213A"}]};
+ if(chB){chB.data=bd;chB.update()}else chB=new Chart($("chBrand"),{type:"doughnut",data:bd,options:{plugins:{legend:{position:"right",labels:{color:"#E6ECF5",boxWidth:10,font:{size:11}}}},cutout:"62%"}});
 }
 function marcas(){
  const box=$("brands");box.innerHTML="";
@@ -387,16 +388,16 @@ async function init(){if(iniciado||!map.isStyleLoaded())return;iniciado=true;
  ALL=await cargar();
  ALL.forEach(t=>{t.region=t.region&&t.region!=="Sin región"?t.region:regionDe(t.lon,t.lat)});
  if(REG){map.addSource("reg",{type:"geojson",data:REG});
-  map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0c1424","fill-opacity":.5}});
-  map.addLayer({id:"regDim",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#060a13","fill-opacity":.55}});
-  map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#4aa3e8","line-width":.8,"line-opacity":.55}});
-  map.addLayer({id:"regSel",type:"line",source:"reg",filter:["==",["get","region"],""],paint:{"line-color":"#ff8a1f","line-width":3}})}
+  map.addLayer({id:"regFill",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#16213A","fill-opacity":.5}});
+  map.addLayer({id:"regDim",type:"fill",source:"reg",layout:{visibility:"none"},paint:{"fill-color":"#0F1726","fill-opacity":.55}});
+  map.addLayer({id:"regLine",type:"line",source:"reg",paint:{"line-color":"#21A9D8","line-width":.8,"line-opacity":.55}});
+  map.addLayer({id:"regSel",type:"line",source:"reg",filter:["==",["get","region"],""],paint:{"line-color":"#E8772A","line-width":3}})}
  map.addSource("pts",{type:"geojson",data:fcPts([])});map.addSource("bld",{type:"geojson",data:fcBld([])});
  map.addSource("circ",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
  map.addLayer({id:"heat",type:"heatmap",source:"pts",maxzoom:13,layout:{visibility:"none"},paint:{"heatmap-radius":["interpolate",["linear"],["zoom"],3,8,12,30],"heatmap-intensity":.9,
-  "heatmap-color":["interpolate",["linear"],["heatmap-density"],0,"rgba(0,0,0,0)",.2,"#1f5fa8",.45,"#4aa3e8",.7,"#ffd54a",1,"#ff4d5e"]}});
- map.addLayer({id:"circF",type:"fill",source:"circ",paint:{"fill-color":"#ff8a1f","fill-opacity":.08}});
- map.addLayer({id:"circL",type:"line",source:"circ",paint:{"line-color":"#ff8a1f","line-width":2,"line-dasharray":[2,1]}});
+  "heatmap-color":["interpolate",["linear"],["heatmap-density"],0,"rgba(0,0,0,0)",.2,"#2B4A86",.45,"#21A9D8",.7,"#ffd54a",1,"#ff4d5e"]}});
+ map.addLayer({id:"circF",type:"fill",source:"circ",paint:{"fill-color":"#E8772A","fill-opacity":.08}});
+ map.addLayer({id:"circL",type:"line",source:"circ",paint:{"line-color":"#E8772A","line-width":2,"line-dasharray":[2,1]}});
  await iconosMarca();
  map.addLayer({id:"pts",type:"symbol",source:"pts",layout:{"icon-image":["concat","m_",["get","marca"]],"icon-allow-overlap":true,"icon-ignore-placement":true,
   "symbol-sort-key":["match",["get","marca"],"mall",6,"jumbo",5,"paris",4,"easy",3,"santaisabel",2,1],
